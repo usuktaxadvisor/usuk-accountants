@@ -22,6 +22,9 @@ export default function DeliveryUploadForm({ clientId, categories, supersedesId,
   const [state, setState] = useState<'idle' | 'sending' | 'done' | 'error'>('idle');
   const [message, setMessage] = useState('');
   const router = useRouter();
+  const noteRef = useRef<HTMLTextAreaElement>(null);
+  // Grow the note box with its content so staff can read the whole note before sending.
+  const growNote = () => { const el = noteRef.current; if (!el) return; el.style.height = 'auto'; el.style.height = `${el.scrollHeight + 2}px`; };
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -63,6 +66,7 @@ export default function DeliveryUploadForm({ clientId, categories, supersedesId,
         setState('done');
         setMessage(`Sent (v${data.version ?? 1}).${data.clientEmailed ? ' Client emailed.' : ' Saved — but the client email could not be sent; let them know directly.'}`);
         formRef.current?.reset();
+        if (noteRef.current) noteRef.current.style.height = '';
         router.refresh();
       } else {
         setState('error'); setMessage(data.error ?? 'Something went wrong. Please try again.');
@@ -78,13 +82,13 @@ export default function DeliveryUploadForm({ clientId, categories, supersedesId,
         <>
           <input name="title" required maxLength={160} placeholder="e.g. 2025 US Tax Return — draft for your approval"
             className="w-full rounded-md border border-mist px-4 py-2.5 text-sm text-ink outline-none focus:border-navy-ink" />
-          <div className="flex gap-2">
-            <select name="category" defaultValue={categories[0]} className="rounded-md border border-mist px-3 py-2.5 text-sm text-ink">
-              {categories.map(c => <option key={c} value={c}>{c}</option>)}
-            </select>
-            <input name="note" maxLength={2000} placeholder="Optional note to the client"
-              className="flex-1 rounded-md border border-mist px-4 py-2.5 text-sm text-ink outline-none focus:border-navy-ink" />
-          </div>
+          <select name="category" defaultValue={categories[0]} aria-label="Category" className="rounded-md border border-mist px-3 py-2.5 text-sm text-ink">
+            {categories.map(c => <option key={c} value={c}>{c}</option>)}
+          </select>
+          <label className="block text-xs font-semibold text-muted">Note to the client (optional)
+            <textarea ref={noteRef} name="note" rows={5} maxLength={2000} onInput={growNote} placeholder="Optional note to the client"
+              className="mt-1 block max-h-[60vh] min-h-[7.5rem] w-full resize-y overflow-auto rounded-md border border-mist px-4 py-2.5 text-sm font-normal leading-6 text-ink outline-none focus:border-navy-ink" />
+          </label>
         </>
       ) : null}
       <input name="file" type="file" accept={ACCEPT} required className="text-sm text-ink file:mr-3 file:rounded-lg file:border file:border-mist file:bg-white file:px-3 file:py-1.5 file:text-xs file:font-semibold" />
