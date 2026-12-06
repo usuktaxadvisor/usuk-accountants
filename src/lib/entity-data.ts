@@ -77,7 +77,7 @@ export function orgSameAs(): string[] {
 export const personProfiles: Record<string, string[]> = {
   'sam-h': [],      // e.g. 'https://www.linkedin.com/in/...'
   'sal-t': [],
-  'briana': [],
+  'junaid-r': [],
   'sarah-j': [],
   'kristina': [],
   'shezi-r': [],

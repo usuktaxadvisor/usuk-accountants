@@ -5,7 +5,7 @@ description: "Selling your UK home as an American can be tax-free in the UK unde
 date: "2026-06-27"
 updated: "2026-10-27"
 author: "sam-h"
-reviewedBy: "briana"
+reviewedBy: "sal-t"
 category: "Property, Gains & Estate"
 faqs:
   - q: "Do I pay US tax when I sell my UK home?"

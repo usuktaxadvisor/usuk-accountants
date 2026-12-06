@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 };
 
 const author = authors.find((a) => a.slug === 'sam-h')!;
-const reviewedBy = authors.find((a) => a.slug === 'briana')!;
+const reviewedBy = authors.find((a) => a.slug === 'sal-t')!;
 
 const relevant = services.filter((s) =>
   ['us-tax-returns', 'fbar-filing', 'us-uk-tax-treaty', 'self-assessment', 'streamlined-filing', 'cross-border']

@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 };
 
 const author = authors.find((a) => a.slug === 'sam-h')!;
-const reviewedBy = authors.find((a) => a.slug === 'briana')!;
+const reviewedBy = authors.find((a) => a.slug === 'sal-t')!;
 
 const nyServices = services.filter((s) =>
   ['us-tax-returns', 'self-assessment', 'us-uk-tax-treaty', 'cross-border-tax-planning', 'business-structuring', 'fbar-filing']

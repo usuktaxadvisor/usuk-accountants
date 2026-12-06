@@ -3,7 +3,7 @@ title: "Form 5471 Explained for Americans in the UK"
 description: "Form 5471 is the IRS information return for US owners of foreign corporations, including UK limited companies. Here's who has to file it, the filer categories, the schedules, the $10,000 penalty, and how it fits with GILTI and the check-the-box election."
 date: "2026-06-27"
 author: "sam-h"
-reviewedBy: "briana"
+reviewedBy: "sal-t"
 category: "Business & Self-Employment"
 faqs:
   - q: "What is Form 5471?"
