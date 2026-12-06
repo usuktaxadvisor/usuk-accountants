@@ -45,9 +45,9 @@ export const teamCredentials: Record<string, TeamCredential[]> = {
     { body: 'EA', label: 'EA — IRS Enrolled Agent (US)', status: 'verified' },
   ],
   'junaid-r': [
-    { body: 'ACCA', label: 'ACCA — Chartered Certified Accountant', status: 'verified' },
-    { body: 'ACA', label: 'ACA — Associate Chartered Accountant (ICAEW)', status: 'verified' },
-    { body: 'EA', label: 'EA — IRS Enrolled Agent (US)', status: 'verified' },
+    { body: 'ACCA', label: 'ACCA — Chartered Certified Accountant', status: 'verified', verifiedDate: '2026-12-06' },
+    { body: 'ACA', label: 'ACA — Associate Chartered Accountant (ICAEW)', status: 'verified', verifiedDate: '2026-12-06' },
+    { body: 'EA', label: 'EA — IRS Enrolled Agent (US)', status: 'verified', verifiedDate: '2026-12-06' },
   ],
   'sarah-j': [
     { body: 'ACA', label: 'ACA — Associate Chartered Accountant (ICAEW)', status: 'verified', verifiedDate: '2026-07-02' },
@@ -61,7 +61,7 @@ export const teamCredentials: Record<string, TeamCredential[]> = {
     { body: 'AAT', label: 'AAT — Association of Accounting Technicians', status: 'verified', verifiedDate: '2026-07-02' },
   ],
   'olivia-s': [
-    { body: 'MBA', label: 'MBA — Accounting & Finance', status: 'verified' },
+    { body: 'MBA', label: 'MBA — Accounting & Finance', status: 'verified', verifiedDate: '2026-12-06' },
   ],
 };
 
