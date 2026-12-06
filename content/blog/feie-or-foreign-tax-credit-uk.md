@@ -4,7 +4,7 @@ title: "FEIE or Foreign Tax Credit: Which Should I Use in the UK?"
 description: "Two main tools stop Americans in the UK being taxed twice: the Foreign Earned Income Exclusion and the Foreign Tax Credit. For most people in the UK, the Foreign Tax Credit is the better fit. This guide explains why, and when the FEIE still makes sense."
 date: "2026-06-26"
 author: "sam-h"
-reviewedBy: "briana"
+reviewedBy: "sal-t"
 category: "US Tax"
 faqs:
   - q: "Should I use the FEIE or the Foreign Tax Credit in the UK?"

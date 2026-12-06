@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 };
 
 const author = authors.find((a) => a.slug === 'sam-h')!;
-const reviewedBy = authors.find((a) => a.slug === 'briana')!;
+const reviewedBy = authors.find((a) => a.slug === 'sal-t')!;
 
 const relevant = services.filter((s) =>
   ['startup-accounting', 'corporation-tax', 'company-accounts', 'form-5471', 'tax-planning', 'payroll']

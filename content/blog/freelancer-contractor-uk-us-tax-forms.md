@@ -5,7 +5,7 @@ description: "An American freelancing or contracting in the UK won't get a 1099 
 date: "2026-06-27"
 updated: "2026-10-27"
 author: "sam-h"
-reviewedBy: "briana"
+reviewedBy: "sal-t"
 category: "Business & Self-Employment"
 faqs:
   - q: "What US tax forms does an American freelancer in the UK need?"

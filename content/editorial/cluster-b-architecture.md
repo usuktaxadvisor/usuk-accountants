@@ -51,13 +51,13 @@ Thresholds have been stable since 2011 but always confirm for the active tax yea
 Each owns a distinct question. No two compete.
 
 1. PILLAR — "Do I Have to File US Taxes If I Live in the UK?" — slug: do-i-have-to-file-us-taxes-living-in-uk — owns the umbrella "do I file at all" question — Reviewer: Katie M.
-2. "FBAR vs FATCA: What's the Difference?" — slug: fbar-vs-fatca-difference — owns the two-reporting-regimes comparison — Reviewer: Briana
+2. "FBAR vs FATCA: What's the Difference?" — slug: fbar-vs-fatca-difference — owns the two-reporting-regimes comparison — Reviewer: Sal T.
 3. "US Tax Deadlines for Americans Abroad" — slug: us-tax-deadlines-americans-abroad — owns dates, extensions, the June 15 rule — Reviewer: Katie M.
-4. "Do I Owe US Tax If I Already Pay UK Tax?" — slug: do-i-owe-us-tax-if-i-pay-uk-tax — owns tax owed vs tax filed (FEIE/FTC) — Reviewer: Briana
+4. "Do I Owe US Tax If I Already Pay UK Tax?" — slug: do-i-owe-us-tax-if-i-pay-uk-tax — owns tax owed vs tax filed (FEIE/FTC) — Reviewer: Sal T.
 5. "What Counts Toward the FBAR $10,000 Threshold?" — slug: what-counts-fbar-threshold — owns the aggregate-account mechanics — Reviewer: Katie M.
-6. "Form 8938 Thresholds for Americans in the UK" — slug: form-8938-thresholds-uk — owns the FATCA threshold detail — Reviewer: Briana
+6. "Form 8938 Thresholds for Americans in the UK" — slug: form-8938-thresholds-uk — owns the FATCA threshold detail — Reviewer: Sal T.
 7. "Your First US Tax Return as an American in the UK" — slug: first-us-tax-return-american-uk — owns the first-year/just-moved checklist — Reviewer: Katie M.
-8. "Did OBBBA Change US Expat Filing?" — slug: did-obbba-change-expat-filing — owns the 2025-law myth-buster (GEO edge) — Reviewer: Briana
+8. "Did OBBBA Change US Expat Filing?" — slug: did-obbba-change-expat-filing — owns the 2025-law myth-buster (GEO edge) — Reviewer: Sal T.
 
 Cannibalisation guard: pillar (1) owns whether you file; #4 owns whether you owe
 (distinct — filing is not owing); #2/#5/#6 split the reporting layer three ways (comparison /
@@ -104,7 +104,7 @@ top-of-funnel hub.
 
 ## Reviewer allocation
 
-US-focused cluster to US reviewers throughout. Katie M. x4, Briana x4 (balanced). No UK reviewer
+US-focused cluster to US reviewers throughout. Katie M. x4, Sal T. x4 (balanced). No UK reviewer
 needed since this is US-filing fundamentals, though #4 (owe vs file) touches UK tax and could
 take a UK second-check if desired.
 

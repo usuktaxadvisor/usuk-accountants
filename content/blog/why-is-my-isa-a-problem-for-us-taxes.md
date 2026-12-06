@@ -5,7 +5,7 @@ description: "ISAs are tax-free in the UK, but for US citizens they can be a cos
 date: "2026-06-26"
 updated: "2026-10-27"
 author: "sam-h"
-reviewedBy: "briana"
+reviewedBy: "sal-t"
 category: "Cross-Border"
 faqs:
   - q: "Is an ISA tax-free for US citizens?"

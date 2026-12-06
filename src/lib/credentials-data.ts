@@ -44,8 +44,10 @@ export const teamCredentials: Record<string, TeamCredential[]> = {
     { body: 'ACCA', label: 'ACCA — Chartered Certified Accountant', status: 'verified' },
     { body: 'EA', label: 'EA — IRS Enrolled Agent (US)', status: 'verified' },
   ],
-  'briana': [
-    { body: 'CPA', label: 'CPA — Certified Public Accountant (US)', status: 'verified', verifiedDate: '2026-07-02' },
+  'junaid-r': [
+    { body: 'ACCA', label: 'ACCA — Chartered Certified Accountant', status: 'verified' },
+    { body: 'ACA', label: 'ACA — Associate Chartered Accountant (ICAEW)', status: 'verified' },
+    { body: 'EA', label: 'EA — IRS Enrolled Agent (US)', status: 'verified' },
   ],
   'sarah-j': [
     { body: 'ACA', label: 'ACA — Associate Chartered Accountant (ICAEW)', status: 'verified', verifiedDate: '2026-07-02' },

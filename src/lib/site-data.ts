@@ -416,7 +416,7 @@ export const testimonials: Testimonial[] = [];
 export const team: TeamMember[] = [
   { name: 'Sam', role: 'Founder & Lead Advisor', credentials: [], jurisdictions: ['US', 'UK', 'Cross-Border'], initials: 'S', href: '/about/team/sam-h' },
   { name: 'Sal', role: 'Senior US \u0026 UK Tax Manager', credentials: [], jurisdictions: ['US Federal', 'US State', 'UK'], initials: 'S', href: '/about/team/sal-t' },
-  { name: 'Briana', role: 'Senior US Accountant', credentials: [], jurisdictions: ['US Federal', 'US State'], initials: 'B', href: '/about/team/briana' },
+  { name: 'Junaid', role: 'Senior Taxation \u0026 Accounts Specialist', credentials: [], jurisdictions: ['US Federal', 'UK'], initials: 'J', href: '/about/team/junaid-r' },
   { name: 'Sarah', role: 'UK Accountant', credentials: [], jurisdictions: ['UK', 'HMRC'], initials: 'S', href: '/about/team/sarah-j' },
   { name: 'Kristina', role: 'UK Tax Accountant', credentials: [], jurisdictions: ['UK', 'HMRC'], initials: 'K', href: '/about/team/kristina' },
   { name: 'Shezi', role: 'Finance Manager', credentials: [], jurisdictions: ['US', 'UK'], initials: 'S', href: '/about/team/shezi-r' },
