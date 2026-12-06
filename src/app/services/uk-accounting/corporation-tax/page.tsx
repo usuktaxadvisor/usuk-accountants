@@ -183,6 +183,7 @@ export default function CorporationTax() {
         links={[
           { label: 'How UK corporation tax and US tax interact', href: '/resources/blog/uk-corporation-tax-and-us-tax-interact', description: 'Double-taxation mechanics for US owners' },
           { label: 'GILTI/NCTI rules for UK companies', href: '/resources/blog/gilti-ncti-rules-americans-uk-companies', description: 'US tax on retained company profits' },
+          { label: 'UK Corporation Tax estimator', href: '/resources/calculators/corporation-tax', description: 'Estimate the bill, including marginal relief' },
         ]}
       />
 

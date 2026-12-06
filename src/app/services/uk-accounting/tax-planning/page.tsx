@@ -196,6 +196,7 @@ export default function TaxPlanning() {
           { label: 'Form 5471 (US owners)', href: '/services/us-expat-tax/form-5471', description: 'US rules for your UK company' },
           { label: 'Company Accounts', href: '/services/uk-accounting/company-accounts', description: 'Year-end accounts and filing' },
           { label: 'Dual Citizens', href: '/who-we-help/dual-citizens', description: 'US/UK dual-citizen guidance' },
+          { label: 'UK vs US capital gains estimator', href: '/resources/calculators/uk-us-cgt', description: 'Compare the tax on a gain in each country' },
         ]}
       />
     </PageShell>
