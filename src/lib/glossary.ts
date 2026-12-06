@@ -299,7 +299,49 @@ export const glossaryTerms: GlossaryTerm[] = [
     category: 'Entity & Business',
     related: [
       { label: 'Section 962 election explained', href: '/resources/blog/section-962-election-explained' },
+      { label: 'Form 5471', href: '/resources/glossary/form-5471' },
+      { label: 'Form 5471 filing for US owners', href: '/services/us-expat-tax/form-5471' },
     ],
+    sections: [
+      {
+        "heading": "Who can make it",
+        "body": [
+          "Only an individual who is a US shareholder of a controlled foreign corporation can make the election. For most of our clients that means a US citizen or green card holder who owns 10% or more of a UK limited company that is controlled by US shareholders."
+        ]
+      },
+      {
+        "heading": "What it changes",
+        "body": [
+          "The income the US already attributes to you from the company is taxed as if a US corporation had received it. That gives you the corporate rate, and it lets you count the UK Corporation Tax the company paid as a credit against the US charge.",
+          "Without the election an individual generally cannot use the company's UK tax in this way, which is why the same profit can end up taxed in both countries."
+        ]
+      },
+      {
+        "heading": "The cost: later distributions",
+        "body": [
+          "The election does not make the profit tax-free for good. When the company later pays those earnings out to you, the distribution is taxed to the extent it is more than the US tax you already paid under the election. For some owners the election is partly a matter of timing, so it has to be looked at alongside your plans for dividends."
+        ]
+      },
+      {
+        "heading": "How and when it is made",
+        "body": [
+          "The election is made for one tax year at a time, with your US return for that year. Once made for a year it can only be withdrawn with IRS consent. Because it is yearly, it can be used in the years it helps and left out in the years it does not."
+        ]
+      },
+      {
+        "heading": "What it does not remove",
+        "body": [
+          "The election changes how the income is taxed. It does not remove the reporting. Form 5471 for the company is still required, and the earnings, credits and later distributions have to be tracked from year to year."
+        ]
+      }
+    ],
+    sources: [
+      {
+        "label": "26 U.S.C. 962: Election by individuals to be subject to tax at corporate rates",
+        "href": "https://www.law.cornell.edu/uscode/text/26/962"
+      }
+    ],
+    checked: 'December 2026',
   },
   {
     slug: 'pfic',
@@ -690,7 +732,58 @@ export const glossaryTerms: GlossaryTerm[] = [
     related: [
       { label: 'Do I pay US tax on my UK pension?', href: '/resources/blog/do-i-pay-us-tax-on-my-uk-pension' },
       { label: 'Form 3520-A explained', href: '/resources/forms/form-3520-a' },
+      { label: 'Form 3520 explained', href: '/resources/forms/form-3520' },
+      { label: 'Form 3520-A', href: '/resources/glossary/form-3520-a' },
     ],
+    sections: [
+      {
+        "heading": "Who has to file",
+        "body": [
+          "A US person files Form 3520 for a year in which they transfer money or property to a foreign trust, are treated as the owner of one, receive a distribution from one, or receive large gifts or inheritances from foreign persons.",
+          "For gifts and inheritances from a foreign individual or a foreign estate, the form is required once the total for the year is more than $100,000. A much lower threshold, adjusted each year, applies to gifts from foreign companies and partnerships."
+        ]
+      },
+      {
+        "heading": "The gift is reported, not taxed",
+        "body": [
+          "A gift or inheritance from a foreign person is not income, so Form 3520 does not create a US tax bill on it. It is an information return. The risk lies in not filing it."
+        ]
+      },
+      {
+        "heading": "When and how it is filed",
+        "body": [
+          "Form 3520 is due on the same date as your US income tax return, including any extension of that return. It is not attached to the return. It is sent to the IRS separately, to the address in the form instructions."
+        ]
+      },
+      {
+        "heading": "Penalties",
+        "body": [
+          "For foreign trusts, the penalty for an unreported contribution or distribution is the greater of $10,000 or 35% of the amount. For an unreported foreign gift it is 5% of the gift for each month it goes unreported, up to 25%.",
+          "The IRS can remove or reduce a penalty where there was reasonable cause for the failure."
+        ]
+      },
+      {
+        "heading": "UK pensions and other arrangements",
+        "body": [
+          "Some UK arrangements are treated as foreign trusts for US purposes. Revenue Procedure 2020-17 exempts certain tax-favoured pension and savings trusts from this reporting where its conditions are met. Whether a particular UK plan qualifies depends on its terms, and the exemption does not remove FBAR or Form 8938 reporting."
+        ]
+      }
+    ],
+    sources: [
+      {
+        "label": "IRS: Gifts from foreign person",
+        "href": "https://www.irs.gov/businesses/gifts-from-foreign-person"
+      },
+      {
+        "label": "IRS: Instructions for Form 3520",
+        "href": "https://www.irs.gov/instructions/i3520"
+      },
+      {
+        "label": "IRS: International information reporting penalties",
+        "href": "https://www.irs.gov/payments/international-information-reporting-penalties"
+      }
+    ],
+    checked: 'December 2026',
   },
   {
     slug: 'exit-tax',

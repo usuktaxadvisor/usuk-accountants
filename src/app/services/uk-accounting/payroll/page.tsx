@@ -184,6 +184,7 @@ export default function Payroll() {
           { label: 'Self Assessment', href: '/services/uk-accounting/self-assessment', description: 'Director and personal tax returns' },
           { label: 'VAT Returns', href: '/services/uk-accounting/vat-returns', description: 'VAT registration and filing' },
           { label: 'UK Citizens in the US', href: '/who-we-help/uk-citizens-in-us', description: 'Cross-border employment guidance' },
+          { label: 'PAYE refund estimator', href: '/resources/calculators/paye-refund', description: 'Check for overpaid tax through PAYE' },
         ]}
       />
     </PageShell>
