@@ -101,7 +101,7 @@ export const authors: Author[] = [
     sameAs: [
       { label: 'LinkedIn', href: '#' },
     ],
-    reviewedBy: 'Nicola M., ACCA',
+    reviewedBy: 'Sal T., ACCA EA',
   },
   {
     slug: 'sal-t',
@@ -167,17 +167,15 @@ export const authors: Author[] = [
     reviewedBy: 'Sam H., ACCA ACA',
   },
   {
-    slug: 'nicola-m',
-    name: 'Nicola M.',
-    role: 'Audit Officer',
-    initials: 'NM',
-    credentials: ['ACCA'],
-    jurisdictions: ['UK', 'US'],
-    yearsExperience: 3,
-    bio: 'Nicola is an ACCA-qualified accountant responsible for quality assurance and internal review across the firm\u2019s cross-border work. Before a filing leaves the firm, it is checked against professional standards on both the US and UK sides, and that review process is Nicola\u2019s remit. She focuses on documentation, regulatory compliance and consistency, making sure that the position taken on a client\u2019s US return and their UK return are coherent and defensible. It is the assurance layer that lets the firm stand behind the work it delivers.',
-    expertise: ['quality assurance', 'regulatory compliance', 'file & peer review', 'documentation standards', 'cross-border consistency'],
+    slug: 'olivia-s',
+    name: 'Olivia Smith',
+    role: 'Business Development Manager',
+    initials: 'OS',
+    credentials: ['MBA'],
+    jurisdictions: [],
+    bio: 'Olivia Smith is our Business Development Manager and holds an MBA in Accounting & Finance. Olivia is usually the first person a new client hears from. The role is to understand what someone needs, explain how the firm works and what a piece of work will involve, and see a new client through onboarding to the right member of the tax team. Olivia does not give tax advice. That comes from the qualified accountants and tax advisers who prepare and review the work.',
+    expertise: ['New client enquiries', 'Scoping and quotes', 'Client onboarding', 'Client communication'],
     sameAs: [{ label: 'LinkedIn', href: '#' }],
-    reviewedBy: 'Sam H., ACCA ACA',
   },
 ]
 

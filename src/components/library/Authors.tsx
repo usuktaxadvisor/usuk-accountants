@@ -104,10 +104,12 @@ export function AuthorProfile({ author }: { author: Author }) {
                 <dd className="font-medium text-ink">{credentialCodesFor(author.slug).join(', ')}</dd>
               </div>
             )}
-            <div className="flex justify-between border-b border-mist pb-2">
-              <dt className="text-muted">Jurisdictions</dt>
-              <dd className="font-medium text-ink">{author.jurisdictions.join(', ')}</dd>
-            </div>
+            {author.jurisdictions.length > 0 && (
+              <div className="flex justify-between border-b border-mist pb-2">
+                <dt className="text-muted">Jurisdictions</dt>
+                <dd className="font-medium text-ink">{author.jurisdictions.join(', ')}</dd>
+              </div>
+            )}
             {author.reviewedBy && (
               <div className="flex justify-between border-b border-mist pb-2">
                 <dt className="text-muted">Reviews work with</dt>

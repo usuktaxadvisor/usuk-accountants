@@ -34,6 +34,7 @@ const nextConfig = {
       { source: '/team', destination: '/about/team', permanent: true },
       { source: '/about/team/katie-m', destination: '/about/team/sal-t', permanent: true },
       { source: '/about/team/briana', destination: '/about/team/junaid-r', permanent: true },
+      { source: '/about/team/nicola-m', destination: '/about/team/olivia-s', permanent: true },
       { source: '/booking', destination: '/book', permanent: true },
       { source: '/consultation', destination: '/book', permanent: true },
     ];
