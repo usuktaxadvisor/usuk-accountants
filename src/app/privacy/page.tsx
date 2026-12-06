@@ -21,7 +21,7 @@ export default function PrivacyPage() {
         <PolicyPage
           eyebrow="Privacy & data"
           title="Privacy policy"
-          lastUpdated="June 2026"
+          lastUpdated="December 2026"
           intro="Tax work involves sensitive personal and financial data. This policy explains what we collect, why, how we protect it, and the rights you have over it."
           sections={privacyPolicy}
         />
