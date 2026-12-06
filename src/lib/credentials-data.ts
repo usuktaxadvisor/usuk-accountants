@@ -15,7 +15,7 @@
 export type CredentialBody =
   | 'ACCA' | 'AICPA' | 'IRS Enrolled Agent'
   | 'EA' | 'ATT' | 'CIOT' | 'CPA' | 'CTA'
-  | 'ACA' | 'CIMA' | 'AAT' | 'Other';
+  | 'ACA' | 'CIMA' | 'AAT' | 'MBA' | 'Other';
 
 export interface TeamCredential {
   body: CredentialBody;
@@ -60,8 +60,8 @@ export const teamCredentials: Record<string, TeamCredential[]> = {
     { body: 'CIMA', label: 'CIMA — Chartered Management Accountant', status: 'verified', verifiedDate: '2026-07-02' },
     { body: 'AAT', label: 'AAT — Association of Accounting Technicians', status: 'verified', verifiedDate: '2026-07-02' },
   ],
-  'nicola-m': [
-    { body: 'ACCA', label: 'ACCA — Chartered Certified Accountant', status: 'verified', verifiedDate: '2026-07-02' },
+  'olivia-s': [
+    { body: 'MBA', label: 'MBA — Accounting & Finance', status: 'verified' },
   ],
 };
 

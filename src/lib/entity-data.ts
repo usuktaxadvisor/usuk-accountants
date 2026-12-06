@@ -81,7 +81,7 @@ export const personProfiles: Record<string, string[]> = {
   'sarah-j': [],
   'kristina': [],
   'shezi-r': [],
-  'nicola-m': [],
+  'olivia-s': [],
 };
 
 /** Live sameAs URLs for a given person. */

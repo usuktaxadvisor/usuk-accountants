@@ -420,7 +420,7 @@ export const team: TeamMember[] = [
   { name: 'Sarah', role: 'UK Accountant', credentials: [], jurisdictions: ['UK', 'HMRC'], initials: 'S', href: '/about/team/sarah-j' },
   { name: 'Kristina', role: 'UK Tax Accountant', credentials: [], jurisdictions: ['UK', 'HMRC'], initials: 'K', href: '/about/team/kristina' },
   { name: 'Shezi', role: 'Finance Manager', credentials: [], jurisdictions: ['US', 'UK'], initials: 'S', href: '/about/team/shezi-r' },
-  { name: 'Nicola M.', role: 'Audit Officer', credentials: [], jurisdictions: ['US', 'UK'], initials: 'NM', href: '/about/team/nicola-m' },
+  { name: 'Olivia Smith', role: 'Business Development Manager', credentials: [], jurisdictions: [], initials: 'OS', href: '/about/team/olivia-s' },
 ];
 
 /**
