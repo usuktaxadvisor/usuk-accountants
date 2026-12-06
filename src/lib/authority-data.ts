@@ -202,7 +202,7 @@ export const reviewPolicy: PolicySection[] = [
 ];
 
 export const privacyPolicy: PolicySection[] = [
-  { heading: 'Who we are', body: ['US UK Accountants provides cross-border tax and accounting services. This policy explains what personal data we collect, why, and your rights over it. We act as a data controller under UK GDPR and the Data Protection Act 2018.'] },
+  { heading: 'Who we are', body: ['US UK Accountants provides cross-border tax and accounting services. This policy explains what personal data we collect, why, and your rights over it. We act as a data controller under UK GDPR and the Data Protection Act 2018.', 'US UK Accountants Ltd is registered with the Information Commissioner\'s Office (ICO) as a data controller. Our registration reference is ZC296437, which you can check on the ICO public register at ico.org.uk/register.'] },
   { heading: 'What we collect', body: ['Contact details you provide (name, email, phone); information needed to prepare your tax filings (income, accounts, residency, identifiers such as SSN/ITIN/NINO where required); and limited technical data from your visit (such as analytics, where consented).'] },
   { heading: 'Why we process it', body: ['To respond to enquiries, deliver our services, meet our own legal and regulatory obligations (including anti-money-laundering and tax filing requirements), and, where you consent, to send you updates.'] },
   { heading: 'Legal bases', body: ['We rely on: performance of a contract; legal obligation; legitimate interests (running and improving our practice); and consent (for marketing and non-essential cookies). You can withdraw consent at any time.'] },
