@@ -231,6 +231,40 @@ export function typedNameMismatch(typed: string, registeredFullName: string): st
   return 'Your typed signature must be your own name as registered with us. If your name is shown incorrectly, please contact US UK Accountants so we can correct it before you sign.';
 }
 
+/* ───────────── Legal signing name ───────────── */
+
+/**
+ * The name a person signs in. A legal name recorded by staff wins; until one is recorded the name is
+ * first name + last name, which is how every record behaved before legal names existed.
+ */
+export function signingNameOf(u: { legalName?: string | null; firstName?: string | null; lastName?: string | null }): string {
+  const legal = (u.legalName ?? '').replace(/\s+/g, ' ').trim();
+  return legal || [u.firstName, u.lastName].filter(Boolean).join(' ').replace(/\s+/g, ' ').trim();
+}
+
+/**
+ * Validates a legal name typed by staff. An empty value clears the legal name (back to first + last name).
+ * Otherwise: a first and a last name at least, letters with spaces, hyphens, apostrophes and full stops only.
+ */
+export function validateLegalName(raw: unknown): { ok: true; value: string | null } | { ok: false; reason: string } {
+  if (raw === null || raw === undefined) return { ok: true, value: null };
+  if (typeof raw !== 'string') return { ok: false, reason: 'Enter the legal name as text.' };
+  const v = raw.normalize('NFC').replace(/\s+/g, ' ').trim();
+  if (!v) return { ok: true, value: null };
+  if (v.length > 120) return { ok: false, reason: 'That name is too long (120 characters at most).' };
+  if (!/^[\p{L}\p{M}][\p{L}\p{M} .'’-]*$/u.test(v)) return { ok: false, reason: 'A legal name can contain letters, spaces, hyphens, apostrophes and full stops only.' };
+  if (v.split(' ').filter(w => /\p{L}/u.test(w)).length < 2) return { ok: false, reason: 'Enter the full legal name: first name and last name at least.' };
+  return { ok: true, value: v };
+}
+
+/** True when the name frozen on a request no longer matches the name the person now signs in. */
+export function signingNameChanged(nameOnRequest: string, currentSigningName: string): boolean {
+  const norm = (x: string) => x.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  return norm(nameOnRequest) !== norm(currentSigningName);
+}
+
+export const NAME_OUTDATED_MESSAGE = 'Your name on our records has been corrected since this request was sent, so it can no longer be signed. We will send you a fresh request in your correct name. Nothing has been signed.';
+
 export function normaliseSignature(method: unknown, typed: unknown, png: unknown): { ok: true; method: SignatureMethod; text: string | null; png: string | null } | { ok: false; reason: string } {
   if (method === 'TYPED') {
     const t = String(typed ?? '').trim().slice(0, 120);

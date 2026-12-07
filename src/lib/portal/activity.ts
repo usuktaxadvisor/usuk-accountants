@@ -32,7 +32,7 @@ export async function clientActivity(clientId: string, base: string): Promise<Ac
   const audits = await db.select({ a: tables.auditLogs, f: tables.users.firstName, l: tables.users.lastName, e: tables.users.email })
     .from(tables.auditLogs).leftJoin(tables.users, eq(tables.users.id, tables.auditLogs.actorUserId))
     .where(and(
-      inArray(tables.auditLogs.action, ['STATUS_CHANGE', 'REQUEST_REMINDER_SENT', 'REQUEST_DEADLINE_SET', 'ENGAGEMENT_CREATED', 'ENGAGEMENT_UPDATED', 'ENGAGEMENT_ROLLED_OVER', 'DEADLINE_ADDED', 'DEADLINE_DONE', 'DEADLINE_REOPENED', 'RESET_LINK_SENT', 'CLIENT_MEMBER_ADDED', 'CLIENT_MEMBER_REMOVED', 'IDV_RECORDED', 'REQUEST_REMOVED']),
+      inArray(tables.auditLogs.action, ['STATUS_CHANGE', 'REQUEST_REMINDER_SENT', 'REQUEST_DEADLINE_SET', 'ENGAGEMENT_CREATED', 'ENGAGEMENT_UPDATED', 'ENGAGEMENT_ROLLED_OVER', 'DEADLINE_ADDED', 'DEADLINE_DONE', 'DEADLINE_REOPENED', 'RESET_LINK_SENT', 'CLIENT_MEMBER_ADDED', 'CLIENT_MEMBER_REMOVED', 'LEGAL_NAME_CHANGED', 'IDV_RECORDED', 'REQUEST_REMOVED']),
       ids.length ? sql`(${tables.auditLogs.meta}->>'clientId' = ${clientId} or ${inArray(tables.auditLogs.targetId, ids)})` : sql`${tables.auditLogs.meta}->>'clientId' = ${clientId}`,
     ));
   // A removed request is no longer in the table; its audit record keeps the title for the rest of its history.
@@ -61,6 +61,7 @@ export async function clientActivity(clientId: string, base: string): Promise<Ac
       case 'RESET_LINK_SENT': text = `Password-reset link ${m.sent ? 'emailed' : 'could not be emailed'}`; kind = 'access'; break;
       case 'CLIENT_MEMBER_ADDED': text = 'Person added to the client'; kind = 'access'; break;
       case 'CLIENT_MEMBER_REMOVED': text = 'Person removed from the client'; kind = 'access'; break;
+      case 'LEGAL_NAME_CHANGED': text = m.newLegalName ? `Legal signing name changed from “${String(m.previousSigningName ?? '')}” to “${String(m.newSigningName ?? '')}”` : `Legal signing name removed; signs as “${String(m.newSigningName ?? '')}” (was “${String(m.previousSigningName ?? '')}”)`; kind = 'access'; break;
       case 'IDV_RECORDED': text = 'Identity verification recorded'; kind = 'signature'; break;
       case 'REQUEST_REMOVED': text = `Removed request “${String(m.title ?? 'request')}”${m.reason ? ` (${String(m.reason)})` : ''}. The client was not emailed`; break;
     }

@@ -6,8 +6,8 @@ import { db, tables } from '@/lib/portal/db';
 import { clientExists } from '@/lib/portal/client-overview';
 import { listDeliveriesForClient } from '@/lib/portal/deliveries';
 import { listRequestsForClient, latestIdentityVerification } from '@/lib/portal/esign-store';
-import { SIG_ACTION_LABEL, SIG_STATUS_LABEL } from '@/lib/portal/esign';
-import { listSigningMembers } from '@/lib/portal/members';
+import { SIG_ACTION_LABEL, SIG_STATUS_LABEL, signingNameChanged } from '@/lib/portal/esign';
+import { listMembers, listSigningMembers } from '@/lib/portal/members';
 import SignatureRequestForm from '@/components/portal/SignatureRequestForm';
 import IdvForm from '@/components/portal/IdvForm';
 import { EmptyNote, Pill, btn, shortDate } from '@/components/portal/classic/ui';
@@ -32,6 +32,7 @@ export default async function SignaturesSection({ params }: { params: Promise<{ 
     .where(inArray(tables.signatureRequestDocuments.requestId, ids)) : [];
   const deliveries = await listDeliveriesForClient(id);
   const signingMembers = await listSigningMembers(id);
+  const nameNow = new Map((await listMembers(id)).map(m => [m.userId, m.signingName]));
   const idv = await latestIdentityVerification(id, client.userId);
   const hasIdv = !!idv && (!idv.validUntil || idv.validUntil > new Date());
 
@@ -43,6 +44,9 @@ export default async function SignaturesSection({ params }: { params: Promise<{ 
     const who = signers.filter(s => s.requestId === r.id).sort((a, b) => a.sequence - b.sequence);
     const linked = docs.filter(d => d.requestId === r.id);
     const overdue = r.dueAt && r.dueAt < new Date() && OPEN.includes(r.status);
+    // An open request frozen in a name the person no longer signs in cannot be signed; staff must replace it.
+    const stale = OPEN.includes(r.status) && r.action !== 'APPROVAL'
+      ? who.filter(s => !['SIGNED', 'DECLINED'].includes(s.status) && nameNow.has(s.userId) && signingNameChanged(s.fullName, nameNow.get(s.userId) ?? s.fullName)) : [];
     return (
       <article key={r.id} id={`s-${r.id}`} className={`scroll-mt-24 rounded-md border bg-white ${overdue ? 'border-crimson/40' : 'border-mist'}`}>
         <div className="flex flex-wrap items-start justify-between gap-3 px-5 pb-3 pt-4">
@@ -52,6 +56,11 @@ export default async function SignaturesSection({ params }: { params: Promise<{ 
           </div>
           <Pill tone={r.status === 'COMPLETED' ? 'done' : OPEN.includes(r.status) ? 'waiting' : 'muted'}>{SIG_STATUS_LABEL[r.status]}</Pill>
         </div>
+        {stale.length ? (
+          <p className="border-t border-crimson/40 bg-crimson/5 px-5 py-3 text-xs font-semibold text-crimson" role="alert">
+            This request can no longer be signed. It was sent in the name {stale.map(s => `“${s.fullName}”`).join(', ')}, and the legal name is now {stale.map(s => `“${nameNow.get(s.userId)}”`).join(', ')}. Open “Full record and actions”, withdraw it, then send a new request.
+          </p>
+        ) : null}
         <ul className="divide-y divide-mist/70 border-t border-mist px-5">
           {who.map(s => {
             const doneAt = s.signedAt ?? s.approvedAt ?? s.declinedAt;

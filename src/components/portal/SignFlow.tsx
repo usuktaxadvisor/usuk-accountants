@@ -7,7 +7,7 @@ import { useRouter } from 'next/navigation';
 type Bundle = {
   request: { id: string; title: string; action: 'APPROVAL' | 'SIGNATURE' | 'APPROVAL_AND_SIGNATURE'; docKind: string; status: string; message: string | null; dueAt: string | null; completedAt: string | null; sealedAvailable: boolean };
   documents: Array<{ deliveryId: string; title: string; originalName: string; version: number; frozenSha256: string; requiresSignature: boolean }>;
-  signer: { id: string; fullName: string; status: string; step: 'VIEW' | 'CONSENT' | 'APPROVE' | 'SIGN' | 'DONE'; myTurn: boolean; otpVerified: boolean };
+  signer: { id: string; fullName: string; status: string; step: 'VIEW' | 'CONSENT' | 'APPROVE' | 'SIGN' | 'DONE'; myTurn: boolean; otpVerified: boolean; nameOutdated?: boolean };
   otherSigners: Array<{ fullName: string; status: string; sequence: number }>;
   consent: { version: string; text: string };
   fields: Array<{ id: string; type: string; page: number; label: string | null; required: boolean }>;
@@ -203,7 +203,9 @@ export default function SignFlow({ requestId }: { requestId: string }) {
       {stage === 'sign' ? (
         <section className="rounded-md border border-mist bg-white p-4 sm:p-5">
           <p className="text-sm font-semibold text-ink">Your signature</p>
-          <p className="mt-1 text-sm text-ink">You are signing as <strong>{b.signer.fullName}</strong>.{' '}
+          {b.signer.nameOutdated ? <p className="mt-2 rounded-md border border-red-600 px-4 py-3 text-sm text-red-700" role="alert">Your name on our records has been corrected since this request was sent, so it can no longer be signed. We will send you a fresh request in your correct name. You do not need to do anything here.</p> : null}
+          {b.signer.nameOutdated ? null : <p className="mt-2 rounded-md border border-mist bg-porcelain px-4 py-3 text-sm text-ink">Sign in this name: <strong className="text-base text-navy-ink">{b.signer.fullName}</strong></p>}
+          <p className="mt-2 text-sm text-ink">You are signing as <strong>{b.signer.fullName}</strong>.{' '}
             <button type="button" onClick={() => setNameHelp(v => !v)} className="text-xs font-semibold text-navy-ink underline">My name is incorrect</button></p>
           {nameHelp ? <p className="mt-2 rounded-md border border-mist bg-porcelain px-4 py-3 text-xs text-ink" role="note">Your signature must be in the name we hold for you. If this name is wrong, please do not sign yet — contact US UK Accountants (hello@usukaccountants.com) and we will correct your record first.</p> : null}
           <div className="mt-2 flex gap-2 text-sm">
@@ -212,7 +214,7 @@ export default function SignFlow({ requestId }: { requestId: string }) {
           </div>
           {method === 'TYPED' ? (
             <div className="mt-3">
-              <label className="text-xs text-muted" htmlFor="typed-signature">Signature name (your registered name — you may adjust capitalisation or spacing)</label>
+              <label className="text-xs text-muted" htmlFor="typed-signature">Type your name as shown above. You may leave out a middle name or change capitals and spacing.</label>
               <input id="typed-signature" value={typed} onChange={e => setTyped(e.target.value)} className="mt-1 w-full rounded-md border border-mist px-3 py-2 text-sm" aria-label="Type your full name" />
               <p className="mt-2 rounded-md border border-mist bg-porcelain px-4 py-3 font-serif text-2xl italic text-navy-ink">{typed || ' '}</p>
             </div>
@@ -227,7 +229,7 @@ export default function SignFlow({ requestId }: { requestId: string }) {
           ))}
           <label className="mt-4 flex items-start gap-3 text-sm text-ink"><input type="checkbox" className="mt-1" checked={intent} onChange={e => setIntent(e.target.checked)} /> I am <strong>{b.signer.fullName}</strong> and I intend this {method === 'DRAWN' ? 'drawn signature' : 'signature'} to be my legally binding electronic signature on {b.documents.length > 1 ? 'these documents' : 'this document'}.</label>
           <div className="mt-4 flex flex-wrap gap-2">
-            <button type="button" disabled={busy || !intent} onClick={sign} className="rounded-md bg-navy-ink px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-50">{busy ? 'Signing…' : 'Sign now'}</button>
+            <button type="button" disabled={busy || !intent || !!b.signer.nameOutdated} onClick={sign} className="rounded-md bg-navy-ink px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-50">{busy ? 'Signing…' : 'Sign now'}</button>
             <button type="button" onClick={() => setDeclineOpen(v => !v)} className="rounded-md border border-mist px-4 py-2.5 text-sm font-semibold text-ink">I can&apos;t sign this</button>
           </div>
         </section>

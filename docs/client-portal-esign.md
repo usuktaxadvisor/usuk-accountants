@@ -144,6 +144,19 @@ Archived clients are listed under *Archived* (client list filter Active / Archiv
 
 Every action writes an audit event (`CLIENT_ARCHIVED`, `CLIENT_RESTORED`, `CLIENT_LOGIN_REENABLED`, `CLIENT_DATA_MINIMISED`, `CLIENT_DELETED`) with the staff user, UTC time, client, reason, and which categories were retained and deleted — never the content. Migration `0004_client_archive.sql` is additive (`archived_at`, `archived_by_id`, `archive_reason`, `archive_note`, `data_minimised_at`). The append-only triggers are untouched and there is no privileged bypass.
 
+## 8b. Legal signing name (feat/portal-legal-name, 7 Dec 2026)
+
+A person's signature is checked against the name frozen on the request when it was sent. Until now that name was always first name + last name from the invitation, with no way for staff to correct it, so a client known by a short name (or who had changed name) could not sign in their legal name.
+
+- `users.legal_name` (migration `0006_user_legal_name.sql`, nullable). Empty means "not recorded": the person signs as first + last name exactly as before, so no existing record changes behaviour.
+- Staff set it from a client's **People** tab with **Edit legal name**. Staff or admin only, checked on the server (`PATCH /api/portal/clients/[id]/members`); the person must be an active member of that client. Clients have no route to change it.
+- The login email, password, display name, client ID, memberships, documents, approvals and past signatures are not touched. Only the name used on **new** signature requests changes.
+- Each change writes `LEGAL_NAME_CHANGED` to `audit_logs` (who, when, previous and new legal name and signing name, and the open requests affected) and appears in the client's activity feed.
+- Requests already completed, declined, withdrawn or expired keep the name they were made in. An **open** request still carrying the old name is refused at signing (`409 NAME_OUTDATED`), flagged in red on the client's Signatures tab, and shown to the client as "we will send a fresh request". Staff withdraw it and send a new one.
+- The signing screen shows "Sign in this name: …" above the box. The typed name may leave out a middle name or differ in capitals, spacing and accents; first and last name must match.
+- Deploy order: apply migration 0006 to the database first, then deploy the code.
+- Tests: `tests/legal-name.test.ts` (rules) and `tests/legal-name-db.integration.test.ts` (real PostgreSQL through the real routes).
+
 ## 9. Staff workflow
 
 Clients → client → *Work for client review* → upload the PDF (existing) → **Require client action** → choose action, document type, documents, signature placement preset, optional acknowledgement, message, due date → *Send to client*. For Form 8878/8879 first **Record identity verification** (method, no ID numbers). Dashboard: *Signatures & approvals* (filter by status, search). Record page: frozen hashes, signers, event log with chain check, *View signature record (JSON)*, *Download evidence certificate*, *Download signed PDF*, *Void*.

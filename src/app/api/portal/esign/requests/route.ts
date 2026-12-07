@@ -5,7 +5,7 @@ import { requireRole, PortalAuthError } from '@/lib/portal/auth';
 import { db, tables } from '@/lib/portal/db';
 import { rateLimit } from '@/lib/portal/ratelimit';
 import { audit } from '@/lib/portal/audit';
-import { ESIGN_CONSENT_VERSION, remoteEsignPermitted } from '@/lib/portal/esign';
+import { ESIGN_CONSENT_VERSION, remoteEsignPermitted, signingNameOf } from '@/lib/portal/esign';
 import { createRequest, latestIdentityVerification, recordEvent } from '@/lib/portal/esign-store';
 import { getMembership } from '@/lib/portal/members';
 import { notifySignersOfSignatureRequest } from '@/lib/portal/esign-notify';
@@ -68,7 +68,8 @@ export async function POST(req: Request) {
     // Plain-English, actionable messages for staff — no database terminology (owner decision 28 Sep 2026).
     const who = u ? ([u.firstName, u.lastName].filter(Boolean).join(' ') || u.email) : 'This person';
     if (!u || u.role !== 'CLIENT') return NextResponse.json({ error: `${who} is not set up as a client user. Add them under "People on this client" first.` }, { status: 400 });
-    const fullName = [u.firstName, u.lastName].filter(Boolean).join(' ');
+    // The signature is made in the legal name when staff have recorded one; otherwise first + last name as before.
+    const fullName = signingNameOf(u);
     if (!fullName) return NextResponse.json({ error: `${u.email} has no name on their record. Add their full name under "People on this client" — the signature is made in that name.` }, { status: 400 });
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(u.email)) return NextResponse.json({ error: `${who} needs a valid email address before they can sign — the one-time signing code is sent there. Correct it under "People on this client".` }, { status: 400 });
     const membership = await getMembership(client.id, u.id);
