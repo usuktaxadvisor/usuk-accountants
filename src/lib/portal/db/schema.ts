@@ -16,6 +16,9 @@ export const users = pgTable('users', {
   status: userStatusEnum('status').notNull().default('INVITED'),
   firstName: text('first_name'),
   lastName: text('last_name'),
+  // Legal name for signing (0006). NULL = not recorded: signing falls back to first + last name, exactly as before.
+  // Staff-only to set; first/last name stay the preferred display name and the login is untouched.
+  legalName: text('legal_name'),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
 }, (t) => [uniqueIndex('users_email_uq').on(t.email)]);

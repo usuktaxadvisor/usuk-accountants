@@ -4,7 +4,8 @@ import { db, tables } from '@/lib/portal/db';
 import { clientSigningContext, transitionErrorResponse } from '@/lib/portal/esign-http';
 import { completeRequest, recordEvent, setSignerStatus } from '@/lib/portal/esign-store';
 import { notifyStaffOfSignatureEvent, notifySignersOfCompletion, notifyNextSigners } from '@/lib/portal/esign-notify';
-import { nextSignerStep, normaliseSignature, sha256Hex, typedNameMismatch } from '@/lib/portal/esign';
+import { nextSignerStep, normaliseSignature, sha256Hex, typedNameMismatch, signingNameChanged, NAME_OUTDATED_MESSAGE } from '@/lib/portal/esign';
+import { currentSigningName } from '@/lib/portal/members';
 
 export const runtime = 'nodejs';
 export const maxDuration = 60;
@@ -25,6 +26,9 @@ export async function POST(req: Request, ctx: { params: Promise<{ id: string }> 
   if (b.intent !== true) return NextResponse.json({ error: 'Please confirm that you intend to sign.' }, { status: 400 });
   if (nextSignerStep(request.action, signer.status) !== 'SIGN') return NextResponse.json({ error: 'Please complete the previous step first.' }, { status: 409 });
   if (!signer.otpVerifiedAt) return NextResponse.json({ error: 'Please verify the one-time code first.', code: 'OTP_REQUIRED' }, { status: 403 });
+  // The name frozen on the request must still be the name this person signs in. If staff corrected the legal name
+  // after sending, this request is out of date and must be replaced: typed, drawn and click signatures all stop here.
+  if (signingNameChanged(signer.fullName, await currentSigningName(signer.userId))) return NextResponse.json({ error: NAME_OUTDATED_MESSAGE, code: 'NAME_OUTDATED' }, { status: 409 });
   const sig = normaliseSignature(b.method, b.typedName, b.png);
   if (!sig.ok) return NextResponse.json({ error: sig.reason }, { status: 400 });
   // A typed signature must be the registered signer's own name — never an arbitrary identity (owner decision 28 Sep 2026).

@@ -43,6 +43,7 @@ export default async function PeopleSection({ params, searchParams }: { params: 
                   <td className="px-5 py-4">
                     <p className="font-semibold text-navy-ink">{m.fullName}{primary ? <span className="ml-2 align-middle"><Pill tone="waiting">Primary contact</Pill></span> : null}</p>
                     <a href={`mailto:${m.email}`} className="text-xs text-muted hover:text-navy-ink">{m.email}</a>
+                    {m.legalName ? <p className="mt-1 text-xs text-ink">Legal name for signing: <strong>{m.legalName}</strong></p> : null}
                     <p className="mt-2 flex flex-wrap gap-2 md:hidden"><span className="text-xs text-muted">{MEMBER_ROLE_LABEL[m.role as MemberRole] ?? m.role}</span><Pill tone={login.tone}>{login.label}</Pill></p>
                   </td>
                   <td className="hidden px-3 py-4 text-ink md:table-cell">{primary ? 'Primary contact' : MEMBER_ROLE_LABEL[m.role as MemberRole] ?? m.role}</td>
@@ -66,7 +67,7 @@ export default async function PeopleSection({ params, searchParams }: { params: 
       <p className="mt-2 text-xs text-muted">Each link is valid for 24 hours and goes only to that person&apos;s own email address.</p>
 
       <div className="mt-12">
-        <MembersPanel clientId={id} members={members.map(m => ({ id: m.id, userId: m.userId, fullName: m.fullName, email: m.email, role: m.role, canSign: m.canSign === 1, status: m.status, userStatus: m.userStatus, isPrimary: m.userId === client.userId }))} />
+        <MembersPanel clientId={id} members={members.map(m => ({ id: m.id, userId: m.userId, fullName: m.fullName, legalName: m.legalName, signingName: m.signingName, email: m.email, role: m.role, canSign: m.canSign === 1, status: m.status, userStatus: m.userStatus, isPrimary: m.userId === client.userId }))} />
       </div>
     </div>
   );
