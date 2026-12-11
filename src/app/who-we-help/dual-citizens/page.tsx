@@ -84,6 +84,7 @@ export default function DualCitizens() {
       <RelatedLinks
         title="Related areas"
         links={[
+          { label: 'Form 5471 (glossary)', href: '/resources/glossary/form-5471', description: 'The US form for owners of a UK limited company.' },
           { label: 'US Expat Tax', href: '/services/us-expat-tax', description: 'The US side of your dual position.' },
           { label: 'UK Accounting', href: '/services/uk-accounting', description: 'Your UK filings, coordinated.' },
           { label: 'Streamlined Filing', href: '/services/us-expat-tax/streamlined-filing', description: 'Never filed US returns? Start here.' },

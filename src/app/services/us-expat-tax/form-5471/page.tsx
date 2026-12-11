@@ -194,6 +194,7 @@ export default function Form5471() {
       <RelatedLinks
         title="Further reading"
         links={[
+          { label: 'Form 5471 (glossary)', href: '/resources/glossary/form-5471', description: 'A short definition with who files, what it asks for and the penalties' },
           {
             label: 'US Tax Returns hub',
             href: '/services/us-expat-tax/us-tax-returns/hub',

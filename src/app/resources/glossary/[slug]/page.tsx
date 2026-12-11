@@ -65,6 +65,9 @@ export default async function GlossaryTermPage({
       answer={t.short}
       author={authors.find((a) => a.slug === 'sam-h')!}
       reviewedBy={authors.find((a) => a.slug === 'sal-t')!}
+      dateModified={t.updated}
+      faqs={t.faqs}
+      about={[{ name: t.term, url: `${BASE}/${t.canonicalSlug ?? slug}#term` }]}
       crumbs={[
         { label: 'Resources', href: '/resources' },
         { label: 'Glossary', href: '/resources/glossary' },

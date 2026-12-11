@@ -211,6 +211,8 @@ export default function UsUkTaxTreaty() {
       <RelatedLinks
         title="Further reading"
         links={[
+          { label: 'Form 8833 (glossary)', href: '/resources/glossary/form-8833', description: 'When a treaty claim has to be disclosed to the IRS' },
+          { label: 'Totalization Agreement (glossary)', href: '/resources/glossary/totalization-agreement', description: 'Which country you pay social security in' },
           {
             label: 'US Tax Returns hub',
             href: '/services/us-expat-tax/us-tax-returns/hub',

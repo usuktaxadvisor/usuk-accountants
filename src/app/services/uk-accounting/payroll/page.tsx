@@ -178,6 +178,7 @@ export default function Payroll() {
       <RelatedLinks
         title="Related areas we handle"
         links={[
+          { label: 'National Insurance (glossary)', href: '/resources/glossary/national-insurance', description: 'Employee and employer rates, and how the US agreement applies' },
           { label: 'Company Accounts', href: '/services/uk-accounting/company-accounts', description: 'Year-end accounts and filing' },
           { label: 'Corporation Tax', href: '/services/uk-accounting/corporation-tax', description: 'The CT600 and company tax' },
           { label: 'Bookkeeping', href: '/services/uk-accounting/bookkeeping', description: 'Records that feed clean payroll' },

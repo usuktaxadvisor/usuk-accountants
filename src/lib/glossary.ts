@@ -23,6 +23,10 @@ export interface GlossaryTerm {
   sources?: { label: string; href: string }[];
   /** Month the entry was last checked against its sources, e.g. 'November 2026'. */
   checked?: string;
+  /** ISO date of the last substantive edit. Shown in the byline and sent as dateModified. */
+  updated?: string;
+  /** Short questions and answers shown under the entry and published as FAQ schema. */
+  faqs?: { q: string; a: string }[];
   /**
    * Set when this entry covers the same term as another entry. The page stays
    * live at its URL, but its canonical points to the main entry and it is left
@@ -42,6 +46,7 @@ export const glossaryTerms: GlossaryTerm[] = [
       'A US person — citizen, green card holder, or resident — must file an FBAR (FinCEN Form 114) when their foreign accounts together exceed $10,000 at any moment during the calendar year. It is an aggregate test, not per-account, and includes accounts you have signature authority over even if you do not own them. The FBAR is filed electronically with the Financial Crimes Enforcement Network through the BSA E-Filing System, not with the IRS, and is due 15 April with an automatic extension to 15 October.',
     category: 'Reporting',
     related: [
+      { label: 'Form 8938 (glossary)', href: '/resources/glossary/form-8938' },
       { label: 'Compare: FBAR vs Form 8938', href: '/resources/compare/fbar-vs-form-8938' },
       { label: 'Do I need to file an FBAR?', href: '/resources/blog/do-i-need-to-file-an-fbar' },
       { label: 'FBAR filing service', href: '/services/us-expat-tax/fbar-filing' },
@@ -77,6 +82,9 @@ export const glossaryTerms: GlossaryTerm[] = [
       { label: 'Compare: FBAR vs Form 8938', href: '/resources/compare/fbar-vs-form-8938' },
       { label: 'FATCA compliance service', href: '/services/us-expat-tax/fatca-compliance' },
       { label: 'Form 8938 explained', href: '/resources/forms/form-8938' },
+      { label: 'FBAR vs FATCA and Form 8938 for UK expats', href: '/resources/blog/fbar-vs-fatca-form-8938-uk-expats' },
+      { label: 'FBAR (glossary)', href: '/resources/glossary/fbar' },
+      { label: 'FATCA (glossary)', href: '/resources/glossary/fatca' },
     ],
     sections: [
       {
@@ -97,6 +105,26 @@ export const glossaryTerms: GlossaryTerm[] = [
         "body": [
           "Form 8938 goes to the IRS with your tax return. The FBAR goes to FinCEN and has its own $10,000 threshold. Filing one does not replace the other, and many Americans in the UK with pensions, savings and investments have to file both."
         ]
+      },
+      {
+        "heading": "What counts and what does not",
+        "body": [
+          "The form covers financial accounts held at a bank or other financial institution outside the United States, shares and securities issued by a non-US person that you hold outside an account, an interest in a foreign entity, and a financial contract where the issuer or the other party is not a US person.",
+          "Some things people expect to report are not on the list. Foreign property you own directly, whether your home or a rental, is not reported. Nor is foreign currency you hold directly, gold or other precious metals you hold directly, or your right to a state pension or similar benefit from a foreign government. If you hold property through a foreign company or other entity, it is your interest in that entity that is reported."
+        ]
+      },
+      {
+        "heading": "UK pensions on Form 8938",
+        "body": [
+          "An interest in a foreign pension plan is a specified foreign financial asset. Once your total is over the threshold, each UK workplace or personal pension goes on the form. The value to use is the fair market value of your interest in the plan on the last day of the year.",
+          "If you cannot readily find that value and the plan paid you nothing in the year, the IRS says to treat the value as zero. If it did pay you, the value is the amount paid to you during the year."
+        ]
+      },
+      {
+        "heading": "If you do not have to file a tax return",
+        "body": [
+          "Form 8938 only exists as part of an income tax return. If you do not have to file a return for the year, you do not file Form 8938, even if your foreign assets are above the threshold. The FBAR is a separate report with its own rules, so this exception does not carry across to it."
+        ]
       }
     ],
     sources: [
@@ -107,9 +135,28 @@ export const glossaryTerms: GlossaryTerm[] = [
       {
         "label": "IRS: International information reporting penalties",
         "href": "https://www.irs.gov/payments/international-information-reporting-penalties"
+      },
+      {
+        "label": "IRS: Basic questions and answers on Form 8938",
+        "href": "https://www.irs.gov/businesses/corporations/basic-questions-and-answers-on-form-8938"
       }
     ],
-    checked: 'November 2026',
+    checked: 'December 2026',
+    updated: '2026-12-11',
+    faqs: [
+      {
+        q: 'Do I report my UK home on Form 8938?',
+        a: 'No. Foreign property you own directly is not a specified foreign financial asset, so a home or rental property in the UK is not reported on Form 8938. If the property is owned through a company or other entity, your interest in that entity is reported instead.',
+      },
+      {
+        q: 'Do UK pensions go on Form 8938?',
+        a: 'Yes, once your specified foreign financial assets are over the threshold. An interest in a foreign pension plan is reported at the fair market value of your interest on the last day of the tax year. A right to a state pension from a foreign government is not reported.',
+      },
+      {
+        q: 'If I file an FBAR, do I still need Form 8938?',
+        a: 'Yes, if you meet the Form 8938 threshold. They are separate filings. Form 8938 goes to the IRS with your tax return and the FBAR goes to FinCEN, and filing one does not remove the duty to file the other.',
+      },
+    ],
   },
   {
     slug: 'feie',
@@ -166,6 +213,7 @@ export const glossaryTerms: GlossaryTerm[] = [
       'GILTI was introduced to discourage shifting profit into low-taxed foreign companies. For a US citizen owning a UK limited company (a controlled foreign corporation), it can mean US tax on the company profits even if nothing is paid out. Elections such as Section 962 and high-tax exclusions can mitigate it. Note that under recent US legislation the GILTI regime is being renamed and revised (to NCTI) for tax years beginning after 31 December 2025 — the mechanism persists under the new label.',
     category: 'Entity & Business',
     related: [
+      { label: 'Form 5471 (glossary)', href: '/resources/glossary/form-5471' },
       { label: 'GILTI / NCTI for Americans with UK companies', href: '/resources/blog/gilti-ncti-rules-americans-uk-companies' },
       { label: 'Section 962 election explained', href: '/resources/blog/section-962-election-explained' },
     ],
@@ -180,6 +228,7 @@ export const glossaryTerms: GlossaryTerm[] = [
       'Under the One Big Beautiful Bill Act, the GILTI regime is being relabelled as Net CFC Tested Income (NCTI) and revised for tax years beginning after 31 December 2025. The core idea — current US taxation of a controlled foreign corporation tested income — survives, but some of the calculation changes. Americans with UK companies should plan on current-year inclusion continuing under the new name.',
     category: 'Entity & Business',
     related: [
+      { label: 'Form 5471 (glossary)', href: '/resources/glossary/form-5471' },
       { label: 'GILTI / NCTI for Americans with UK companies', href: '/resources/blog/gilti-ncti-rules-americans-uk-companies' },
     ],
   },
@@ -193,6 +242,7 @@ export const glossaryTerms: GlossaryTerm[] = [
       'When US persons own more than half of a foreign corporation, it is a controlled foreign corporation, and the US applies anti-deferral rules so its owners can be taxed currently on certain income rather than only on distribution. For an American running a UK limited company, CFC status typically brings Form 5471 filing and GILTI/NCTI exposure, which is why incorporation decisions must be modelled across both tax systems.',
     category: 'Entity & Business',
     related: [
+      { label: 'Form 5471 (glossary)', href: '/resources/glossary/form-5471' },
       { label: 'Running a UK limited company as a US citizen', href: '/resources/blog/running-a-uk-limited-company-as-a-us-citizen' },
       { label: 'Form 5471 explained', href: '/resources/blog/form-5471-explained-americans-uk' },
     ],
@@ -209,6 +259,10 @@ export const glossaryTerms: GlossaryTerm[] = [
     related: [
       { label: 'Form 5471 explained', href: '/resources/blog/form-5471-explained-americans-uk' },
       { label: 'Form 5471 service', href: '/services/us-expat-tax/form-5471' },
+      { label: 'Running a UK limited company as a US citizen', href: '/resources/blog/running-a-uk-limited-company-as-a-us-citizen' },
+      { label: 'Do US citizens report a UK limited company?', href: '/resources/blog/do-us-citizens-report-uk-limited-company' },
+      { label: 'Controlled foreign corporation (glossary)', href: '/resources/glossary/cfc' },
+      { label: 'Check-the-box election (glossary)', href: '/resources/glossary/check-the-box' },
     ],
     sections: [
       {
@@ -229,6 +283,26 @@ export const glossaryTerms: GlossaryTerm[] = [
         "body": [
           "The penalty is $10,000 for each late or incomplete form. If it is still outstanding 90 days after the IRS sends a notice, a further $10,000 is charged for each 30 days, up to a maximum of $50,000 on top."
         ]
+      },
+      {
+        "heading": "A company with no profit is still reported",
+        "body": [
+          "The filing rules look at who owns, controls or runs the company. They do not look at whether it traded or made a profit. A UK limited company that was set up and then left unused can still mean a Form 5471 each year for its American owner.",
+          "For a company that counts as dormant, an IRS procedure (Revenue Procedure 92-70) allows a summary filing in which only the first page of the form is completed."
+        ]
+      },
+      {
+        "heading": "What the form asks for",
+        "body": [
+          "The form is built from schedules. Between them they cover the company's shareholders, its income statement, its balance sheet and its dealings with its owners. The income statement is reported in the company's own currency under US accounting rules, and the balance sheet in US dollars.",
+          "That means UK accounts prepared for Companies House cannot simply be copied across. They are the starting point, and the figures are then restated for the US form."
+        ]
+      },
+      {
+        "heading": "Effect on foreign tax credits",
+        "body": [
+          "Missing the form can cost more than the fixed penalty. The foreign taxes available for credit can be reduced by 10%, with a further reduction if the form is still outstanding 90 days or more after an IRS notice."
+        ]
       }
     ],
     sources: [
@@ -241,7 +315,22 @@ export const glossaryTerms: GlossaryTerm[] = [
         "href": "https://www.irs.gov/payments/international-information-reporting-penalties"
       }
     ],
-    checked: 'November 2026',
+    checked: 'December 2026',
+    updated: '2026-12-11',
+    faqs: [
+      {
+        q: 'Do I need to file Form 5471 if my UK company is dormant?',
+        a: 'Usually yes. The requirement depends on your ownership or role, not on whether the company traded. For a company that meets the IRS definition of dormant, Revenue Procedure 92-70 allows a summary filing with only page 1 of the form completed.',
+      },
+      {
+        q: 'When is Form 5471 due?',
+        a: 'It is attached to your income tax return and is due on the same date as that return, including any extension. It is not filed on its own.',
+      },
+      {
+        q: 'What is the penalty for not filing Form 5471?',
+        a: '$10,000 for each company for each annual accounting period. If the form is still missing 90 days after an IRS notice, a further $10,000 is charged for each 30 days, up to $50,000 more. The foreign taxes available for credit can also be reduced by 10%.',
+      },
+    ],
   },
   {
     slug: 'check-the-box',
@@ -253,6 +342,7 @@ export const glossaryTerms: GlossaryTerm[] = [
       'By filing Form 8832, an eligible entity such as a UK limited company can elect to be disregarded for US purposes, so its income flows directly onto the owner return rather than being taxed under the corporate/CFC rules. This can avoid GILTI complexity but creates other consequences — self-employment tax exposure, a deemed liquidation on election, and a 60-month lock-in. It is a powerful but double-edged tool that should be modelled before filing.',
     category: 'Entity & Business',
     related: [
+      { label: 'Form 5471 (glossary)', href: '/resources/glossary/form-5471' },
       { label: 'Check-the-box election for a UK company', href: '/resources/blog/check-the-box-election-uk-limited-company' },
     ],
     sections: [
@@ -367,6 +457,10 @@ export const glossaryTerms: GlossaryTerm[] = [
     category: 'Cross-Border',
     related: [
       { label: 'Self-employed in the UK: US tax obligations', href: '/resources/blog/self-employed-in-uk-us-tax-obligations' },
+      { label: 'National Insurance (glossary)', href: '/resources/glossary/national-insurance' },
+      { label: 'Schedule SE (glossary)', href: '/resources/glossary/schedule-se' },
+      { label: 'Form 8833 (glossary)', href: '/resources/glossary/form-8833' },
+      { label: 'US–UK tax treaty service', href: '/services/us-expat-tax/us-uk-tax-treaty' },
     ],
     sections: [
       {
@@ -387,6 +481,19 @@ export const glossaryTerms: GlossaryTerm[] = [
         "body": [
           "Relying on the Totalization Agreement is one of the treaty claims the IRS does not ask you to disclose on Form 8833."
         ]
+      },
+      {
+        "heading": "Counting work in both countries toward a pension",
+        "body": [
+          "The agreement also helps people who have worked in both countries but not long enough in one of them to qualify for a pension there. If you have at least six US credits, which is about a year and a half of work, your UK contribution record can be counted to help you qualify for a US benefit.",
+          "It works the other way too. With at least one year of UK coverage, your US credits can be counted toward the UK basic pension."
+        ]
+      },
+      {
+        "heading": "No foreign tax credit for contributions",
+        "body": [
+          "Social security contributions paid to a country that has an agreement with the United States cannot be claimed as a foreign tax credit or as a deduction on a US return. The UK is one of those countries, so National Insurance does not reduce your US income tax."
+        ]
       }
     ],
     sources: [
@@ -397,9 +504,28 @@ export const glossaryTerms: GlossaryTerm[] = [
       {
         "label": "IRS: Form 8833 and its instructions",
         "href": "https://www.irs.gov/pub/irs-pdf/f8833.pdf"
+      },
+      {
+        "label": "IRS Publication 514: Foreign Tax Credit for Individuals",
+        "href": "https://www.irs.gov/publications/p514"
       }
     ],
-    checked: 'November 2026',
+    checked: 'December 2026',
+    updated: '2026-12-11',
+    faqs: [
+      {
+        q: 'I am self-employed and live in the UK. Do I pay US self-employment tax?',
+        a: 'Under the agreement, a self-employed person who lives in the UK is covered by the UK system. You pay UK National Insurance and attach a copy of your certificate of coverage to your US tax return each year to show you are exempt from US self-employment tax.',
+      },
+      {
+        q: 'Who issues a certificate of coverage?',
+        a: 'If you are covered by the UK system, HM Revenue and Customs issues it. Employers and self-employed people request it, and the request can be made online or by post.',
+      },
+      {
+        q: 'Can I claim UK National Insurance as a foreign tax credit?',
+        a: 'No. A foreign tax credit or deduction is not allowed for social security contributions paid to a country that has a social security agreement with the United States, and the UK has one.',
+      },
+    ],
   },
   {
     slug: 'us-uk-tax-treaty',
@@ -410,6 +536,8 @@ export const glossaryTerms: GlossaryTerm[] = [
       'The income tax treaty sets rules for which country taxes particular income first and how relief is given, covering pensions, dividends, interest, royalties, employment, and business profits. For US citizens, the treaty saving clause preserves the US right to tax its citizens on worldwide income, which limits some treaty benefits and is why claims often require Form 8833. A separate 1978 treaty governs estate and gift tax.',
     category: 'Cross-Border',
     related: [
+      { label: 'Form 8833 (glossary)', href: '/resources/glossary/form-8833' },
+      { label: 'Totalization Agreement (glossary)', href: '/resources/glossary/totalization-agreement' },
       { label: 'Compare: Foreign Tax Credit vs US–UK Tax Treaty', href: '/resources/compare/foreign-tax-credit-vs-tax-treaty' },
       { label: 'US–UK tax treaty service', href: '/services/us-expat-tax/us-uk-tax-treaty' },
       { label: 'Do I pay US tax on my UK pension?', href: '/resources/blog/do-i-pay-us-tax-on-my-uk-pension' },
@@ -424,6 +552,7 @@ export const glossaryTerms: GlossaryTerm[] = [
       'Most US tax treaties contain a saving clause stating the US may tax its citizens and residents on worldwide income regardless of the treaty, subject to specific exceptions. In practice this means a US citizen in the UK often cannot use treaty provisions to escape US tax on items the treaty would otherwise assign to the UK — the citizenship-based US tax system reaches through. Exceptions exist, and claiming them typically requires disclosure on Form 8833.',
     category: 'Cross-Border',
     related: [
+      { label: 'Form 8833 (glossary)', href: '/resources/glossary/form-8833' },
       { label: 'Is the 25% UK lump sum taxable in the US?', href: '/resources/blog/is-the-25-percent-uk-lump-sum-taxable-in-the-us' },
     ],
   },
@@ -438,6 +567,10 @@ export const glossaryTerms: GlossaryTerm[] = [
     category: 'Cross-Border',
     related: [
       { label: 'Is the 25% UK lump sum taxable in the US?', href: '/resources/blog/is-the-25-percent-uk-lump-sum-taxable-in-the-us' },
+      { label: 'The US–UK tax treaty explained', href: '/resources/blog/us-uk-tax-treaty-explained' },
+      { label: 'US–UK tax treaty (glossary)', href: '/resources/glossary/us-uk-tax-treaty' },
+      { label: 'Saving clause (glossary)', href: '/resources/glossary/saving-clause' },
+      { label: 'Green card holder (glossary)', href: '/resources/glossary/green-card-holder' },
     ],
     sections: [
       {
@@ -465,6 +598,18 @@ export const glossaryTerms: GlossaryTerm[] = [
         "body": [
           "The penalty for failing to disclose a position that should have been reported is $1,000 for each failure, or $10,000 for a C corporation."
         ]
+      },
+      {
+        "heading": "Positions that must be disclosed",
+        "body": [
+          "The instructions list the claims that always need the form. They include saying that your residence is decided by a treaty and not by the Code, that a treaty changes where an item of income or a deduction comes from, that a treaty gives a credit for a foreign tax the Code would not allow, and that a treaty reduces or changes the tax on a gain from US real property."
+        ]
+      },
+      {
+        "heading": "What the form asks for",
+        "body": [
+          "The form asks for the treaty country and the article you rely on, the Code provision the treaty overrules or changes, and the name and US address of the payer of the income where there is one. You then explain the position, with a short summary of the facts and the nature and amount of the income involved."
+        ]
       }
     ],
     sources: [
@@ -473,7 +618,22 @@ export const glossaryTerms: GlossaryTerm[] = [
         "href": "https://www.irs.gov/pub/irs-pdf/f8833.pdf"
       }
     ],
-    checked: 'November 2026',
+    checked: 'December 2026',
+    updated: '2026-12-11',
+    faqs: [
+      {
+        q: 'Do I need Form 8833 to rely on the Totalization Agreement?',
+        a: 'No. The instructions waive reporting where a Social Security Totalization Agreement reduces or changes a taxpayer\'s income.',
+      },
+      {
+        q: 'Do I need Form 8833 if I claim UK residence under the treaty tie-breaker?',
+        a: 'Yes. A claim that your residence is decided under a treaty is one of the positions the instructions say must be disclosed. A dual resident who makes that claim files Form 1040-NR with Form 8833 attached.',
+      },
+      {
+        q: 'What is the penalty for not filing Form 8833?',
+        a: '$1,000 for each failure to disclose a position that should have been reported, or $10,000 for a C corporation.',
+      },
+    ],
   },
   {
     slug: 'section-121-exclusion',
@@ -584,6 +744,7 @@ export const glossaryTerms: GlossaryTerm[] = [
       'UK taxpayers with income outside PAYE — the self-employed, landlords, higher earners, and those with foreign or investment income — report it through Self Assessment. The UK tax year runs 6 April to 5 April, and the online return and payment are due by the following 31 January. Americans in the UK often file both Self Assessment and a US return, coordinating the two via foreign tax credits.',
     category: 'UK Tax',
     related: [
+      { label: 'National Insurance (glossary)', href: '/resources/glossary/national-insurance' },
       { label: 'Self Assessment service', href: '/services/uk-accounting/self-assessment' },
     ],
   },
@@ -598,6 +759,9 @@ export const glossaryTerms: GlossaryTerm[] = [
     category: 'UK Tax',
     related: [
       { label: 'Self-employed in the UK: US tax obligations', href: '/resources/blog/self-employed-in-uk-us-tax-obligations' },
+      { label: 'Totalization Agreement (glossary)', href: '/resources/glossary/totalization-agreement' },
+      { label: 'Self Assessment (glossary)', href: '/resources/glossary/self-assessment' },
+      { label: 'Payroll service', href: '/services/uk-accounting/payroll' },
     ],
     sections: [
       {
@@ -612,6 +776,20 @@ export const glossaryTerms: GlossaryTerm[] = [
         "body": [
           "If you work across both countries, the proof that you pay in the UK and not in the US is a certificate of coverage from HM Revenue and Customs. A self-employed American in the UK attaches a copy to their US tax return each year."
         ]
+      },
+      {
+        "heading": "Employee and employer rates for 2026 to 2027",
+        "body": [
+          "Employees pay 8% on earnings between £242 and £967 a week, which is £12,570 to £50,270 a year, and 2% on earnings above that. Employers pay 15% on earnings above £96 a week, which is £5,000 a year.",
+          "Eligible employers can reduce their bill with the Employment Allowance, which is £10,500 for 2026 to 2027."
+        ]
+      },
+      {
+        "heading": "National Insurance on a US tax return",
+        "body": [
+          "National Insurance cannot be claimed as a foreign tax credit or a deduction on a US return, because the UK has a social security agreement with the United States. UK income tax can be credited. National Insurance cannot.",
+          "The years you pay in still count for something on the US side. Under the agreement, a UK contribution record can be counted to help you qualify for a US benefit once you have at least six US credits."
+        ]
       }
     ],
     sources: [
@@ -622,9 +800,32 @@ export const glossaryTerms: GlossaryTerm[] = [
       {
         "label": "US Social Security Administration: Totalization Agreement with the United Kingdom",
         "href": "https://www.ssa.gov/international/Agreement_Pamphlets/uk.html"
+      },
+      {
+        "label": "GOV.UK: Rates and thresholds for employers 2026 to 2027",
+        "href": "https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027"
+      },
+      {
+        "label": "IRS Publication 514: Foreign Tax Credit for Individuals",
+        "href": "https://www.irs.gov/publications/p514"
       }
     ],
-    checked: 'November 2026',
+    checked: 'December 2026',
+    updated: '2026-12-11',
+    faqs: [
+      {
+        q: 'Can I claim National Insurance as a foreign tax credit on my US return?',
+        a: 'No. A foreign tax credit or deduction is not allowed for social security contributions paid to a country that has a social security agreement with the United States, and the UK has one.',
+      },
+      {
+        q: 'Do I pay both National Insurance and US Social Security?',
+        a: 'No. The US and UK have an agreement that assigns you to one system for the same work. An employee is generally covered where they work, and a self-employed person where they live. A certificate of coverage is the proof.',
+      },
+      {
+        q: 'How much National Insurance does an employee pay in 2026 to 2027?',
+        a: '8% on earnings between £12,570 and £50,270 a year and 2% on earnings above £50,270. The employer pays 15% on earnings above £5,000 a year.',
+      },
+    ],
   },
   {
     slug: 'corporation-tax',
@@ -662,6 +863,11 @@ export const glossaryTerms: GlossaryTerm[] = [
     category: 'US Tax',
     related: [
       { label: 'Who we help: US citizens in the UK', href: '/who-we-help/us-citizens-in-uk' },
+      { label: 'Exit tax (glossary)', href: '/resources/glossary/exit-tax' },
+      { label: 'Form 8854 (glossary)', href: '/resources/glossary/form-8854' },
+      { label: 'Form 8833 (glossary)', href: '/resources/glossary/form-8833' },
+      { label: 'Substantial presence test (glossary)', href: '/resources/glossary/substantial-presence-test' },
+      { label: 'Who we help: UK citizens in the US', href: '/who-we-help/uk-citizens-in-us' },
     ],
     sections: [
       {
@@ -682,6 +888,12 @@ export const glossaryTerms: GlossaryTerm[] = [
         "body": [
           "If you have held a green card in at least 8 of the last 15 tax years and claim treaty residence in another country, you are treated as having ended your US residency. The expatriation rules and Form 8854 then have to be considered, so this is a step to look at carefully before you take it."
         ]
+      },
+      {
+        "heading": "When US tax residence starts",
+        "body": [
+          "Under the green card test, your residence starts on the first day in the calendar year that you are in the United States as a lawful permanent resident. If the card is issued while you are abroad, it starts on the first day you are physically in the United States after receiving it."
+        ]
       }
     ],
     sources: [
@@ -692,9 +904,32 @@ export const glossaryTerms: GlossaryTerm[] = [
       {
         "label": "IRS: Form 8833 and its instructions",
         "href": "https://www.irs.gov/pub/irs-pdf/f8833.pdf"
+      },
+      {
+        "label": "IRS: Residency starting and ending dates",
+        "href": "https://www.irs.gov/individuals/international-taxpayers/residency-starting-and-ending-dates"
+      },
+      {
+        "label": "IRS: US tax residency, the green card test",
+        "href": "https://www.irs.gov/individuals/international-taxpayers/us-tax-residency-green-card-test"
       }
     ],
-    checked: 'November 2026',
+    checked: 'December 2026',
+    updated: '2026-12-11',
+    faqs: [
+      {
+        q: 'Does moving to the UK end my US tax residence as a green card holder?',
+        a: 'No. You remain a US tax resident under the green card test until you give up the status in writing to USCIS, or it is ended by USCIS or by a US federal court. Until then you are taxed on worldwide income.',
+      },
+      {
+        q: 'Do green card holders living in the UK file an FBAR?',
+        a: 'Yes. A green card holder is a US person for FBAR purposes, so the report is due when non-US accounts together go over $10,000 at any point in the year.',
+      },
+      {
+        q: 'Can a green card holder be treated as a UK resident under the treaty?',
+        a: 'Yes, if you are resident in both countries and the treaty tie-breaker points to the UK. You then file Form 1040-NR with Form 8833 attached. If you have held the card in at least 8 of the last 15 tax years, making that claim is treated as ending your US residency, which can bring the expatriation rules into play.',
+      },
+    ],
   },
   {
     slug: 'accidental-american',
@@ -717,6 +952,7 @@ export const glossaryTerms: GlossaryTerm[] = [
       'Subpart F targets specific categories — mainly passive income (dividends, interest, rents, royalties) and certain related-party sales/services income — earned inside a CFC, taxing the US owner immediately. It predates GILTI and still applies; together they form the US framework for taxing a US-owned UK company profits before they are paid out.',
     category: 'Entity & Business',
     related: [
+      { label: 'Form 5471 (glossary)', href: '/resources/glossary/form-5471' },
       { label: 'Do US citizens report a UK limited company?', href: '/resources/blog/do-us-citizens-report-uk-limited-company' },
     ],
   },
@@ -795,6 +1031,7 @@ export const glossaryTerms: GlossaryTerm[] = [
       'When a covered expatriate — broadly someone above set net-worth or tax-liability thresholds, or not certifying tax compliance — renounces citizenship or abandons a long-held green card, the US can impose a mark-to-market exit tax, deeming their worldwide assets sold the day before exit. It is a significant consideration for anyone weighing renunciation, and careful planning can affect whether and how it applies.',
     category: 'US Tax',
     related: [
+      { label: 'Green card holder (glossary)', href: '/resources/glossary/green-card-holder' },
       { label: 'Who we help: dual citizens', href: '/who-we-help/dual-citizens' },
     ],
   },
@@ -988,6 +1225,8 @@ export const glossaryTerms: GlossaryTerm[] = [
     long: 'Form 1040-NR is filed by nonresident aliens with US-source income or a US trade or business. A UK resident with no US status who earns US rental income or dividends would file here. It taxes only US-source income, not worldwide income — the key difference from Form 1040. Whether someone files 1040 or 1040-NR turns on US tax residency: citizenship, green card status, or the substantial presence test. People who change status mid-year may file a dual-status return combining both.',
     category: 'US Tax',
     related: [
+      { label: 'Green card holder (glossary)', href: '/resources/glossary/green-card-holder' },
+      { label: 'Form 8833 (glossary)', href: '/resources/glossary/form-8833' },
       { label: 'US tax returns', href: '/services/us-expat-tax/us-tax-returns' },
       { label: 'Who we help: UK citizens in the US', href: '/who-we-help/uk-citizens-in-us' },
     ],
@@ -1254,6 +1493,7 @@ export const glossaryTerms: GlossaryTerm[] = [
     long: 'The Substantial Presence Test counts days of US physical presence over a three-year weighted period: all days this year, a third of last year, and a sixth of the year before, with 183 as the threshold. Meeting it makes a non-citizen a US tax resident, filing Form 1040 on worldwide income. Not meeting it generally means non-resident status and Form 1040-NR on US-source income only. A closer-connection exception or treaty tie-breaker can override the count.',
     category: 'US Tax',
     related: [
+      { label: 'Green card holder (glossary)', href: '/resources/glossary/green-card-holder' },
       { label: 'Form 1040-NR', href: '/resources/glossary/form-1040nr' },
       { label: 'Who we help: UK citizens in the US', href: '/who-we-help/uk-citizens-in-us' },
     ],
