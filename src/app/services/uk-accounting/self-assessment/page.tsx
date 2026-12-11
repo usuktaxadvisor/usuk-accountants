@@ -179,6 +179,7 @@ export default function SelfAssessment() {
       <RelatedLinks
         title="Further reading"
         links={[
+          { label: 'National Insurance (glossary)', href: '/resources/glossary/national-insurance', description: 'Self-employed and employee rates for the year' },
           { label: 'US tax on UK rental income', href: '/resources/blog/us-tax-on-uk-rental-income', description: 'For American landlords filing in both countries' },
           { label: 'Self-employed in the UK as an American', href: '/resources/blog/self-employed-in-uk-us-tax-obligations', description: 'Self Assessment, Schedule C and the certificate of coverage' },
           { label: 'Freelancer and contractor US tax forms', href: '/resources/blog/freelancer-contractor-uk-us-tax-forms', description: 'The US forms a UK freelancer actually files' },

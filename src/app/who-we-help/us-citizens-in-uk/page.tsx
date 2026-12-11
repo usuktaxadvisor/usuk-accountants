@@ -85,6 +85,8 @@ export default function UsCitizensInUk() {
       <RelatedLinks
         title="Related areas"
         links={[
+          { label: 'Form 8938 (glossary)', href: '/resources/glossary/form-8938', description: 'The foreign asset form many Americans in the UK file.' },
+          { label: 'Totalization Agreement (glossary)', href: '/resources/glossary/totalization-agreement', description: 'Why you pay National Insurance and not US Social Security.' },
           { label: 'US Expat Tax', href: '/services/us-expat-tax', description: 'The full US side of what you need.' },
           { label: 'UK Accounting', href: '/services/uk-accounting', description: 'Your UK Self Assessment and beyond.' },
           { label: 'Streamlined Filing', href: '/services/us-expat-tax/streamlined-filing', description: 'Behind on filing? Catch up under the IRS Streamlined procedures.' },

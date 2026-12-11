@@ -84,6 +84,7 @@ export default function UkCitizensInUs() {
       <RelatedLinks
         title="Related areas"
         links={[
+          { label: 'Green card holder (glossary)', href: '/resources/glossary/green-card-holder', description: 'When US tax residence starts and when it ends.' },
           { label: 'US Expat Tax', href: '/services/us-expat-tax', description: 'Your US federal and state filing.' },
           { label: 'UK Accounting', href: '/services/uk-accounting', description: 'Remaining UK obligations, handled.' },
           { label: 'US–UK tax treaty', href: '/services/us-expat-tax/us-uk-tax-treaty', description: 'Treaty, pensions and structuring.' },

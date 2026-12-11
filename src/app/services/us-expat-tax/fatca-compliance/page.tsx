@@ -196,6 +196,7 @@ export default function FatcaCompliance() {
       <RelatedLinks
         title="Further reading"
         links={[
+          { label: 'Form 8938 (glossary)', href: '/resources/glossary/form-8938', description: 'Thresholds, what counts and how UK pensions are valued' },
           { label: 'FBAR vs Form 8938', href: '/resources/blog/fbar-vs-fatca-form-8938-uk-expats', description: 'Thresholds, filers and deadlines compared' },
           {
             label: 'US Tax Returns hub',
