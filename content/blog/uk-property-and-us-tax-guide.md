@@ -3,8 +3,9 @@ seoTitle: "UK Property and US Tax: Guide for Americans"
 title: "UK Property and US Tax: The Complete Guide for Americans"
 description: "Owning UK property as a US citizen means two tax systems apply to the same home: at purchase, while renting, on sale, and on death. This guide maps the whole landscape: CGT, rental income, the §121/PRR mismatch, the foreign-mortgage trap, and reporting."
 date: "2026-06-27"
+updated: "2026-12-12"
 author: "sam-h"
-reviewedBy: "kristina"
+reviewedBy: "sal-t"
 category: "Property, Gains & Estate"
 faqs:
   - q: "Do US citizens pay US tax on UK property?"
@@ -74,7 +75,7 @@ It can be tempting to hold UK property through a company. For a US citizen, that
 - **Missing FBAR/Form 8938** on the accounts around the property.
 - **Incorporating UK property** without seeing the US controlled-foreign-corporation consequences.
 
-**How we help:** We handle your UK property position across both tax systems. Our [tax planning service](/services/uk-accounting/tax-planning) covers exactly this work.
+**How we help:** We prepare the UK and US returns that report your UK property in both tax systems. See [tax year-end returns](/services/uk-accounting/tax-planning).
 
 We specialise in helping [Americans living in the UK](/who-we-help/us-citizens-in-uk) navigate exactly these cross-border issues.
 

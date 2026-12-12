@@ -249,7 +249,7 @@ export const megaMenuPanels: MegaMenuPanel[] = [
       { label: 'Payroll', href: '/services/uk-accounting/payroll' },
       { label: 'Bookkeeping', href: '/services/uk-accounting/bookkeeping' },
       { label: 'Self Assessment', href: '/services/uk-accounting/self-assessment' },
-      { label: 'Tax Planning', href: '/services/uk-accounting/tax-planning' },
+      { label: 'Tax Year-End', href: '/services/uk-accounting/tax-planning' },
       { label: 'Startup Accounting', href: '/services/uk-accounting/startup-accounting' },
     ],
   },
@@ -578,7 +578,7 @@ export const calculatorLinks: Record<string, CalculatorLinks> = {
   },
   'srt-residence': {
     services: [
-      { label: 'Tax planning', href: '/services/uk-accounting/tax-planning' },
+      { label: 'Year-end tax returns', href: '/services/uk-accounting/tax-planning' },
       { label: 'Self Assessment', href: '/services/uk-accounting/self-assessment' },
     ],
     glossary: [
@@ -648,7 +648,7 @@ export const calculatorLinks: Record<string, CalculatorLinks> = {
   'take-home-pay': {
     services: [
       { label: 'US tax returns', href: '/services/us-expat-tax/us-tax-returns' },
-      { label: 'Tax planning', href: '/services/uk-accounting/tax-planning' },
+      { label: 'Year-end tax returns', href: '/services/uk-accounting/tax-planning' },
     ],
     glossary: [
       { label: 'National Insurance', href: '/resources/glossary/national-insurance' },
@@ -660,7 +660,7 @@ export const calculatorLinks: Record<string, CalculatorLinks> = {
   },
   'fig-regime': {
     services: [
-      { label: 'Tax planning', href: '/services/uk-accounting/tax-planning' },
+      { label: 'Year-end tax returns', href: '/services/uk-accounting/tax-planning' },
     ],
     glossary: [
       { label: 'Domicile', href: '/resources/glossary/domicile' },

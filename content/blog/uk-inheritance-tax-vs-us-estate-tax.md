@@ -3,6 +3,7 @@ seoTitle: "UK Inheritance Tax vs US Estate Tax for Americans"
 title: "UK Inheritance Tax vs US Estate Tax: What Americans with UK Property Need to Know"
 description: "UK inheritance tax and US estate tax can both reach a US citizen's UK property, but they're built on different foundations, and the UK's 2025 shift to a residence-based regime changed the rules. Here's how the two systems compare and where the treaty helps."
 date: "2026-06-27"
+updated: "2026-12-12"
 author: "sam-h"
 reviewedBy: "sal-t"
 category: "Property, Gains & Estate"
@@ -82,7 +83,7 @@ The treaty is genuinely powerful for the right person, particularly a US citizen
 - **Confusing the estate/gift treaty with the income treaty.** They're separate.
 - **Planning with US-style trusts** without checking the UK IHT consequences, which changed in 2025.
 
-**How we help:** We handle cross-border estate and inheritance planning. Our [tax planning service](/services/uk-accounting/tax-planning) covers exactly this work.
+**How we help:** We prepare the UK and US tax returns and filings that report these events. See [tax year-end returns](/services/uk-accounting/tax-planning).
 
 We specialise in helping [US–UK dual citizens](/who-we-help/dual-citizens) navigate exactly these cross-border issues.
 

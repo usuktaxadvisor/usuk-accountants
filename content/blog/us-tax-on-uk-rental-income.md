@@ -4,7 +4,7 @@ title: "US Tax on UK Rental Income: A Guide for American Landlords"
 description: "UK rental income is taxable in both the UK and the US for American landlords. This guide explains how to report it on Schedule E, why US depreciation is mandatory (and bites on sale), and how the foreign tax credit prevents double taxation."
 date: "2026-06-27"
 author: "sam-h"
-reviewedBy: "sarah-j"
+reviewedBy: "sal-t"
 category: "Property, Gains & Estate"
 faqs:
   - q: "Do I pay US tax on UK rental income?"

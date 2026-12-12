@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 };
 
 const author = authors.find((a) => a.slug === 'sam-h')!;
-const reviewedBy = authors.find((a) => a.slug === 'kristina')!;
+const reviewedBy = authors.find((a) => a.slug === 'sal-t')!;
 
 const faqs = [
   {
@@ -193,7 +193,7 @@ export default function SelfAssessment() {
         title="Related areas we handle"
         links={[
           { label: 'Bookkeeping', href: '/services/uk-accounting/bookkeeping', description: 'Records that make returns easy' },
-          { label: 'Tax Planning', href: '/services/uk-accounting/tax-planning', description: 'Plan ahead, not just report back' },
+          { label: 'Tax Year-End', href: '/services/uk-accounting/tax-planning', description: 'Allowances, deadlines and both returns' },
           { label: 'US Tax Returns', href: '/services/us-expat-tax/us-tax-returns', description: 'The US return that runs alongside' },
           { label: 'Foreign Tax Credit', href: '/services/us-expat-tax/foreign-tax-credit', description: 'Avoid double tax across US & UK' },
           { label: 'US Citizens in the UK', href: '/who-we-help/us-citizens-in-uk', description: 'How we help Americans abroad' },
