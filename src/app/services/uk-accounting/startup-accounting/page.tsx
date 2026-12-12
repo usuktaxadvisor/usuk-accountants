@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import {
   PageShell, Section, Container,
-  WhoItsFor, ProcessSteps, KeyFacts, RelatedLinks,
+  WhoItsFor, ProcessSteps, KeyFacts, RelatedLinks, ProseBlock,
 } from '@/components/library';
 import { authors } from '@/lib/authority-data';
 
@@ -33,7 +33,7 @@ const faqs = [
   },
   {
     q: 'Do I need to register for VAT when I start?',
-    a: 'Not necessarily at the start. VAT registration is generally required once your turnover crosses the current threshold, though you can register voluntarily earlier if it benefits you. For a new business, the key is knowing where the threshold sits, tracking your turnover, and registering at the right time rather than too late.',
+    a: 'Not necessarily at the start. You must register once your total taxable turnover for the last 12 months goes over \u00a390,000, and you have 30 days from the end of the month in which you went over. You can register voluntarily earlier if it benefits you. For a new business, the key is tracking turnover month by month so the registration is made on time.',
   },
   {
     q: 'I am a US citizen starting a business in the UK. What should I know?',
@@ -60,6 +60,7 @@ export default function StartupAccounting() {
       author={author}
       reviewedBy={reviewedBy}
       datePublished="2026-06-26"
+      dateModified="2026-12-12"
       faqs={faqs}
       service={{
         url: URL,
@@ -100,7 +101,7 @@ export default function StartupAccounting() {
                   { label: 'First decision', value: 'Sole trader vs limited company' },
                   { label: 'Register with', value: 'Companies House &/or HMRC' },
                   { label: 'Set up', value: 'Banking, bookkeeping, software' },
-                  { label: 'VAT', value: 'Register when threshold met' },
+                  { label: 'VAT', value: 'Register over \u00a390,000 turnover' },
                   { label: 'Best time', value: 'Before you start trading' },
                   { label: 'US founders', value: 'Structure affects US tax too' },
                 ]}
@@ -170,6 +171,27 @@ export default function StartupAccounting() {
         </Container>
       </Section>
 
+      <ProseBlock eyebrow="Dates and figures" title="What a new UK business meets first" tone="white">
+        <p>
+          These are the registrations and deadlines most new businesses reach in their first year or two. The figures
+          are the ones in force when this page was last checked, in December 2026.
+        </p>
+        <ul className="list-disc space-y-2 pl-5">
+          <li><strong>Registering a company:</strong> incorporating online with Companies House costs &pound;100.</li>
+          <li><strong>Sole traders:</strong> you must register for Self Assessment if you earn more than &pound;1,000 from self-employment in a tax year (6 April to 5 April), and tell HMRC by 5 October after that tax year ends.</li>
+          <li><strong>VAT:</strong> you must register when your total taxable turnover for the last 12 months goes over &pound;90,000, within 30 days of the end of the month in which you went over.</li>
+          <li><strong>Corporation Tax:</strong> the tax is due 9 months and 1 day after the end of the company&rsquo;s accounting period. The Company Tax Return is due 12 months after the end of that period.</li>
+          <li><strong>Making Tax Digital for Income Tax:</strong> sole traders and landlords must use it from 6 April 2026 if their qualifying income was over &pound;50,000, and from 6 April 2027 if it was over &pound;30,000. Qualifying income is the total from self-employment and property, before expenses.</li>
+        </ul>
+        <p>
+          We prepare these registrations and the filings that follow them:{' '}
+          <Link href="/services/uk-accounting/vat-returns" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">VAT returns</Link>,{' '}
+          <Link href="/services/uk-accounting/company-accounts" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">company accounts</Link>,{' '}
+          <Link href="/services/uk-accounting/payroll" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">payroll</Link>{' '}
+          and <Link href="/services/uk-accounting/self-assessment" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">Self Assessment</Link>.
+        </p>
+      </ProseBlock>
+
       <ProcessSteps
         eyebrow="How we handle it"
         title="From idea to set up properly"
@@ -181,10 +203,26 @@ export default function StartupAccounting() {
         ]}
       />
 
+      <ProseBlock eyebrow="Sources" title="Official sources for this page" tone="porcelain">
+        <ul className="list-disc space-y-2 pl-5 text-[15px]">
+          <li>GOV.UK, <a href="https://www.gov.uk/government/publications/companies-house-fees/companies-house-fees" rel="noopener" target="_blank">Companies House fees</a> (updated 25 September 2026).</li>
+          <li>GOV.UK, <a href="https://www.gov.uk/become-sole-trader/register-sole-trader" rel="noopener" target="_blank">Register as a sole trader</a>.</li>
+          <li>GOV.UK, <a href="https://www.gov.uk/register-for-vat" rel="noopener" target="_blank">When to register for VAT</a>.</li>
+          <li>GOV.UK, <a href="https://www.gov.uk/pay-corporation-tax" rel="noopener" target="_blank">Pay your Corporation Tax bill</a> and <a href="https://www.gov.uk/company-tax-returns" rel="noopener" target="_blank">Company Tax Returns</a>.</li>
+          <li>GOV.UK, <a href="https://www.gov.uk/guidance/sign-up-for-making-tax-digital-for-income-tax" rel="noopener" target="_blank">Sign up for Making Tax Digital for Income Tax</a>.</li>
+        </ul>
+        <p className="text-sm">
+          Checked against these sources in December 2026. Thresholds and fees change, so confirm the current figure
+          before relying on it. This page is general information, not advice on your circumstances.
+        </p>
+      </ProseBlock>
+
       <RelatedLinks
         title="Further reading"
         links={[
           { label: 'Sole trader or limited company for an American?', href: '/resources/blog/sole-trader-or-limited-company-american-in-uk', description: 'The structure decision, both tax systems' },
+          { label: 'Running a UK limited company as a US citizen', href: '/resources/blog/running-a-uk-limited-company-as-a-us-citizen', description: 'Every US filing a UK company creates' },
+          { label: 'Corporation Tax calculator', href: '/resources/calculators/corporation-tax', description: 'Estimate the company tax on a profit figure' },
         ]}
       />
 

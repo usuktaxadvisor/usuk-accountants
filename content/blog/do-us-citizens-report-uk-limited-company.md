@@ -3,6 +3,7 @@ seoTitle: "Must US Citizens Report a UK Limited Company?"
 title: "Do US Citizens Need to Report a UK Limited Company to the IRS?"
 description: "Yes. A US citizen who owns a UK limited company almost always has US reporting obligations, separate from any tax owed. Here's exactly which forms apply (5471, 8858, FBAR, 8938, 926), when they're due, and the penalties for getting it wrong."
 date: "2026-06-27"
+updated: "2026-12-12"
 author: "sam-h"
 reviewedBy: "sal-t"
 category: "Business & Self-Employment"
@@ -43,7 +44,7 @@ US tax law distinguishes between paying tax and reporting information. A UK limi
 
 ## The forms, one by one
 
-**Form 5471, the core filing.** If you're a US person meeting one of its filer categories (most US owners of a UK Ltd do), you generally file Form 5471 annually. It reports the company's income, balance sheet, and your ownership. Penalty: **$10,000 per form, per year**, plus $10,000 per 30 days of continued failure after IRS notice. It's an information return, so the penalty applies even with no tax due. Full detail in our [Form 5471 guide](/resources/blog/form-5471-explained-americans-uk).
+**Form 5471, the core filing.** If you're a US person meeting one of its filer categories (most US owners of a UK Ltd do), you generally file [Form 5471](/services/us-expat-tax/form-5471) annually. It reports the company's income, balance sheet, and your ownership. Penalty: **$10,000 per form, per year**, plus $10,000 per 30 days of continued failure after IRS notice. It's an information return, so the penalty applies even with no tax due. Full detail in our [Form 5471 guide](/resources/blog/form-5471-explained-americans-uk).
 
 **FBAR (FinCEN Form 114).** Your UK company's bank accounts, where you have signature authority or a financial interest, typically count toward your FBAR if your aggregate foreign accounts cross the reporting threshold. See [FBAR filing](/services/us-expat-tax/fbar-filing).
 
