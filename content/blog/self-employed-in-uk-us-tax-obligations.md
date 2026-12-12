@@ -5,7 +5,7 @@ description: "An American self-employed in the UK files in both countries, but t
 date: "2026-06-27"
 updated: "2026-10-27"
 author: "sam-h"
-reviewedBy: "kristina"
+reviewedBy: "sal-t"
 category: "Business & Self-Employment"
 faqs:
   - q: "Do I pay US self-employment tax if I'm self-employed in the UK?"

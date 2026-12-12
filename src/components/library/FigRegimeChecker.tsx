@@ -154,7 +154,7 @@ export default function FigRegimeChecker() {
             href="/services/uk-accounting/tax-planning"
             className="inline-flex items-center gap-2 rounded-lg border border-mist px-5 py-2.5 text-sm font-semibold text-navy transition-colors hover:border-navy"
           >
-            Tax planning service
+            Year-end tax returns
           </Link>
         </div>
       </div>

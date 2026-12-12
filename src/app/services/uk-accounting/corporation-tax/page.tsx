@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 };
 
 const author = authors.find((a) => a.slug === 'sam-h')!;
-const reviewedBy = authors.find((a) => a.slug === 'kristina')!;
+const reviewedBy = authors.find((a) => a.slug === 'sal-t')!;
 
 const faqs = [
   {
@@ -191,7 +191,7 @@ export default function CorporationTax() {
         title="Related areas we handle"
         links={[
           { label: 'Company Accounts', href: '/services/uk-accounting/company-accounts', description: 'The accounts behind your CT600' },
-          { label: 'Tax Planning', href: '/services/uk-accounting/tax-planning', description: 'Plan the bill before year-end' },
+          { label: 'Tax Year-End', href: '/services/uk-accounting/tax-planning', description: 'UK and US year-end dates and returns' },
           { label: 'Bookkeeping', href: '/services/uk-accounting/bookkeeping', description: 'Accurate records, accurate tax' },
           { label: 'VAT Returns', href: '/services/uk-accounting/vat-returns', description: 'If your company is VAT registered' },
           { label: 'Form 5471 (US owners)', href: '/services/us-expat-tax/form-5471', description: 'US reporting for your UK company' },

@@ -3,6 +3,7 @@ seoTitle: "Running a UK Limited Company as a US Citizen"
 title: "Running a UK Limited Company as a US Citizen: The Complete Overview"
 description: "Owning a UK limited company as a US citizen means navigating two tax systems at once. This overview maps every US obligation a UK Ltd creates (Form 5471, GILTI/NCTI, FBAR, profit extraction) and how they fit together."
 date: "2026-06-27"
+updated: "2026-12-12"
 author: "sam-h"
 reviewedBy: "sal-t"
 category: "Business & Self-Employment"
@@ -50,7 +51,7 @@ The point of this overview isn't to re-explain those. It is to show what the US 
 
 ## The US obligations (the layer most people miss)
 
-**1. Form 5471, the information return.** As a US owner meeting one of the filer categories, you generally file Form 5471 every year reporting the company's income, balance sheet, and your ownership. It carries a **$10,000-per-year** penalty for non-filing, regardless of whether any US tax is due. This is the single most important US filing for an American-owned UK company, and the most commonly missed. See our dedicated guide: [Form 5471 explained for Americans in the UK](/resources/blog/form-5471-explained-americans-uk).
+**1. Form 5471, the information return.** As a US owner meeting one of the filer categories, you generally file [Form 5471](/services/us-expat-tax/form-5471) every year reporting the company's income, balance sheet, and your ownership. It carries a **$10,000-per-year** penalty for non-filing, regardless of whether any US tax is due. This is the single most important US filing for an American-owned UK company, and the most commonly missed. See our dedicated guide: [Form 5471 explained for Americans in the UK](/resources/blog/form-5471-explained-americans-uk).
 
 **2. GILTI / NCTI, tax on retained profits.** This is the one that surprises people most. Under the GILTI regime (renamed **NCTI** for tax years beginning after 31 December 2025), a US shareholder of a CFC can be taxed *currently* in the US on the company's profits, even if those profits stay inside the company and are never paid out. It's designed to stop US persons deferring tax by leaving money in a foreign company. We explain the mechanism, and the elections that soften it, in [GILTI/NCTI rules for Americans with UK companies](/resources/blog/gilti-ncti-rules-americans-uk-companies).
 
@@ -82,6 +83,7 @@ We specialise in helping [Americans living in the UK](/who-we-help/us-citizens-i
 ## Related reading
 
 - [Sole trader or limited company for an American in the UK?](/resources/blog/sole-trader-or-limited-company-american-in-uk): the structure decision, if you haven't committed yet.
+- [Startup accounting](/services/uk-accounting/startup-accounting): the UK registrations, deadlines and figures a new business meets first.
 - [Do US citizens need to report a UK limited company?](/resources/blog/do-us-citizens-report-uk-limited-company): the compliance and reporting angle in detail.
 - [How UK corporation tax and US tax interact](/resources/blog/uk-corporation-tax-and-us-tax-interact): the double-taxation mechanics.
 

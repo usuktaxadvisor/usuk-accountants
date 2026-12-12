@@ -4,7 +4,7 @@ title: "Sole Trader or Limited Company for an American in the UK?"
 description: "For a US citizen in the UK, the sole-trader-versus-limited-company decision is more than a UK question. Your structure choice has major US tax consequences (Form 5471, GILTI, self-employment tax). Here's how to think about it on both sides of the Atlantic."
 date: "2026-06-27"
 author: "sam-h"
-reviewedBy: "kristina"
+reviewedBy: "sal-t"
 category: "Business & Self-Employment"
 faqs:
   - q: "Should an American in the UK be a sole trader or a limited company?"

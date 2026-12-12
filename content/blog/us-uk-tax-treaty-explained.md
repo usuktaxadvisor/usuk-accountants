@@ -4,7 +4,7 @@ title: "The US-UK Tax Treaty Explained: How It Prevents Double Taxation"
 description: "How the US-UK tax treaty prevents double taxation for Americans in the UK: residence tie-breakers, the saving clause, pensions, employment, dividends and capital gains, explained clearly."
 date: "2026-07-08"
 author: "sam-h"
-reviewedBy: "kristina"
+reviewedBy: "sal-t"
 category: "US Expat Tax & Treaty"
 faqs:
   - q: "Does the US-UK tax treaty stop me being taxed twice?"

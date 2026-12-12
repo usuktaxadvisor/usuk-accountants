@@ -3,8 +3,9 @@ seoTitle: "UK Corporation Tax & US Tax for American Owners"
 title: "How UK Corporation Tax and US Tax Interact for American-Owned Companies"
 description: "A US-owned UK company can face tax in both countries on the same profits. Here's how UK Corporation Tax, US tax on the owner, the treaty and foreign tax credits fit together, and where double taxation can still slip through."
 date: "2026-06-27"
+updated: "2026-12-12"
 author: "sam-h"
-reviewedBy: "kristina"
+reviewedBy: "sal-t"
 category: "Business & Self-Employment"
 faqs:
   - q: "Do I pay both UK Corporation Tax and US tax on my company's profits?"
@@ -71,7 +72,7 @@ Three recurring gaps:
 
 ## Salary vs dividends: a cross-border question, not a UK-only one
 
-How you extract profit is the lever you most directly control, and it's genuinely two-sided. A salary reduces company profit (affecting UK Corporation Tax) and is creditable personal income for US purposes; dividends are paid from post-tax profit and interact differently with UK personal tax and US credits. The **UK-efficient mix and the US-efficient mix can differ**, so the right answer balances UK Corporation Tax, UK personal tax, US tax and foreign tax credit usage together. This is exactly the kind of thing our [tax planning](/services/uk-accounting/tax-planning) work models.
+How you extract profit is the lever you most directly control, and it's genuinely two-sided. A salary reduces company profit (affecting UK Corporation Tax) and is creditable personal income for US purposes; dividends are paid from post-tax profit and interact differently with UK personal tax and US credits. The **UK-efficient mix and the US-efficient mix can differ**, so the right answer balances UK Corporation Tax, UK personal tax, US tax and foreign tax credit usage together. We report both sides when we prepare the [UK and US year-end returns](/services/uk-accounting/tax-planning) together.
 
 ## Common mistakes we see
 

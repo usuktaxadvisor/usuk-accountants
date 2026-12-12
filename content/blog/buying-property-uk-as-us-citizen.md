@@ -3,8 +3,9 @@ seoTitle: "Buying UK Property as a US Citizen: Tax Guide"
 title: "Buying Property in the UK as a US Citizen: Tax and Reporting Guide"
 description: "Buying UK property as an American isn't a US taxable event, but it plants tax seeds. Here's what to know about Stamp Duty surcharges, why the purchase isn't FBAR-reportable, and the pound-mortgage trap that surfaces years later."
 date: "2026-06-27"
+updated: "2026-12-12"
 author: "sam-h"
-reviewedBy: "sarah-j"
+reviewedBy: "sal-t"
 category: "Property, Gains & Estate"
 faqs:
   - q: "Can a US citizen buy property in the UK?"
@@ -88,7 +89,7 @@ Buying well means anticipating what comes next:
 - **Not opening clean, separate accounts** for the property, complicating later reporting.
 - **Buying through a company on instinct**, then inheriting the CFC regime.
 
-**How we help:** We handle structuring the purchase cleanly from the start. Our [tax planning service](/services/uk-accounting/tax-planning) covers exactly this work.
+**How we help:** We prepare the UK and US returns that report the property once you own it. See [tax year-end returns](/services/uk-accounting/tax-planning).
 
 ## Related reading
 
