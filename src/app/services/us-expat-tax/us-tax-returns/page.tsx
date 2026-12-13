@@ -25,7 +25,7 @@ const faqs = [
   },
   {
     q: 'Do I still have to file if I owe no US tax?',
-    a: 'Usually yes. The filing obligation is separate from whether tax is due. Most Americans in the UK owe little or no US tax once reliefs are applied, but they are still required to file the return, and often FBAR and FATCA reports alongside it.',
+    a: 'Usually yes. The filing obligation is separate from whether tax is due. Foreign tax credits, exclusions and treaty provisions may reduce or eliminate additional US federal income tax, depending on your circumstances, but the return is still required, often with FBAR and FATCA reports alongside it.',
   },
   {
     q: 'What is the US tax filing deadline for Americans abroad?',
@@ -37,7 +37,7 @@ const faqs = [
   },
   {
     q: 'How do I avoid being taxed twice on the same income?',
-    a: 'Through the Foreign Earned Income Exclusion, the Foreign Tax Credit and the US–UK tax treaty. Used correctly and in the right combination, these reliefs mean most Americans in the UK are not taxed twice on the same income, but the right approach depends on your income mix.',
+    a: 'Through the Foreign Earned Income Exclusion, the Foreign Tax Credit and the US–UK tax treaty. Used correctly and in the right combination, these reliefs are designed to stop the same income being taxed twice, but the right approach depends on your income mix.',
   },
   {
     q: 'Do I need to file a US state return as well?',
@@ -47,6 +47,14 @@ const faqs = [
     q: 'What other US filings might I need besides the 1040?',
     a: 'Commonly the FBAR (FinCEN Form 114) for foreign accounts, Form 8938 under FATCA for foreign assets, Form 2555 for the Foreign Earned Income Exclusion, Form 1116 for the Foreign Tax Credit, and, for company owners, Form 5471. Which apply depends on your circumstances, and they should be prepared together so they stay consistent.',
   },
+  {
+    q: 'How much does a US tax return cost?',
+    a: 'Our guide price for a US federal return starts from £450. The fee depends on your income types and the forms required, and it is fixed and confirmed in writing before any work begins. The FBAR, a state return and company forms are quoted separately where they apply.',
+  },
+  {
+    q: 'What documents do you need to prepare my US return?',
+    a: 'Your last US return if you have one, UK pay records for the calendar year, your UK tax return or calculation, statements for interest, dividends, investments and pensions, rental figures, and the highest balance in the year for each non US account. You upload them through our secure portal once you are a client.',
+  },
 ];
 
 export default function UsTaxReturns() {
@@ -55,7 +63,7 @@ export default function UsTaxReturns() {
       url={URL}
       eyebrow="US Expat Tax · US Tax Returns"
       title="US tax returns for Americans in the UK"
-      answer="US citizens and green card holders must file a US federal tax return (Form 1040) on their worldwide income every year, wherever they live. This is citizenship-based taxation. Americans in the UK get an automatic filing extension to 15 June, and reliefs such as the Foreign Earned Income Exclusion, the Foreign Tax Credit and the US–UK treaty usually mean little or no US tax is actually owed. You must still file, often alongside FBAR and FATCA reports."
+      answer="US citizens and green card holders must file a US federal tax return (Form 1040) on their worldwide income every year, wherever they live. This is citizenship-based taxation. Americans in the UK get an automatic filing extension to 15 June, and reliefs such as the Foreign Earned Income Exclusion, the Foreign Tax Credit and the US–UK treaty may reduce or eliminate additional US federal income tax, depending on your circumstances. You must still file, often alongside FBAR and FATCA reports."
       crumbs={[
         { label: 'Services', href: '/services' },
         { label: 'US Expat Tax', href: '/services/us-expat-tax' },
@@ -88,8 +96,8 @@ export default function UsTaxReturns() {
               </p>
               <p>
                 The part that reassures most people: filing a return is <strong>not</strong> the same as owing tax.
-                Because of the Foreign Earned Income Exclusion, the Foreign Tax Credit and the US–UK treaty, the
-                majority of Americans in the UK end up owing <strong>little or no US tax</strong>. But the obligation
+                Foreign tax credits, exclusions and treaty provisions may reduce or eliminate additional US federal
+                income tax, depending on your individual circumstances. But the obligation
                 to <em>file</em> remains, and often comes with FBAR and FATCA reports alongside.
               </p>
               <p>
@@ -194,6 +202,52 @@ export default function UsTaxReturns() {
           { label: 'Self-employed in the UK as an American', href: '/resources/blog/self-employed-in-uk-us-tax-obligations', description: 'Your US obligations and the SE-tax exemption' },
         ]}
       />
+
+      <ProseBlock eyebrow="The service" title="What our US return service includes">
+        <ul className="list-disc space-y-2 pl-5">
+          <li><strong>Form 1040</strong> with the schedules your income calls for: employment, self-employment, interest, dividends, rental income, pensions and gains.</li>
+          <li><strong>Relief from double tax</strong>: Form 1116 for the Foreign Tax Credit or Form 2555 for the Foreign Earned Income Exclusion. The choice between them can affect both your current and future US tax position. We consider your circumstances, the foreign tax credits available and any restrictions on changing elections before settling the treatment.</li>
+          <li><strong>Form 8938</strong> where your foreign assets are over the reporting threshold, and <strong>Form 8833</strong> where the return relies on the treaty.</li>
+          <li><strong>E-filing</strong> with the IRS, and a full copy of the filed return for your records.</li>
+          <li><strong>Figures that agree with your UK return.</strong> Where we prepare both, they are prepared side by side.</li>
+        </ul>
+        <p>
+          The <Link href="/services/us-expat-tax/fbar-filing" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">FBAR</Link>, a US state return and 
+          <Link href="/services/us-expat-tax/form-5471" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">Form 5471</Link> for a UK company are quoted separately
+          where they apply, so you only pay for what your situation needs. Guide prices are on our 
+          <Link href="/pricing" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">pricing page</Link>, and every fee is fixed and confirmed in writing before work starts.
+        </p>
+      </ProseBlock>
+
+      <ProseBlock eyebrow="Documents" title="What we need from you" tone="porcelain">
+        <p>Once you are a client, you upload these through the secure portal. Nothing needs to be sent before then.</p>
+        <ul className="list-disc space-y-2 pl-5">
+          <li>Your last filed US return, if you have one.</li>
+          <li>UK pay records for the calendar year: P60, P45, or payslips for January to December.</li>
+          <li>Your UK Self Assessment return or tax calculation, if you file one.</li>
+          <li>Accounts or a summary of income and costs if you are self-employed.</li>
+          <li>Bank interest, dividend and investment statements, including ISAs.</li>
+          <li>Pension statements for UK and US plans.</li>
+          <li>Rental income and expenses, and completion statements for any property sold.</li>
+          <li>The highest balance in the year for each non US account, for the FBAR and Form 8938.</li>
+          <li>Details of any company you own or direct.</li>
+        </ul>
+      </ProseBlock>
+
+      <ProseBlock eyebrow="Dates" title="The dates that matter">
+        <ul className="list-disc space-y-2 pl-5">
+          <li><strong>15 April:</strong> any US tax owed is due. Interest runs from this date even if you file later.</li>
+          <li><strong>15 June:</strong> the automatic filing date for US citizens and residents living outside the United States.</li>
+          <li><strong>15 October:</strong> the extended filing date, if an extension is requested on Form 4868.</li>
+          <li><strong>FBAR:</strong> due 15 April, with an automatic extension to 15 October.</li>
+          <li><strong>31 January:</strong> the UK Self Assessment online filing and payment date, for the UK tax year that ended the previous 5 April.</li>
+        </ul>
+        <p>
+          The two countries use different tax years. The US year is the calendar year and the UK year runs from 6 April
+          to 5 April, so one US return draws on parts of two UK tax years. That is the most common reason figures on the
+          two returns fail to agree.
+        </p>
+      </ProseBlock>
 
       <ProseBlock eyebrow="Sources" title="Official sources" tone="porcelain">
         <ul className="list-disc space-y-2 pl-5 text-[15px]">

@@ -45,7 +45,7 @@ const faqs = [
   },
   {
     q: 'Do I need Form 8833 to claim a treaty benefit?',
-    a: 'Usually, yes. When you take a position on your US return that relies on the treaty to override the normal US rules, for example on a pension or on residence under the tie-breaker, you disclose it on Form 8833 attached to Form 1040. The instructions list exceptions where disclosure is not required. Failing to file a required Form 8833 carries a $1,000 penalty for an individual, and the treaty position itself can be questioned.',
+    a: 'Not automatically. Form 8833 is not required for every treaty-based position. Specific disclosure exceptions may apply depending on the type of income, the treaty provision relied upon and the amounts involved. One case where the form is used is a dual resident who relies on the treaty tie-breaker to be treated as a non-resident of the US. We check each treaty position on your return against the rules and attach Form 8833 where it is required. Failing to file a required Form 8833 carries a $1,000 penalty for an individual, which can be waived where there was reasonable cause.',
   },
   {
     q: 'Is there a separate US–UK estate and gift tax treaty?',

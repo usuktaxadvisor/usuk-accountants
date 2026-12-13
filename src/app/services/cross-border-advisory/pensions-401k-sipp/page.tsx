@@ -25,7 +25,7 @@ const faqs = [
   },
   {
     q: 'Is the UK 25% tax-free lump sum taxable in the US?',
-    a: 'This is genuinely contested. The conservative, IRS-aligned view is that the saving clause overrides the treaty\u2019s pension article, so the lump sum is US-taxable despite being tax-free in the UK. A minority position argues a specific treaty article exempts it, but relying on it requires disclosure on Form 8833 and carries audit risk. The correct answer depends on your facts, and we set out both positions plainly so you can decide with the risks understood.',
+    a: 'There is no settled answer, and it depends on the pension and the payment. Article 17(2) of the US\u2013UK treaty gives the UK the sole right to tax a lump sum from a UK scheme, but that paragraph is not among the exceptions to the saving clause, so on one reading the US may still tax its citizens on it. Another reading relies on Article 17(1)(b), which is an exception to the saving clause. We assess the position on your facts and whether disclosure is needed, including Form 8833 where required.',
   },
   {
     q: 'Can my SIPP or workplace pension create US reporting?',
@@ -43,7 +43,7 @@ export default function Pensions401kSipp() {
       url={URL}
       eyebrow="Cross-Border Tax"
       title="US–UK pension tax: 401(k), SIPP & the 25% lump sum"
-      answer="Pensions are one of the most error-prone areas of US–UK tax. The treaty aims to prevent the same pension income being taxed twice, but the treatment of a 401(k), IRA, UK workplace pension or SIPP depends on its type, how it pays out, and the saving clause. The US treatment of the UK 25% tax-free lump sum is genuinely contested. We set out the conservative and minority positions plainly so you decide with the risks understood."
+      answer="Pensions are one of the most error-prone areas of US–UK tax. The treaty aims to prevent the same pension income being taxed twice, but the treatment of a 401(k), IRA, UK workplace pension or SIPP depends on its type, how it pays out, and the saving clause. The US treatment of the UK 25% tax-free lump sum is genuinely contested. We set out both readings plainly, with the risks of each."
       crumbs={[
         { label: 'Services', href: '/services' },
         { label: 'Cross-Border Tax Services', href: '/services/cross-border-advisory' },
@@ -74,7 +74,7 @@ export default function Pensions401kSipp() {
               </p>
               <p>
                 <strong>The 25% tax-free lump sum is the clearest example.</strong> Tax-free in the UK, its US
-                treatment is genuinely disputed: the conservative reading taxes it, a minority position exempts
+                treatment is genuinely disputed: one reading taxes it, another exempts
                 it via the treaty, and the difference turns on the saving clause and a disclosure on Form 8833.
                 We do not pretend this is settled. We explain both positions, the audit and reporting
                 implications, and help you choose the course your facts support.
@@ -87,7 +87,7 @@ export default function Pensions401kSipp() {
                   { label: 'Treaty', value: 'Specific pension provisions' },
                   { label: 'Saving clause', value: 'Limits US-citizen benefit' },
                   { label: '25% lump sum', value: 'US treatment contested' },
-                  { label: 'Disclosure', value: 'Often Form 8833' },
+                  { label: 'Disclosure', value: 'Form 8833 where required' },
                   { label: 'Covers', value: '401(k), IRA, SIPP, workplace' },
                   { label: 'Approach', value: 'Both positions, plainly' },
                 ]}
@@ -125,7 +125,7 @@ export default function Pensions401kSipp() {
           'Conservative and alternative positions explained plainly',
           'Reporting handled, including Form 8833 where required',
         ]}
-        note="Where a position is contested, we recommend the conservative, IRS-aligned course unless your specific facts justify otherwise, and we always explain the audit and disclosure implications first."
+        note="Where a position is contested, we recommend the more cautious course unless your specific facts justify otherwise, and we always explain the audit and disclosure implications first."
       />
 
       <ProseBlock eyebrow="What we do" title="How pensions are handled in the returns we prepare">
