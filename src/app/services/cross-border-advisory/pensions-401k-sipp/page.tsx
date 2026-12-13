@@ -46,7 +46,7 @@ export default function Pensions401kSipp() {
       answer="Pensions are one of the most error-prone areas of US–UK tax. The treaty aims to prevent the same pension income being taxed twice, but the treatment of a 401(k), IRA, UK workplace pension or SIPP depends on its type, how it pays out, and the saving clause. The US treatment of the UK 25% tax-free lump sum is genuinely contested. We set out the conservative and minority positions plainly so you decide with the risks understood."
       crumbs={[
         { label: 'Services', href: '/services' },
-        { label: 'Cross-Border Advisory', href: '/services/cross-border-advisory' },
+        { label: 'Cross-Border Tax Services', href: '/services/cross-border-advisory' },
         { label: 'Pensions (401k / SIPP)', href: URL },
       ]}
       author={author}
@@ -166,7 +166,7 @@ export default function Pensions401kSipp() {
           { label: 'Is the 25% lump sum US-taxable?', href: '/resources/blog/is-the-25-percent-uk-lump-sum-taxable-in-the-us', description: 'Both positions, set out plainly.' },
           { label: 'Saving clause', href: '/resources/glossary/saving-clause', description: 'Why being American limits the treaty.' },
           { label: 'US–UK tax treaty', href: '/services/us-expat-tax/us-uk-tax-treaty', description: 'What the treaty does, and does not, do.' },
-          { label: 'Cross-Border Advisory', href: '/services/cross-border-advisory', description: 'The full advisory picture.' },
+          { label: 'Cross-Border Tax Services', href: '/services/cross-border-advisory', description: 'The full advisory picture.' },
         ]}
       />
     </PageShell>
