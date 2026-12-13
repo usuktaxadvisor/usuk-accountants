@@ -25,7 +25,7 @@ const faqs = [
   },
   {
     q: 'Is the UK 25% tax-free lump sum taxable in the US?',
-    a: 'The US tax treatment of a UK pension lump sum depends on the nature of the pension, the payment and the provisions of the US\u2013UK tax treaty that apply. We assess the relevant treaty position and whether additional disclosure is needed, including Form 8833 where required.',
+    a: 'There is no settled answer, and it depends on the pension and the payment. Article 17(2) of the US\u2013UK treaty gives the UK the sole right to tax a lump sum from a UK scheme, but that paragraph is not among the exceptions to the saving clause, so the cautious reading is that the US may still tax its citizens on it. A minority reading relies instead on Article 17(1)(b), which is an exception to the saving clause. We assess the position on your facts and whether disclosure is needed, including Form 8833 where required.',
   },
   {
     q: 'Can my SIPP or workplace pension create US reporting?',
@@ -87,7 +87,7 @@ export default function Pensions401kSipp() {
                   { label: 'Treaty', value: 'Specific pension provisions' },
                   { label: 'Saving clause', value: 'Limits US-citizen benefit' },
                   { label: '25% lump sum', value: 'US treatment contested' },
-                  { label: 'Disclosure', value: 'Often Form 8833' },
+                  { label: 'Disclosure', value: 'Form 8833 where required' },
                   { label: 'Covers', value: '401(k), IRA, SIPP, workplace' },
                   { label: 'Approach', value: 'Both positions, plainly' },
                 ]}
