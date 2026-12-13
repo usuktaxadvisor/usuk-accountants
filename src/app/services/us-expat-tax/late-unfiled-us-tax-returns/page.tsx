@@ -117,6 +117,11 @@ export default function Page() {
           </li>
         </ul>
         <p>
+          The penalty above is on unpaid tax. Information returns, such as Form 5471 for a company, Form 3520 for a
+          gift or trust and Form 8938 for foreign assets, carry their own penalties, which are separate and can
+          apply even where no tax is due.
+        </p>
+        <p>
           Not everyone who is behind qualifies for Streamlined, and penalties are not waived automatically. Which
           route applies is decided on your facts before anything is filed.
         </p>
@@ -180,6 +185,7 @@ export default function Page() {
         <ul className="list-disc space-y-2 pl-5">
           <li>IRS, <a href="https://www.irs.gov/individuals/international-taxpayers/us-taxpayers-residing-outside-the-united-states" rel="noopener" target="_blank" className={A}>U.S. taxpayers residing outside the United States</a>: the Streamlined Foreign Offshore Procedures.</li>
           <li>IRS, <a href="https://www.irs.gov/payments/failure-to-file-penalty" rel="noopener" target="_blank" className={A}>Failure to file penalty</a>: how the ordinary late filing penalty is worked out.</li>
+          <li>IRS, <a href="https://www.irs.gov/payments/international-information-reporting-penalties" rel="noopener" target="_blank" className={A}>International information reporting penalties</a>: the separate penalties for late information returns.</li>
           <li>IRS, <a href="https://www.irs.gov/businesses/small-businesses-self-employed/report-of-foreign-bank-and-financial-accounts-fbar" rel="noopener" target="_blank" className={A}>Report of Foreign Bank and Financial Accounts (FBAR)</a>: who files, and filing late.</li>
         </ul>
         <p>
