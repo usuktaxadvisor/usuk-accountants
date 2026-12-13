@@ -43,7 +43,7 @@ export default function Pensions401kSipp() {
       url={URL}
       eyebrow="Cross-Border Tax"
       title="US–UK pension tax: 401(k), SIPP & the 25% lump sum"
-      answer="Pensions are one of the most error-prone areas of US–UK tax. The treaty aims to prevent the same pension income being taxed twice, but the treatment of a 401(k), IRA, UK workplace pension or SIPP depends on its type, how it pays out, and the saving clause. The US treatment of the UK 25% tax-free lump sum is genuinely contested. We set out the conservative and minority positions plainly so you decide with the risks understood."
+      answer="Pensions are one of the most error-prone areas of US–UK tax. The treaty aims to prevent the same pension income being taxed twice, but the treatment of a 401(k), IRA, UK workplace pension or SIPP depends on its type, how it pays out, and the saving clause. The US treatment of the UK 25% tax-free lump sum is genuinely contested. We set out both readings plainly, with the risks of each."
       crumbs={[
         { label: 'Services', href: '/services' },
         { label: 'Cross-Border Advisory', href: '/services/cross-border-advisory' },
@@ -125,7 +125,7 @@ export default function Pensions401kSipp() {
           'Conservative and alternative positions explained plainly',
           'Reporting handled, including Form 8833 where required',
         ]}
-        note="Where a position is contested, we recommend the conservative, IRS-aligned course unless your specific facts justify otherwise, and we always explain the audit and disclosure implications first."
+        note="Where a position is contested, we recommend the more cautious course unless your specific facts justify otherwise, and we always explain the audit and disclosure implications first."
       />
 
       <ProseBlock eyebrow="What we do" title="How pensions are handled in the returns we prepare">
