@@ -25,7 +25,7 @@ const faqs = [
   },
   {
     q: 'Is the UK 25% tax-free lump sum taxable in the US?',
-    a: 'There is no settled answer, and it depends on the pension and the payment. Article 17(2) of the US\u2013UK treaty gives the UK the sole right to tax a lump sum from a UK scheme, but that paragraph is not among the exceptions to the saving clause, so the cautious reading is that the US may still tax its citizens on it. A minority reading relies instead on Article 17(1)(b), which is an exception to the saving clause. We assess the position on your facts and whether disclosure is needed, including Form 8833 where required.',
+    a: 'There is no settled answer, and it depends on the pension and the payment. Article 17(2) of the US\u2013UK treaty gives the UK the sole right to tax a lump sum from a UK scheme, but that paragraph is not among the exceptions to the saving clause, so on one reading the US may still tax its citizens on it. Another reading relies on Article 17(1)(b), which is an exception to the saving clause. We assess the position on your facts and whether disclosure is needed, including Form 8833 where required.',
   },
   {
     q: 'Can my SIPP or workplace pension create US reporting?',
@@ -74,7 +74,7 @@ export default function Pensions401kSipp() {
               </p>
               <p>
                 <strong>The 25% tax-free lump sum is the clearest example.</strong> Tax-free in the UK, its US
-                treatment is genuinely disputed: the conservative reading taxes it, a minority position exempts
+                treatment is genuinely disputed: one reading taxes it, another exempts
                 it via the treaty, and the difference turns on the saving clause and a disclosure on Form 8833.
                 We do not pretend this is settled. We explain both positions, the audit and reporting
                 implications, and help you choose the course your facts support.
