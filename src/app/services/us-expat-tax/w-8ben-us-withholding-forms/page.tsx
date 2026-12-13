@@ -43,6 +43,14 @@ const faqs = [
     q: 'Does a W-8BEN mean I have no US tax to pay?',
     a: 'Not necessarily. It governs withholding at source. Whether any US return or further US tax applies depends on the type of income and where the work was performed. Treaty-reduced withholding is usually final for dividends, interest and royalties, but US-source service income may require a US return. We check this before the form is given.',
   },
+  {
+    q: 'What do you need from me to complete a W-8BEN or W-8BEN-E?',
+    a: 'The name of the payer asking for the form, the type of income, your country of tax residence and citizenship, and your UK tax reference. For a company we also need its legal name, where it was formed and who owns it.',
+  },
+  {
+    q: 'Do I send my W-8BEN to the IRS?',
+    a: 'No. You give the form to the payer, platform or withholding agent that asked for it. A separate form is generally needed for each one.',
+  },
 ];
 
 const formsCompared = {
@@ -150,6 +158,36 @@ export default function W8BenForms() {
           { title: 'Check what follows', description: 'We tell you whether the income also needs a US return or a UK disclosure, so nothing is missed later.' },
         ]}
       />
+
+      <ProseBlock eyebrow="The service" title="What our W-8BEN and W-8BEN-E service includes">
+        <ul className="list-disc space-y-2 pl-5">
+          <li><strong>The right form for you.</strong> W-8BEN for an individual, W-8BEN-E for a company or other entity, and a W-9 if you turn out to be a US person.</li>
+          <li><strong>The treaty claim completed</strong> where the US&ndash;UK treaty applies to the income you receive.</li>
+          <li><strong>The entity classification</strong> on a W-8BEN-E worked through for a UK limited company.</li>
+          <li><strong>A completed form ready to sign</strong> and give to the payer, platform or broker that asked for it.</li>
+          <li><strong>A note of when to renew it</strong> and which changes mean a new form is needed.</li>
+        </ul>
+        <p>The fee is fixed and confirmed in writing before any work begins. Email us with the name of the payer and the type of income, and we will confirm the form and the fee.</p>
+      </ProseBlock>
+
+      <ProseBlock eyebrow="Before we start" title="What we need from you" tone="porcelain">
+        <ul className="list-disc space-y-2 pl-5">
+          <li>Who is asking for the form, and what they pay you: dividends, interest, royalties, fees or something else.</li>
+          <li>Your country of tax residence and citizenship, and whether you hold or have held a green card.</li>
+          <li>Your UK tax reference, and a US taxpayer number if you have one.</li>
+          <li>For a company: its legal name, where it was formed, who owns it and what it does.</li>
+        </ul>
+      </ProseBlock>
+
+      <ProseBlock eyebrow="Avoidable problems" title="Common mistakes with W-8 forms">
+        <ul className="list-disc space-y-2 pl-5">
+          <li><strong>A US citizen signing a W-8BEN.</strong> US citizens and residents, including those living in the UK, give a W-9.</li>
+          <li><strong>An individual form for a company.</strong> A UK limited company uses the W-8BEN-E.</li>
+          <li><strong>Sending it to the IRS.</strong> The form goes to the payer or withholding agent that requested it.</li>
+          <li><strong>Letting it lapse.</strong> A W-8BEN generally runs to the end of the third calendar year after the year it was signed.</li>
+          <li><strong>Not updating it.</strong> If your circumstances change so the form is no longer correct, the payer should be told within 30 days.</li>
+        </ul>
+      </ProseBlock>
 
       <ProseBlock eyebrow="Sources" title="Official sources" tone="porcelain">
         <ul className="list-disc space-y-2 pl-5 text-[15px]">

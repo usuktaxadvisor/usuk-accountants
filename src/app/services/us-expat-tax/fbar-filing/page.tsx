@@ -51,6 +51,14 @@ const faqs = [
     q: 'Should I talk to an accountant about a late FBAR?',
     a: 'If the only issue is a missed report and the income was on your returns, many people file themselves. Speak to a cross-border specialist first if income was unreported, balances were large, you are unsure which UK accounts count (pensions, ISAs, joint or business accounts), or the IRS or FinCEN has already written to you. Choosing the wrong route is the costly mistake, not the filing itself.',
   },
+  {
+    q: 'How much does it cost to have an FBAR prepared?',
+    a: 'Our guide price for an FBAR starts from £200. The fee depends on the number of accounts and years involved, and it is fixed and confirmed in writing before any work begins.',
+  },
+  {
+    q: 'What do you need from me to prepare my FBAR?',
+    a: 'A list of every non US account you owned, shared or could sign on in the year, with the provider, account number and the highest balance each one reached. You upload statements through our secure portal once you are a client.',
+  },
 ];
 
 const fbarVs8938 = {
@@ -112,7 +120,7 @@ export default function FbarFiling() {
               </p>
               <p>
                 For Americans in the UK, the accounts that trigger this are usually ordinary ones: current and
-                savings accounts, cash ISAs, UK investment accounts, and many UK pensions. Joint accounts held with
+                savings accounts, cash ISAs, UK investment accounts, and some UK pension arrangements, depending on their structure. Joint accounts held with
                 a non-US spouse, and accounts you can merely operate, such as an employer or family account, can
                 count too.
               </p>
@@ -206,6 +214,44 @@ export default function FbarFiling() {
           </div>
         </Container>
       </Section>
+
+      <ProseBlock eyebrow="The service" title="What our FBAR service includes">
+        <ul className="list-disc space-y-2 pl-5">
+          <li><strong>A check of which accounts are reportable</strong>, including joint accounts and accounts you can only sign on.</li>
+          <li><strong>FinCEN Form 114</strong> prepared for the year, with each account, its institution and its highest balance, converted to US dollars at the US Treasury&rsquo;s rate for the last day of the year.</li>
+          <li><strong>E-filing</strong> through the BSA E-Filing System, and a copy of the filed report and its confirmation for your records.</li>
+          <li><strong>Figures that agree</strong> with Form 8938 and your US return, where we prepare those too.</li>
+          <li><strong>Late FBARs</strong> for earlier years, prepared with the reason for late filing, where that is the right route for you.</li>
+        </ul>
+        <p>
+          Our guide price for an FBAR starts from &pound;200. The fee is fixed and confirmed in writing before any work begins. See <Link href="/pricing" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">our pricing</Link>.
+        </p>
+      </ProseBlock>
+
+      <ProseBlock eyebrow="Before we start" title="What we need from you" tone="porcelain">
+        <ul className="list-disc space-y-2 pl-5">
+          <li>A list of every account outside the US that you owned, shared or could sign on during the year.</li>
+          <li>For each one: the bank or provider, its address, the account number and the type of account.</li>
+          <li>The highest balance each account reached in the calendar year. A year of statements shows it.</li>
+          <li>Names of any joint owners, and of the account owner where you only have signature authority.</li>
+          <li>For late years, your own account of why the reports were missed.</li>
+        </ul>
+        <p>Documents are uploaded through our secure portal once you are a client. Please do not email them.</p>
+      </ProseBlock>
+
+      <ProseBlock eyebrow="Worked example" title="How the $10,000 test works in practice">
+        <p>
+          Suppose you hold a current account that peaked at $4,000, a savings account that peaked at $3,500 and a
+          cash ISA that peaked at $3,000. No single account is over $10,000, but together they reached $10,500, so
+          an FBAR is required and all three accounts are listed on it.
+        </p>
+        <p>
+          The IRS lists a small number of accounts that are not reported, such as US individual retirement accounts
+          and certain retirement plans. A spouse may also be covered by the other spouse&rsquo;s FBAR where every
+          account is jointly owned and Form 114a has been signed. Whether a UK pension or investment arrangement is
+          reportable depends on its structure, so we check each one before the report is filed.
+        </p>
+      </ProseBlock>
 
       <ProseBlock eyebrow="Sources" title="Official sources" tone="porcelain">
         <ul className="list-disc space-y-2 pl-5 text-[15px]">

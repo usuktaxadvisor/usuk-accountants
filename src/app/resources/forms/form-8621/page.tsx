@@ -32,6 +32,14 @@ const faqs = [
     q: 'How does Form 8621 relate to other filings?',
     a: 'It sits alongside the main Form 1040 and can interact with other information returns. Many UK-resident US taxpayers encounter it because common UK investment funds are treated as PFICs.',
   },
+  {
+    q: 'Do I file one Form 8621 for all my funds?',
+    a: 'No. A separate Form 8621 is filed for each PFIC you hold, directly or indirectly, and the forms are attached to your US income tax return.',
+  },
+  {
+    q: 'What do you need from me to prepare Form 8621?',
+    a: 'For each fund: its name and identifier, the dates and cost of your purchases, distributions received, any sales and the year-end value, together with earlier US returns showing how the fund was treated.',
+  },
 ];
 
 export default function Page() {
@@ -141,6 +149,33 @@ export default function Page() {
           <Link href="/resources/glossary/pfic">PFIC</Link> definition, making it a central part of
           managing an investment portfolio across two tax systems.
         </p>
+      </ProseBlock>
+
+      <ProseBlock eyebrow="The detail" title="How Form 8621 is filed" tone="porcelain">
+        <ul className="list-disc space-y-2 pl-5">
+          <li><strong>One form per fund.</strong> A separate Form 8621 is filed for each PFIC you hold, directly or indirectly.</li>
+          <li><strong>Filed with the return.</strong> The forms are attached to your US income tax return and share its due date, including extensions.</li>
+          <li><strong>Three ways a fund can be taxed.</strong> The default excess distribution rules, a qualified electing fund election, or a mark to market election for marketable shares.</li>
+          <li><strong>A limited exception for small holdings.</strong> Part I may not be needed where all your PFIC shares are worth $25,000 or less at year end ($50,000 on a joint return) and there was no excess distribution or sale. The conditions are narrow, so we check them fund by fund.</li>
+        </ul>
+        <p>
+          Source: IRS, <a href="https://www.irs.gov/instructions/i8621" rel="noopener" target="_blank" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">Instructions for Form 8621</a> (December 2025).
+        </p>
+      </ProseBlock>
+
+      <ProseBlock eyebrow="The service" title="What we prepare, and what we need from you">
+        <p>
+          We prepare Form 8621 for each fund as part of your <Link href="/services/us-expat-tax/us-tax-returns" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">US federal return</Link>.
+          To do that we need:
+        </p>
+        <ul className="list-disc space-y-2 pl-5">
+          <li>The name and identifier of each fund, and the account or ISA it is held in.</li>
+          <li>The date and cost of each purchase, including reinvested income.</li>
+          <li>Distributions received in the year, and the details of any sale.</li>
+          <li>The year-end value of each holding.</li>
+          <li>Earlier US returns, so we can see how the fund has been treated before.</li>
+        </ul>
+        <p>The fee is fixed and confirmed in writing before any work begins. We are a tax firm, so we report the holdings you have and do not advise on what to buy, hold or sell.</p>
       </ProseBlock>
 
       <RelatedLinks
