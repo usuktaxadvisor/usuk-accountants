@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import {
-  PageShell, Section, Container,
+  ProseBlock, PageShell, Section, Container,
   WhoItsFor, ProcessSteps, KeyFacts, RelatedLinks,
 } from '@/components/library';
 import { authors } from '@/lib/authority-data';
@@ -11,7 +11,7 @@ const URL = 'https://www.usukaccountants.com/services/us-expat-tax/us-tax-return
 export const metadata: Metadata = {
   title: 'US Tax Returns for Americans in the UK',
   description:
-    'US citizens and green card holders file a US federal return on worldwide income wherever they live: who must file, the expat deadlines, the reliefs available, and how we prepare it.',
+    'US tax returns prepared for Americans and green card holders in the UK: who must file, the expat deadlines, the reliefs, and what we need from you.',
   alternates: { canonical: URL },
 };
 
@@ -194,6 +194,18 @@ export default function UsTaxReturns() {
           { label: 'Self-employed in the UK as an American', href: '/resources/blog/self-employed-in-uk-us-tax-obligations', description: 'Your US obligations and the SE-tax exemption' },
         ]}
       />
+
+      <ProseBlock eyebrow="Sources" title="Official sources" tone="porcelain">
+        <ul className="list-disc space-y-2 pl-5 text-[15px]">
+          <li>IRS, <a href="https://www.irs.gov/individuals/international-taxpayers/us-citizens-and-resident-aliens-abroad" rel="noopener" target="_blank" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">U.S. citizens and resident aliens abroad</a>: who must file, the automatic two month extension and filing from abroad.</li>
+          <li>IRS, <a href="https://www.irs.gov/forms-pubs/about-publication-54" rel="noopener" target="_blank" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">Publication 54, Tax Guide for U.S. Citizens and Resident Aliens Abroad</a>: the main IRS guide for Americans living overseas.</li>
+          <li>IRS, <a href="https://www.irs.gov/forms-pubs/about-form-1040" rel="noopener" target="_blank" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">About Form 1040</a>: the return itself, with current instructions and schedules.</li>
+        </ul>
+        <p className="text-sm">
+          These are the primary sources for the rules described on this page. The page is general information, not
+          advice on your circumstances.
+        </p>
+      </ProseBlock>
 
       <RelatedLinks
         title="Related areas we handle"

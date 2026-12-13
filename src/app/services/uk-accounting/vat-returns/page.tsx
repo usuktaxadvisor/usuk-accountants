@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import {
-  PageShell, Section, Container,
+  ProseBlock, PageShell, Section, Container,
   WhoItsFor, ProcessSteps, KeyFacts, RelatedLinks,
 } from '@/components/library';
 import { authors } from '@/lib/authority-data';
@@ -174,6 +174,18 @@ export default function VatReturns() {
           { title: 'File every quarter', description: 'We prepare and submit accurate VAT returns on time, handling any cross-border treatment correctly.' },
         ]}
       />
+
+      <ProseBlock eyebrow="Sources" title="Official sources" tone="porcelain">
+        <ul className="list-disc space-y-2 pl-5 text-[15px]">
+          <li>GOV.UK, <a href="https://www.gov.uk/register-for-vat" rel="noopener" target="_blank" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">Register for VAT</a>: when registration is required and how to register.</li>
+          <li>GOV.UK, <a href="https://www.gov.uk/vat-registration-thresholds" rel="noopener" target="_blank" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">VAT registration thresholds</a>: the current threshold.</li>
+          <li>HMRC, <a href="https://www.gov.uk/government/publications/vat-notice-70022-making-tax-digital-for-vat/vat-notice-70022-making-tax-digital-for-vat" rel="noopener" target="_blank" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">VAT Notice 700/22: Making Tax Digital for VAT</a>: digital record keeping and filing rules.</li>
+        </ul>
+        <p className="text-sm">
+          These are the primary sources for the rules described on this page. The page is general information, not
+          advice on your circumstances.
+        </p>
+      </ProseBlock>
 
       <RelatedLinks
         title="Related areas we handle"

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import {
-  PageShell, Section, Container,
+  ProseBlock, PageShell, Section, Container,
   WhoItsFor, ProcessSteps, KeyFacts, RelatedLinks,
 } from '@/components/library';
 import { authors } from '@/lib/authority-data';
@@ -225,6 +225,18 @@ export default function UsUkTaxTreaty() {
           { label: 'US-UK estate & gift tax treaty', href: '/resources/blog/us-uk-estate-gift-tax-treaty', description: 'The separate death-tax treaty explained' },
         ]}
       />
+
+      <ProseBlock eyebrow="Sources" title="Official sources" tone="porcelain">
+        <ul className="list-disc space-y-2 pl-5 text-[15px]">
+          <li>IRS, <a href="https://www.irs.gov/businesses/international-businesses/united-kingdom-uk-tax-treaty-documents" rel="noopener" target="_blank" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">United Kingdom (UK) tax treaty documents</a>: the convention, the protocol and the Treasury technical explanation.</li>
+          <li>GOV.UK, <a href="https://www.gov.uk/government/publications/usa-tax-treaties" rel="noopener" target="_blank" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">USA: tax treaties</a>: the UK text of the 2001 convention and its protocol.</li>
+          <li>IRS, <a href="https://www.irs.gov/forms-pubs/about-form-8833" rel="noopener" target="_blank" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">About Form 8833, Treaty-Based Return Position Disclosure</a>: the form used to disclose a treaty position on a US return.</li>
+        </ul>
+        <p className="text-sm">
+          These are the primary sources for the rules described on this page. The page is general information, not
+          advice on your circumstances.
+        </p>
+      </ProseBlock>
 
       <RelatedLinks
         title="Related areas we handle"

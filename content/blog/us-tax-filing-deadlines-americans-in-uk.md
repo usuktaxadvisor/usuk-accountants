@@ -57,3 +57,5 @@ Failure-to-file: 5% of unpaid tax per month, capped at 25%. Failure-to-pay: 0.5%
 ## A note on this guide
 
 This reflects the 2025 tax year position. If you have outstanding returns or are uncertain whether the June extension applies, confirm your specific facts with a cross-border specialist before a deadline passes.
+
+Related: [US tax returns for Americans in the UK](/services/us-expat-tax/us-tax-returns) · [FBAR filing](/services/us-expat-tax/fbar-filing) · [UK Self Assessment](/services/uk-accounting/self-assessment)

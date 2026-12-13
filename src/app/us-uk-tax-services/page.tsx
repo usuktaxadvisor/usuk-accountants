@@ -9,9 +9,9 @@ import { services } from '@/lib/site-data';
 const URL = 'https://www.usukaccountants.com/us-uk-tax-services';
 
 export const metadata: Metadata = {
-  title: 'US & UK Tax Services: Cross-Border Specialists',
+  title: 'US & UK Tax Accountants: Both Returns, One Team',
   description:
-    'US and UK tax services under one roof: US expat tax, UK accounting, cross-border planning and treaty advice for Americans in the UK, Britons in the US and dual citizens.',
+    'US and UK tax returns prepared by one team for Americans in the UK, Britons in the US and dual citizens: US expat tax, UK Self Assessment, FBAR and FATCA.',
   alternates: { canonical: URL },
 };
 

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import {
-  PageShell, Section, Container,
+  ProseBlock, PageShell, Section, Container,
   WhoItsFor, ProcessSteps, KeyFacts, RelatedLinks,
 } from '@/components/library';
 import { authors } from '@/lib/authority-data';
@@ -174,6 +174,18 @@ export default function Payroll() {
           { title: 'Close the year', description: 'We finalise year-end, issue P60s, report benefits, and handle any cross-border complications.' },
         ]}
       />
+
+      <ProseBlock eyebrow="Sources" title="Official sources" tone="porcelain">
+        <ul className="list-disc space-y-2 pl-5 text-[15px]">
+          <li>GOV.UK, <a href="https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027" rel="noopener" target="_blank" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">Rates and thresholds for employers 2026 to 2027</a>: PAYE, National Insurance and statutory payment figures.</li>
+          <li>HMRC, <a href="https://www.gov.uk/government/publications/cwg2-further-guide-to-paye-and-national-insurance-contributions/2026-to-2027-employer-further-guide-to-paye-and-national-insurance-contributions" rel="noopener" target="_blank" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">CWG2: further guide to PAYE and National Insurance contributions, 2026 to 2027</a>: the detailed employer guide.</li>
+          <li>GOV.UK, <a href="https://www.gov.uk/employment-status" rel="noopener" target="_blank" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">Check employment status for tax</a>: employee, worker or self-employed.</li>
+        </ul>
+        <p className="text-sm">
+          These are the primary sources for the rules described on this page. The page is general information, not
+          advice on your circumstances.
+        </p>
+      </ProseBlock>
 
       <RelatedLinks
         title="Related areas we handle"

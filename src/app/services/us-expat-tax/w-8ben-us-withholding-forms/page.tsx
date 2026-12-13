@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import {
-  PageShell, Section, Container,
+  ProseBlock, PageShell, Section, Container,
   WhoItsFor, ProcessSteps, KeyFacts, RelatedLinks, ComparisonTable,
 } from '@/components/library';
 import Link from 'next/link';
@@ -11,7 +11,7 @@ const URL = 'https://www.usukaccountants.com/services/us-expat-tax/w-8ben-us-wit
 export const metadata: Metadata = {
   title: 'W-8BEN & US Withholding Forms for UK Residents',
   description:
-    'Receiving US income in the UK? We complete Form W-8BEN, W-8BEN-E or W-9 correctly, apply the US–UK treaty rate where it applies, and tell you which form you need.',
+    'Receiving US income in the UK? We complete Form W-8BEN, W-8BEN-E or W-9, apply the US–UK treaty rate where it applies, and tell you which form you need.',
   alternates: { canonical: URL },
 };
 
@@ -150,6 +150,18 @@ export default function W8BenForms() {
           { title: 'Check what follows', description: 'We tell you whether the income also needs a US return or a UK disclosure, so nothing is missed later.' },
         ]}
       />
+
+      <ProseBlock eyebrow="Sources" title="Official sources" tone="porcelain">
+        <ul className="list-disc space-y-2 pl-5 text-[15px]">
+          <li>IRS, <a href="https://www.irs.gov/forms-pubs/about-form-w-8-ben" rel="noopener" target="_blank" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">About Form W-8 BEN</a>: the certificate for individuals, with instructions.</li>
+          <li>IRS, <a href="https://www.irs.gov/forms-pubs/about-form-w-8-ben-e" rel="noopener" target="_blank" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">About Form W-8 BEN-E</a>: the certificate for companies and other entities.</li>
+          <li>IRS, <a href="https://www.irs.gov/businesses/international-businesses/united-kingdom-uk-tax-treaty-documents" rel="noopener" target="_blank" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">United Kingdom (UK) tax treaty documents</a>: the treaty rates a UK resident can claim.</li>
+        </ul>
+        <p className="text-sm">
+          These are the primary sources for the rules described on this page. The page is general information, not
+          advice on your circumstances.
+        </p>
+      </ProseBlock>
 
       <RelatedLinks
         title="Related services and guides"

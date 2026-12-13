@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import {
-  PageShell, Section, Container,
+  ProseBlock, PageShell, Section, Container,
   WhoItsFor, ProcessSteps, KeyFacts, RelatedLinks,
 } from '@/components/library';
 import { authors } from '@/lib/authority-data';
@@ -182,6 +182,17 @@ export default function CompanyAccounts() {
           { title: 'Coordinate cross-border', description: 'For US owners, we align the UK accounts with US filings such as Form 5471 so both systems agree.' },
         ]}
       />
+
+      <ProseBlock eyebrow="Sources" title="Official sources" tone="porcelain">
+        <ul className="list-disc space-y-2 pl-5 text-[15px]">
+          <li>GOV.UK, <a href="https://www.gov.uk/prepare-file-annual-accounts-for-limited-company" rel="noopener" target="_blank" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">Accounts and tax returns for private limited companies</a>: what must be filed, with whom and by when.</li>
+          <li>GOV.UK, <a href="https://www.gov.uk/running-a-limited-company/company-and-accounting-records" rel="noopener" target="_blank" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">Running a limited company: company and accounting records</a>: the records a company must keep.</li>
+        </ul>
+        <p className="text-sm">
+          These are the primary sources for the rules described on this page. The page is general information, not
+          advice on your circumstances.
+        </p>
+      </ProseBlock>
 
       <RelatedLinks
         title="Related areas we handle"

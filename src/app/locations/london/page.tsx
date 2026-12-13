@@ -14,7 +14,7 @@ const office = OFFICES.find((o) => o.id === 'london')!;
 export const metadata: Metadata = {
   title: 'US & UK Tax Accountants in London',
   description:
-    'US–UK tax services in London for Americans in the UK, dual citizens and cross-border businesses: US expat returns, FBAR, FATCA, UK accounting and treaty advice from our London office.',
+    'US and UK tax returns in London for Americans in the UK and dual citizens: US expat returns, FBAR, FATCA and UK Self Assessment from our London office.',
   alternates: { canonical: URL },
 };
 
@@ -112,6 +112,11 @@ export default function LondonLocation() {
         links={[
           { label: 'US citizens in the UK', href: '/who-we-help/us-citizens-in-uk', description: 'Built for Americans in Britain.' },
           { label: 'US Expat Tax', href: '/services/us-expat-tax', description: 'The full US side, handled.' },
+          { label: 'US tax returns', href: '/services/us-expat-tax/us-tax-returns', description: 'Form 1040 prepared for Americans living in the UK.' },
+          { label: 'FBAR filing', href: '/services/us-expat-tax/fbar-filing', description: 'Current, late and amended foreign account reports.' },
+          { label: 'FATCA and Form 8938', href: '/services/us-expat-tax/fatca-compliance', description: 'Foreign asset reporting with your US return.' },
+          { label: 'Streamlined Filing', href: '/services/us-expat-tax/streamlined-filing', description: 'Catching up on missed US returns.' },
+          { label: 'UK Self Assessment', href: '/services/uk-accounting/self-assessment', description: 'Your UK return, prepared alongside the US one.' },
           { label: 'UK Accounting', href: '/services/uk-accounting', description: 'Your UK compliance, coordinated.' },
           { label: 'Cross-Border Advisory', href: '/services/cross-border-advisory', description: 'Treaty, pensions and structuring.' },
           { label: 'New York office', href: '/locations/new-york', description: 'Our US-side team.' },

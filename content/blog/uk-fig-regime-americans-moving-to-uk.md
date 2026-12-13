@@ -38,3 +38,5 @@ The nuance is this: as a US citizen, you'll pay American tax throughout regardle
 FIG is neither a loophole nor a formality. It's a per-year decision that rewards people who model it and quietly costs people who assume it. If you've arrived in the UK since April 2025, or you're planning the move, the modelling belongs in year one, because year one is already one quarter of the window.
 
 We prepare exactly this analysis, separately for each spouse, alongside the returns themselves.
+
+Related: [UK Self Assessment](/services/uk-accounting/self-assessment) · [US tax returns for Americans in the UK](/services/us-expat-tax/us-tax-returns) · [Foreign Tax Credit](/services/us-expat-tax/foreign-tax-credit)

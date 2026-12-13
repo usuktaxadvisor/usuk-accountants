@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import {
-  PageShell, Section, Container,
+  ProseBlock, PageShell, Section, Container,
   WhoItsFor, ProcessSteps, KeyFacts, RelatedLinks,
 } from '@/components/library';
 import { authors } from '@/lib/authority-data';
@@ -186,6 +186,18 @@ export default function CorporationTax() {
           { label: 'UK Corporation Tax estimator', href: '/resources/calculators/corporation-tax', description: 'Estimate the bill, including marginal relief' },
         ]}
       />
+
+      <ProseBlock eyebrow="Sources" title="Official sources" tone="porcelain">
+        <ul className="list-disc space-y-2 pl-5 text-[15px]">
+          <li>GOV.UK, <a href="https://www.gov.uk/corporation-tax-rates" rel="noopener" target="_blank" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">Corporation Tax rates and allowances</a>: current rates and marginal relief.</li>
+          <li>GOV.UK, <a href="https://www.gov.uk/company-tax-returns" rel="noopener" target="_blank" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">Company Tax Returns</a>: what the return covers and the filing deadline.</li>
+          <li>GOV.UK, <a href="https://www.gov.uk/pay-corporation-tax" rel="noopener" target="_blank" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">Pay your Corporation Tax bill</a>: payment deadlines.</li>
+        </ul>
+        <p className="text-sm">
+          These are the primary sources for the rules described on this page. The page is general information, not
+          advice on your circumstances.
+        </p>
+      </ProseBlock>
 
       <RelatedLinks
         title="Related areas we handle"

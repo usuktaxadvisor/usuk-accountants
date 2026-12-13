@@ -125,6 +125,18 @@ export default function BusinessStructuring() {
         ]}
       />
 
+      <ProseBlock eyebrow="Sources" title="Official sources" tone="porcelain">
+        <ul className="list-disc space-y-2 pl-5 text-[15px]">
+          <li>IRS, <a href="https://www.irs.gov/forms-pubs/about-form-8832" rel="noopener" target="_blank" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">About Form 8832, Entity Classification Election</a>: how a non US company is classified for US tax.</li>
+          <li>IRS, <a href="https://www.irs.gov/forms-pubs/about-form-5471" rel="noopener" target="_blank" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">About Form 5471</a>: reporting by US owners of non US companies.</li>
+          <li>GOV.UK, <a href="https://www.gov.uk/corporation-tax-rates" rel="noopener" target="_blank" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">Corporation Tax rates and allowances</a>: UK company tax rates.</li>
+        </ul>
+        <p className="text-sm">
+          These are the primary sources for the rules described on this page. The page is general information, not
+          advice on your circumstances.
+        </p>
+      </ProseBlock>
+
       <RelatedLinks
         title="Explore related areas"
         links={[

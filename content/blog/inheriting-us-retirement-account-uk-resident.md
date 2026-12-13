@@ -40,3 +40,5 @@ For most deaths after 2019, US rules require the inherited account to be emptied
 Confirm the account type and its history. Establish the ten-year deadline from the actual date of death. Model the withdrawal schedule against your UK income bands and the US position together, not separately. Only then move money. The custodian's paperwork can wait a few weeks; a withdrawal cannot be undone.
 
 If you've recently inherited a US retirement account, this is exactly the work we do: a written plan built on your figures, before anything irreversible happens.
+
+Related: [US tax returns for Americans in the UK](/services/us-expat-tax/us-tax-returns) · [US–UK tax treaty](/services/us-expat-tax/us-uk-tax-treaty) · [UK Self Assessment](/services/uk-accounting/self-assessment)

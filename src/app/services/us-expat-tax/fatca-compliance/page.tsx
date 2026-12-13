@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import {
-  PageShell, Section, Container,
+  ProseBlock, PageShell, Section, Container,
   WhoItsFor, ProcessSteps, KeyFacts, RelatedLinks, ComparisonTable,
 } from '@/components/library';
 import { authors } from '@/lib/authority-data';
@@ -11,7 +11,7 @@ const URL = 'https://www.usukaccountants.com/services/us-expat-tax/fatca-complia
 export const metadata: Metadata = {
   title: 'FATCA Compliance & Form 8938 for Americans in UK',
   description:
-    'FATCA requires US persons with foreign financial assets above set thresholds to file Form 8938 with their tax return. Learn what counts, how it differs from the FBAR, common mistakes, and how we handle it.',
+    'Form 8938 prepared with your US return for Americans in the UK: who must file, the thresholds, what counts, and how it differs from the FBAR.',
   alternates: { canonical: URL },
 };
 
@@ -208,6 +208,18 @@ export default function FatcaCompliance() {
           { label: 'Form 8938 explained', href: '/resources/forms/form-8938', description: 'The IRS form FATCA reporting uses' },
         ]}
       />
+
+      <ProseBlock eyebrow="Sources" title="Official sources" tone="porcelain">
+        <ul className="list-disc space-y-2 pl-5 text-[15px]">
+          <li>IRS, <a href="https://www.irs.gov/forms-pubs/about-form-8938" rel="noopener" target="_blank" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">About Form 8938, Statement of Specified Foreign Financial Assets</a>: the form, its instructions and the reporting thresholds.</li>
+          <li>IRS, <a href="https://www.irs.gov/businesses/comparison-of-form-8938-and-fbar-requirements" rel="noopener" target="_blank" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">Comparison of Form 8938 and FBAR requirements</a>: which assets go on which report.</li>
+          <li>IRS, <a href="https://www.irs.gov/businesses/corporations/foreign-account-tax-compliance-act-fatca" rel="noopener" target="_blank" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">Foreign Account Tax Compliance Act (FATCA)</a>: the law behind the reporting.</li>
+        </ul>
+        <p className="text-sm">
+          These are the primary sources for the rules described on this page. The page is general information, not
+          advice on your circumstances.
+        </p>
+      </ProseBlock>
 
       <RelatedLinks
         title="Related areas we handle"

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import {
-  PageShell, Section, Container,
+  ProseBlock, PageShell, Section, Container,
   WhoItsFor, ProcessSteps, KeyFacts, RelatedLinks, ComparisonTable,
 } from '@/components/library';
 import Link from 'next/link';
@@ -11,7 +11,7 @@ const URL = 'https://www.usukaccountants.com/services/us-expat-tax/fbar-filing';
 export const metadata: Metadata = {
   title: 'FBAR Filing Service for Americans in the UK',
   description:
-    'FBAR (FinCEN Form 114) preparation and e-filing for US persons in the UK: who must file, the $10,000 threshold, the deadline, common mistakes, and catching up on missed years.',
+    'FBAR (FinCEN Form 114) prepared and e-filed for US persons in the UK: the $10,000 threshold, the deadline, and catching up on missed years.',
   alternates: { canonical: URL },
 };
 
@@ -206,6 +206,18 @@ export default function FbarFiling() {
           </div>
         </Container>
       </Section>
+
+      <ProseBlock eyebrow="Sources" title="Official sources" tone="porcelain">
+        <ul className="list-disc space-y-2 pl-5 text-[15px]">
+          <li>IRS, <a href="https://www.irs.gov/businesses/small-businesses-self-employed/report-of-foreign-bank-and-financial-accounts-fbar" rel="noopener" target="_blank" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">Report of Foreign Bank and Financial Accounts (FBAR)</a>: who must file, the $10,000 threshold, the due date and penalties.</li>
+          <li>FinCEN, <a href="https://www.fincen.gov/report-foreign-bank-and-financial-accounts" rel="noopener" target="_blank" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">Report Foreign Bank and Financial Accounts</a>: the filing instructions and the BSA E-Filing System.</li>
+          <li>IRS, <a href="https://www.irs.gov/businesses/comparison-of-form-8938-and-fbar-requirements" rel="noopener" target="_blank" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">Comparison of Form 8938 and FBAR requirements</a>: how the two reports differ.</li>
+        </ul>
+        <p className="text-sm">
+          These are the primary sources for the rules described on this page. The page is general information, not
+          advice on your circumstances.
+        </p>
+      </ProseBlock>
 
       <RelatedLinks
         title="Related areas we handle"

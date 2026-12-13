@@ -28,7 +28,7 @@ const URL = 'https://www.usukaccountants.com/pricing';
 export const metadata: Metadata = {
   title: 'US–UK Tax Accountant Fees | 2026 Pricing Guide',
   description:
-    'What US–UK cross-border tax and accounting costs: US expat returns, FBAR, Streamlined Filing, UK Self Assessment, company accounts and planning: typical ranges and what drives the fee.',
+    'What US and UK tax returns cost: US expat returns, FBAR, Streamlined Filing, UK Self Assessment and company accounts, with typical ranges and fee drivers.',
   alternates: { canonical: URL },
 };
 
@@ -195,6 +195,10 @@ export default function PricingPage() {
       <RelatedLinks
         title="Explore our services"
         links={[
+          { label: 'US tax returns', href: '/services/us-expat-tax/us-tax-returns', description: 'What we prepare with your Form 1040 and what we need from you.' },
+          { label: 'Streamlined Filing', href: '/services/us-expat-tax/streamlined-filing', description: 'Three years of returns and six years of FBARs, prepared as one pack.' },
+          { label: 'FBAR filing', href: '/services/us-expat-tax/fbar-filing', description: 'Current, late and amended foreign account reports.' },
+          { label: 'UK Self Assessment', href: '/services/uk-accounting/self-assessment', description: 'Your UK return, prepared alongside the US one.' },
           { label: 'US Expat Tax', href: '/services/us-expat-tax', description: 'Federal and state returns, FBAR, FATCA and Streamlined Filing.' },
           { label: 'UK Accounting', href: '/services/uk-accounting', description: 'Self Assessment, company accounts, Corporation Tax and payroll.' },
           { label: 'Cross-Border Advisory', href: '/services/cross-border-advisory', description: 'Treaty planning, pensions, structuring and estate coordination.' },

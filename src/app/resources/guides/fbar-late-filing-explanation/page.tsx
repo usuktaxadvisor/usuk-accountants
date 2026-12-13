@@ -15,9 +15,9 @@ import { authors } from '@/lib/authority-data';
 const url = '/resources/guides/fbar-late-filing-explanation';
 
 export const metadata: Metadata = {
-  title: 'FBAR Late Filing Explanation: What to Write (2026)',
-  description:
-    'There is no FBAR cover letter. The FinCEN form asks why the report is late, with a list of reasons and a 750 character "Other" box. What to choose, what to write, two worked examples, and what to keep on file.',
+  title: 'Late FBAR Explanation: What to Write, With Examples',  description:
+    'There is no FBAR cover letter. A late FinCEN Form 114 asks for the reason in a 750 character box. What to write, two worked examples and what to keep on file.',
+
   alternates: { canonical: url },
 };
 
@@ -233,11 +233,29 @@ export default function FbarLateFilingExplanationPage() {
         </Container>
       </Section>
 
+      <ProseBlock eyebrow="If you would rather not do it yourself" title="Having the late FBARs prepared for you" tone="porcelain">
+        <p>
+          Many people file a late FBAR themselves once they understand the reason box. Others prefer to hand it over,
+          usually because several years are missing, the accounts include pensions or joint accounts, or they want the
+          explanation and the reasonable cause note written from their records by someone who prepares these every week.
+        </p>
+        <p>
+          Our <Link href="/services/us-expat-tax/fbar-filing" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">FBAR filing service</Link>{' '}
+          covers current, late and amended reports: we list the reportable accounts, convert the highest balances,
+          draft the explanation from the facts you give us, and e-file each year. Fees are fixed and quoted in writing
+          before any work starts, and the guide prices are on our{' '}
+          <Link href="/pricing" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">pricing page</Link>.
+          If income from the accounts was also left off your US returns, the{' '}
+          <Link href="/services/us-expat-tax/streamlined-filing" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">Streamlined Filing service</Link>{' '}
+          is the one to read instead. We prepare the filings; we cannot say in advance how the IRS will treat a late report.
+        </p>
+      </ProseBlock>
+
       <ProseBlock eyebrow="Sources" title="Primary sources used for this guide">
         <ul className="list-disc space-y-2 pl-5 text-[15px]">
-          <li>IRS, <a href="https://www.irs.gov/irm/part4/irm_04-026-016" rel="noopener" target="_blank">Internal Revenue Manual 4.26.16</a>, Report of Foreign Bank and Financial Accounts (manual transmittal 26 August 2025), section 4.26.16.3.11 on delinquent FBAR filing and the reason for late filing.</li>
-          <li>IRS, <a href="https://www.irs.gov/businesses/small-businesses-self-employed/report-of-foreign-bank-and-financial-accounts-fbar" rel="noopener" target="_blank">Report of Foreign Bank and Financial Accounts (FBAR)</a>, last updated 30 July 2026.</li>
-          <li>IRS, <a href="https://www.irs.gov/individuals/international-taxpayers/us-taxpayers-residing-outside-the-united-states" rel="noopener" target="_blank">Streamlined Foreign Offshore Procedures</a>, updated 11 July 2026, and Form 14653.</li>
+          <li>IRS, <a href="https://www.irs.gov/irm/part4/irm_04-026-016" rel="noopener" target="_blank" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">Internal Revenue Manual 4.26.16</a>, Report of Foreign Bank and Financial Accounts (manual transmittal 26 August 2025), section 4.26.16.3.11 on delinquent FBAR filing and the reason for late filing.</li>
+          <li>IRS, <a href="https://www.irs.gov/businesses/small-businesses-self-employed/report-of-foreign-bank-and-financial-accounts-fbar" rel="noopener" target="_blank" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">Report of Foreign Bank and Financial Accounts (FBAR)</a>, last updated 30 July 2026.</li>
+          <li>IRS, <a href="https://www.irs.gov/individuals/international-taxpayers/us-taxpayers-residing-outside-the-united-states" rel="noopener" target="_blank" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">Streamlined Foreign Offshore Procedures</a>, updated 11 July 2026, and Form 14653.</li>
           <li>FinCEN, BSA E-Filing System and the FinCEN Form 114 instructions.</li>
         </ul>
         <p className="text-sm">

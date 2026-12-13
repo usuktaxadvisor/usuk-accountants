@@ -36,3 +36,5 @@ Individual shares carry none of the fund problem. A portfolio of ordinary equiti
 Establish your true US residency start date. List the ISA's actual holdings. Sell what needs selling while the UK side is still free. Repurchase the clean equivalents after arrival. And put the whole sequence in writing before acting, because the moves are simple but the order is everything.
 
 If your move is booked and your ISA is invested, this is genuinely time-critical work, and it's exactly what our pre-move planning covers.
+
+Related: [US tax returns for Americans in the UK](/services/us-expat-tax/us-tax-returns) · [UK Self Assessment](/services/uk-accounting/self-assessment) · [Why an ISA is a problem for US taxes](/resources/blog/why-is-my-isa-a-problem-for-us-taxes)
