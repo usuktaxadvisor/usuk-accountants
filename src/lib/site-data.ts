@@ -485,7 +485,7 @@ export const pillars: PillarItem[] = [
   },
   {
     iconKey: 'treaty',
-    title: 'Cross-Border Advisory',
+    title: 'Cross-Border Tax Services',
     description: 'Treaty planning, pensions, structuring and the decisions that only matter when you file in both countries at once.',
     href: '/services/cross-border-advisory',
     links: [
@@ -687,7 +687,7 @@ export const calculatorLinks: Record<string, CalculatorLinks> = {
     articles: [{ label: 'Selling a UK home as a US citizen', href: '/resources/blog/selling-uk-home-as-us-citizen' }],
   },
   'exit-tax': {
-    services: [{ label: 'Cross-border advisory', href: '/services/cross-border-advisory' }],
+    services: [{ label: 'Cross-border tax services', href: '/services/cross-border-advisory' }],
     glossary: [{ label: 'Exit Tax', href: '/resources/glossary/exit-tax' }, { label: 'Green Card Holder', href: '/resources/glossary/green-card-holder' }, { label: 'Form 8854', href: '/resources/glossary/form-8854' }],
     calculators: [{ label: 'Streamlined Filing Eligibility', href: '/resources/calculators/streamlined-eligibility' }],
   },
