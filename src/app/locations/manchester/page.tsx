@@ -133,7 +133,7 @@ export default function ManchesterLocation() {
           { label: 'Streamlined Filing', href: '/services/us-expat-tax/streamlined-filing', description: 'Catching up on missed US returns.' },
           { label: 'UK Self Assessment', href: '/services/uk-accounting/self-assessment', description: 'Your UK return, prepared alongside the US one.' },
           { label: 'UK Accounting', href: '/services/uk-accounting', description: 'Your UK compliance, coordinated.' },
-          { label: 'Cross-Border Advisory', href: '/services/cross-border-advisory', description: 'Treaty, pensions and structuring.' },
+          { label: 'Cross-Border Tax Services', href: '/services/cross-border-advisory', description: 'Treaty, pensions and structuring.' },
           { label: 'London office', href: '/locations/london', description: 'Our other UK team.' },
           { label: 'New York office', href: '/locations/new-york', description: 'Our US-side team.' },
         ]}
