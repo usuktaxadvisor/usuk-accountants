@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import {
   PageShell, Section, Container,
   ProseBlock, WhoItsFor, ProcessSteps, KeyFacts, InvestmentBand, RelatedLinks,
@@ -8,9 +9,9 @@ import { authors } from '@/lib/authority-data';
 const URL = 'https://www.usukaccountants.com/services/cross-border-advisory/cross-border-tax-planning';
 
 export const metadata: Metadata = {
-  title: 'US–UK Cross-Border Tax Planning',
+  title: 'Foreign Tax Credits and Double Taxation: US–UK Returns',
   description:
-    'Coordinated US–UK tax planning: sequencing the Foreign Tax Credit, FEIE and treaty positions, timing income and gains across two systems, and planning before you file.',
+    'How the Foreign Tax Credit, the Foreign Earned Income Exclusion and the US–UK treaty are claimed on your returns, and how we prepare both returns so they agree.',
   alternates: { canonical: URL },
 };
 
@@ -40,9 +41,9 @@ export default function CrossBorderTaxPlanning() {
   return (
     <PageShell
       url={URL}
-      eyebrow="Cross-Border Advisory"
-      title="Cross-border tax planning"
-      answer="Cross-border tax planning coordinates how your income and gains are taxed across the US and UK before the year closes, sequencing the Foreign Tax Credit, FEIE and treaty positions, and timing income, gains and pension draws so the two systems work together rather than against each other. Done early, it prevents double taxation and wasted reliefs; done late, the options have usually already gone."
+      eyebrow="Cross-Border Tax"
+      title="Relief from double taxation on your US and UK returns"
+      answer="Relief from double taxation is claimed on the returns themselves: the Foreign Tax Credit on Form 1116, the Foreign Earned Income Exclusion on Form 2555, treaty positions on Form 8833, and foreign tax relief on the UK return. Which relief applies, and in what order, depends on your income and where it is taxed first. We prepare both returns together so the claims on one match the figures on the other."
       crumbs={[
         { label: 'Services', href: '/services' },
         { label: 'Cross-Border Advisory', href: '/services/cross-border-advisory' },
@@ -58,8 +59,8 @@ export default function CrossBorderTaxPlanning() {
         description: 'Coordinated US–UK tax planning: sequencing reliefs, timing income and gains, and avoiding double taxation across two systems.',
         serviceType: 'Tax Advisory',
       }}
-      ctaTitle="Plan your position before the year closes"
-      ctaIntro="Email us to coordinate your US and UK tax before the decisions are locked in."
+      ctaTitle="Have both returns prepared together"
+      ctaIntro="Email us a short description of your situation. We will reply with the returns and forms involved and a fixed fee in writing before any work begins."
     >
       <Section tone="white">
         <Container>
@@ -124,6 +125,25 @@ export default function CrossBorderTaxPlanning() {
           'A written, defensible position you can act on',
         ]}
       />
+
+      <ProseBlock eyebrow="What we do" title="The returns and filings we prepare">
+        <p>
+          Our work is preparing and filing. For people and companies under both tax systems, that usually means some
+          combination of the following, prepared together so the figures agree.
+        </p>
+        <ul className="list-disc space-y-2 pl-5">
+          <li><Link href="/services/us-expat-tax/us-tax-returns" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">US tax returns</Link> and <Link href="/services/uk-accounting/self-assessment" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">UK Self Assessment</Link>, or <Link href="/us-uk-tax-services" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">both returns together</Link>.</li>
+          <li><Link href="/services/us-expat-tax/foreign-tax-credit" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">Foreign tax credits</Link> and <Link href="/services/us-expat-tax/us-uk-tax-treaty" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">treaty disclosures</Link> on the returns.</li>
+          <li><Link href="/services/us-expat-tax/fbar-filing" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">FBAR</Link> and <Link href="/services/us-expat-tax/fatca-compliance" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">FATCA Form 8938</Link> reporting.</li>
+          <li><Link href="/services/us-expat-tax/form-5471" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">Form 5471</Link> for UK companies, <Link href="/resources/forms/form-3520" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">Form 3520</Link> for foreign gifts and trusts, and <Link href="/resources/forms/form-8621" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">Form 8621</Link> for PFICs.</li>
+          <li><Link href="/services/us-expat-tax/streamlined-filing" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">Streamlined Filing</Link> for returns that were missed.</li>
+        </ul>
+        <p>
+          Fees are fixed and confirmed in writing before work starts, and guide prices are on our{' '}
+          <Link href="/pricing" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">pricing page</Link>. We are a tax firm: we prepare returns and filings and do not
+          give investment or financial advice.
+        </p>
+      </ProseBlock>
 
       <ProseBlock eyebrow="Sources" title="Official sources" tone="porcelain">
         <ul className="list-disc space-y-2 pl-5 text-[15px]">

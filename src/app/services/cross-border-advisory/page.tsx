@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import {
   PageShell, Section, Container, SectionHeading, ServiceGrid,
   ProseBlock, WhoItsFor, ProcessSteps, InvestmentBand, RelatedLinks,
@@ -9,9 +10,9 @@ import { services } from '@/lib/site-data';
 const URL = 'https://www.usukaccountants.com/services/cross-border-advisory';
 
 export const metadata: Metadata = {
-  title: 'US–UK Cross-Border Tax Advisory',
+  title: 'US–UK Cross-Border Tax Returns and Compliance',
   description:
-    'Cross-border tax advice for life and business between the US and UK: treaty positions, pensions (401(k) and SIPP), business structuring and decisions that affect both returns.',
+    'Cross-border tax filing for people under both the US and UK systems: both returns, foreign tax credits, treaty disclosures, FBAR, FATCA and Form 5471.',
   alternates: { canonical: URL },
 };
 
@@ -46,9 +47,9 @@ export default function CrossBorderAdvisoryPillar() {
   return (
     <PageShell
       url={URL}
-      eyebrow="Cross-Border Advisory"
-      title="Cross-border tax advisory between the US and UK"
-      answer="Cross-border advisory is the planning layer above annual filing: treaty positions, pensions, business structuring and the timing decisions that only matter when the US and UK tax systems apply to you at once. It is where the real money is saved or lost, through reliefs claimed in the right order, elections made on time, and structures chosen with both systems in view. We provide it alongside the compliance work, so strategy and filing stay joined up."
+      eyebrow="Cross-Border Tax"
+      title="Cross-border tax filing and compliance between the US and UK"
+      answer="When the US and UK tax systems both apply to you, the work is in the filings: a US return and a UK return that agree, foreign tax credits claimed correctly, treaty positions disclosed, and the international forms that go with them. We prepare those returns and reports for a fixed fee agreed in writing. This section covers the areas where cross-border filings most often go wrong: pensions, company ownership and relief from double taxation."
       crumbs={[
         { label: 'Services', href: '/services' },
         { label: 'Cross-Border Advisory', href: '/services/cross-border-advisory' },
@@ -63,8 +64,8 @@ export default function CrossBorderAdvisoryPillar() {
         description: 'Treaty planning, pensions (401k & SIPP), business structuring and cross-border tax planning for individuals and businesses between the US and UK.',
         serviceType: 'Tax Advisory',
       }}
-      ctaTitle="Plan it before you file it"
-      ctaIntro="Email us to get the cross-border strategy right before the decisions are locked in."
+      ctaTitle="Get your cross-border filings prepared"
+      ctaIntro="Email us a short description of your situation. We will reply with the returns and forms involved and a fixed fee in writing before any work begins."
     >
       <ProseBlock>
         <p>
@@ -121,6 +122,25 @@ export default function CrossBorderAdvisoryPillar() {
         ]}
         note="Where a treaty position carries audit or disclosure considerations, we explain them plainly and recommend the conservative course unless your facts justify otherwise."
       />
+
+      <ProseBlock eyebrow="What we do" title="The returns and filings we prepare">
+        <p>
+          Our work is preparing and filing. For people and companies under both tax systems, that usually means some
+          combination of the following, prepared together so the figures agree.
+        </p>
+        <ul className="list-disc space-y-2 pl-5">
+          <li><Link href="/services/us-expat-tax/us-tax-returns" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">US tax returns</Link> and <Link href="/services/uk-accounting/self-assessment" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">UK Self Assessment</Link>, or <Link href="/us-uk-tax-services" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">both returns together</Link>.</li>
+          <li><Link href="/services/us-expat-tax/foreign-tax-credit" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">Foreign tax credits</Link> and <Link href="/services/us-expat-tax/us-uk-tax-treaty" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">treaty disclosures</Link> on the returns.</li>
+          <li><Link href="/services/us-expat-tax/fbar-filing" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">FBAR</Link> and <Link href="/services/us-expat-tax/fatca-compliance" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">FATCA Form 8938</Link> reporting.</li>
+          <li><Link href="/services/us-expat-tax/form-5471" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">Form 5471</Link> for UK companies, <Link href="/resources/forms/form-3520" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">Form 3520</Link> for foreign gifts and trusts, and <Link href="/resources/forms/form-8621" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">Form 8621</Link> for PFICs.</li>
+          <li><Link href="/services/us-expat-tax/streamlined-filing" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">Streamlined Filing</Link> for returns that were missed.</li>
+        </ul>
+        <p>
+          Fees are fixed and confirmed in writing before work starts, and guide prices are on our{' '}
+          <Link href="/pricing" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">pricing page</Link>. We are a tax firm: we prepare returns and filings and do not
+          give investment or financial advice.
+        </p>
+      </ProseBlock>
 
       <RelatedLinks
         title="Explore related areas"
