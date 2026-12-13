@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import {
   PageShell, Section, Container,
   ProseBlock, WhoItsFor, ProcessSteps, KeyFacts, InvestmentBand, RelatedLinks,
@@ -40,7 +41,7 @@ export default function Pensions401kSipp() {
   return (
     <PageShell
       url={URL}
-      eyebrow="Cross-Border Advisory"
+      eyebrow="Cross-Border Tax"
       title="US–UK pension tax: 401(k), SIPP & the 25% lump sum"
       answer="Pensions are one of the most error-prone areas of US–UK tax. The treaty aims to prevent the same pension income being taxed twice, but the treatment of a 401(k), IRA, UK workplace pension or SIPP depends on its type, how it pays out, and the saving clause. The US treatment of the UK 25% tax-free lump sum is genuinely contested. We set out the conservative and minority positions plainly so you decide with the risks understood."
       crumbs={[
@@ -58,8 +59,8 @@ export default function Pensions401kSipp() {
         description: 'Cross-border pension tax advice on 401(k)s, IRAs, UK workplace pensions, SIPPs, the treaty pension provisions and the 25% lump sum.',
         serviceType: 'Tax Advisory',
       }}
-      ctaTitle="Get your cross-border pension position right"
-      ctaIntro="Email us before you draw, transfer or rely on a pension across the Atlantic."
+      ctaTitle="Have pension income reported correctly on both returns"
+      ctaIntro="Email us a short description of your situation. We will reply with the returns and forms involved and a fixed fee in writing before any work begins."
     >
       <Section tone="white">
         <Container>
@@ -126,6 +127,25 @@ export default function Pensions401kSipp() {
         ]}
         note="Where a position is contested, we recommend the conservative, IRS-aligned course unless your specific facts justify otherwise, and we always explain the audit and disclosure implications first."
       />
+
+      <ProseBlock eyebrow="What we do" title="How pensions are handled in the returns we prepare">
+        <p>
+          Our work is preparing and filing. For people and companies under both tax systems, that usually means some
+          combination of the following, prepared together so the figures agree.
+        </p>
+        <ul className="list-disc space-y-2 pl-5">
+          <li><Link href="/services/us-expat-tax/us-tax-returns" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">US tax returns</Link> and <Link href="/services/uk-accounting/self-assessment" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">UK Self Assessment</Link>, or <Link href="/us-uk-tax-services" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">both returns together</Link>.</li>
+          <li><Link href="/services/us-expat-tax/foreign-tax-credit" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">Foreign tax credits</Link> and <Link href="/services/us-expat-tax/us-uk-tax-treaty" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">treaty disclosures</Link> on the returns.</li>
+          <li><Link href="/services/us-expat-tax/fbar-filing" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">FBAR</Link> and <Link href="/services/us-expat-tax/fatca-compliance" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">FATCA Form 8938</Link> reporting.</li>
+          <li><Link href="/services/us-expat-tax/form-5471" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">Form 5471</Link> for UK companies, <Link href="/resources/forms/form-3520" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">Form 3520</Link> for foreign gifts and trusts, and <Link href="/resources/forms/form-8621" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">Form 8621</Link> for PFICs.</li>
+          <li><Link href="/services/us-expat-tax/streamlined-filing" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">Streamlined Filing</Link> for returns that were missed.</li>
+        </ul>
+        <p>
+          Fees are fixed and confirmed in writing before work starts, and guide prices are on our{' '}
+          <Link href="/pricing" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">pricing page</Link>. We are a tax firm: we prepare returns and filings and do not
+          give investment or financial advice.
+        </p>
+      </ProseBlock>
 
       <ProseBlock eyebrow="Sources" title="Official sources" tone="porcelain">
         <ul className="list-disc space-y-2 pl-5 text-[15px]">
