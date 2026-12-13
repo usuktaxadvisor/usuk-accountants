@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import {
   PageShell, Section, Container, SectionHeading, ServiceGrid,
   ProseBlock, WhoItsFor, ProcessSteps, InvestmentBand, RelatedLinks,
@@ -35,8 +36,8 @@ export default function UsUkTaxServices() {
     <PageShell
       url={URL}
       eyebrow="US & UK Tax Services"
-      title="Specialist US & UK tax services"
-      answer="US & UK tax services cover everything required by people and businesses caught between both tax systems: US expat tax, FBAR and FATCA, UK accounting and Self Assessment, cross-border tax planning and international tax advisory. The defining feature is that both jurisdictions are handled together by one firm. We are a specialist US–UK practice with genuine US and UK expertise under one roof, for Americans in the UK, Britons in the US, dual citizens and international businesses."
+      title="US and UK tax returns, prepared together by one team"
+      answer="We prepare your US and UK tax returns side by side, so the figures agree and tax paid in one country is properly credited in the other. One team covers the US federal return, UK Self Assessment, FBAR and FATCA reporting for Americans in the UK, Britons in the US and dual citizens, for a fixed fee agreed in writing."
       crumbs={[
         { label: 'US & UK Tax Services', href: URL },
       ]}
@@ -51,7 +52,7 @@ export default function UsUkTaxServices() {
         serviceType: 'Tax Services',
       }}
       ctaTitle="Get both sides handled by one firm"
-      ctaIntro="Email us with specialist US–UK tax advisors."
+      ctaIntro="Email us a short description of your situation. We will reply with what we would need and a fixed fee in writing before any work begins."
     >
       <ProseBlock>
         <p>
@@ -91,10 +92,12 @@ export default function UsUkTaxServices() {
 
       <ProcessSteps
         steps={[
-          { title: 'Book a consultation', description: 'We review your full US and UK position and what you need.' },
-          { title: 'Written quote', description: 'A clear, complexity-based proposal before any work begins.' },
-          { title: 'Coordinated work', description: 'Both returns prepared together by US and UK specialists.' },
-          { title: 'Aligned filing', description: 'Filed so reliefs, credits and treaty positions line up across both returns.' },
+          { title: 'Email us', description: 'Tell us where you live, your citizenship, your income types and which years are outstanding.' },
+          { title: 'Fixed fee in writing', description: 'We confirm the returns and forms needed and the fee before any work begins.' },
+          { title: 'Engagement letter', description: 'You sign the letter and pay the first half of the fee.' },
+          { title: 'Documents', description: 'You upload your records through the secure client portal.' },
+          { title: 'Both returns prepared', description: 'Prepared side by side and sent to you to review and approve.' },
+          { title: 'Filed', description: 'We file, and you receive the filed copies and confirmations.' },
         ]}
       />
 
@@ -107,6 +110,33 @@ export default function UsUkTaxServices() {
           'London, Manchester and New York, plus remote service worldwide',
         ]}
       />
+
+      <ProseBlock eyebrow="Why together" title="Why both returns should be prepared together">
+        <p>
+          The two returns describe the same income to two tax authorities, and each depends on the other. The US
+          return claims a credit for UK tax, so it needs the UK figures to be final. The UK return may claim relief for
+          US tax on US income. Prepared by two firms that never speak, the returns often disagree, and the credit is
+          the first thing to go wrong.
+        </p>
+        <ul className="list-disc space-y-2 pl-5">
+          <li><strong>Different tax years.</strong> The US uses the calendar year. The UK year runs 6 April to 5 April. One US return draws on two UK years.</li>
+          <li><strong>Different rules for the same asset.</strong> An ISA is tax free in the UK and taxable in the US. A UK pension is treated differently again.</li>
+          <li><strong>Different deadlines.</strong> UK Self Assessment is due 31 January. The US return is due 15 June for those abroad, with tax due 15 April.</li>
+        </ul>
+      </ProseBlock>
+
+      <ProseBlock eyebrow="The service" title="What is included" tone="porcelain">
+        <ul className="list-disc space-y-2 pl-5">
+          <li>Your <Link href="/services/us-expat-tax/us-tax-returns" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">US federal return</Link> (Form 1040) with the foreign tax credit or exclusion and the forms your situation requires.</li>
+          <li>Your <Link href="/services/uk-accounting/self-assessment" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">UK Self Assessment return</Link>, including foreign income pages and any claim for relief.</li>
+          <li><Link href="/services/us-expat-tax/fbar-filing" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">FBAR</Link> and <Link href="/services/us-expat-tax/fatca-compliance" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">Form 8938</Link> reporting of non US accounts and assets, where required.</li>
+          <li>One set of figures, one document list and one point of contact for both countries.</li>
+        </ul>
+        <p>
+          Behind on US filings? The <Link href="/services/us-expat-tax/streamlined-filing" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">Streamlined Filing service</Link> 
+          is the place to start. Guide prices for each return are on our <Link href="/pricing" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">pricing page</Link>.
+        </p>
+      </ProseBlock>
 
       <RelatedLinks
         title="Explore our services"
