@@ -203,7 +203,6 @@ export const glossaryTerms: GlossaryTerm[] = [
       { label: 'Havent filed US taxes living in the UK?', href: '/resources/blog/havent-filed-us-taxes-living-in-uk' },
       { label: 'Streamlined Filing service', href: '/services/us-expat-tax/streamlined-filing' },
       { label: 'Streamlined eligibility checker', href: '/resources/calculators/streamlined-eligibility' },
-      { label: 'Late and unfiled US tax returns', href: '/services/us-expat-tax/late-unfiled-us-tax-returns' },
     ],
   },
   {
@@ -950,7 +949,6 @@ export const glossaryTerms: GlossaryTerm[] = [
     related: [
       { label: 'Havent filed US taxes living in the UK?', href: '/resources/blog/havent-filed-us-taxes-living-in-uk' },
       { label: 'Streamlined eligibility checker', href: '/resources/calculators/streamlined-eligibility' },
-      { label: 'Late and unfiled US tax returns', href: '/services/us-expat-tax/late-unfiled-us-tax-returns' },
     ],
   },
   {
@@ -1058,7 +1056,6 @@ export const glossaryTerms: GlossaryTerm[] = [
       { label: 'Delinquent FBAR Guide', href: '/resources/guides/delinquent-fbar' },
       { label: 'Delinquent FBAR penalty estimator', href: '/resources/calculators/delinquent-fbar-penalty' },
       { label: 'Streamlined eligibility checker', href: '/resources/calculators/streamlined-eligibility' },
-      { label: 'Late and unfiled US tax returns', href: '/services/us-expat-tax/late-unfiled-us-tax-returns' },
     ],
   },
   {
@@ -1096,7 +1093,6 @@ export const glossaryTerms: GlossaryTerm[] = [
       { label: 'Compare: US Tax Return vs UK Tax Return', href: '/resources/compare/us-tax-return-vs-uk-tax-return' },
       { label: 'Foreign Earned Income Exclusion', href: '/resources/glossary/feie' },
       { label: 'Foreign Tax Credit', href: '/resources/glossary/foreign-tax-credit' },
-      { label: 'Late and unfiled US tax returns', href: '/services/us-expat-tax/late-unfiled-us-tax-returns' },
     ],
   },
   {
