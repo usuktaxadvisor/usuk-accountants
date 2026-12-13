@@ -120,7 +120,7 @@ export default function UsUkTaxServices() {
         </p>
         <ul className="list-disc space-y-2 pl-5">
           <li><strong>Different tax years.</strong> The US uses the calendar year. The UK year runs 6 April to 5 April. One US return draws on two UK years.</li>
-          <li><strong>Different rules for the same asset.</strong> An ISA is tax free in the UK and taxable in the US. A UK pension is treated differently again.</li>
+          <li><strong>Different rules for the same asset.</strong> Income and gains inside a UK ISA generally benefit from UK tax relief, but the United States does not generally recognise the ISA&rsquo;s tax-exempt status. Depending on the investments held, US income tax and extra reporting, including PFIC reporting, may arise. A UK pension is treated differently again.</li>
           <li><strong>Different deadlines.</strong> UK Self Assessment is due 31 January. The US return is due 15 June for those abroad, with tax due 15 April.</li>
         </ul>
       </ProseBlock>
