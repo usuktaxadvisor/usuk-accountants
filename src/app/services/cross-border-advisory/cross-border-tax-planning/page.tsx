@@ -46,7 +46,7 @@ export default function CrossBorderTaxPlanning() {
       answer="Relief from double taxation is claimed on the returns themselves: the Foreign Tax Credit on Form 1116, the Foreign Earned Income Exclusion on Form 2555, treaty positions on Form 8833, and foreign tax relief on the UK return. Which relief applies, and in what order, depends on your income and where it is taxed first. We prepare both returns together so the claims on one match the figures on the other."
       crumbs={[
         { label: 'Services', href: '/services' },
-        { label: 'Cross-Border Advisory', href: '/services/cross-border-advisory' },
+        { label: 'Cross-Border Tax Services', href: '/services/cross-border-advisory' },
         { label: 'Cross-Border Tax Planning', href: URL },
       ]}
       author={author}
@@ -163,7 +163,7 @@ export default function CrossBorderTaxPlanning() {
           { label: 'FEIE or Foreign Tax Credit?', href: '/resources/blog/feie-or-foreign-tax-credit-uk', description: 'Which relief fits your situation.' },
           { label: 'US–UK Double-Tax Estimator', href: '/resources/calculators/double-tax-estimator', description: 'See your exposure in under a minute.' },
           { label: 'Foreign Tax Credit', href: '/resources/glossary/foreign-tax-credit', description: 'The relief that often does the work.' },
-          { label: 'Cross-Border Advisory', href: '/services/cross-border-advisory', description: 'The full advisory picture.' },
+          { label: 'Cross-Border Tax Services', href: '/services/cross-border-advisory', description: 'The full advisory picture.' },
           { label: 'US–UK tax treaty', href: '/services/us-expat-tax/us-uk-tax-treaty', description: 'What the treaty does, and does not, do.' },
         ]}
       />

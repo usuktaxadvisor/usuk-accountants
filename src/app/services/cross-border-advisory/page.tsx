@@ -52,7 +52,7 @@ export default function CrossBorderAdvisoryPillar() {
       answer="When the US and UK tax systems both apply to you, the work is in the filings: a US return and a UK return that agree, foreign tax credits claimed correctly, treaty positions disclosed, and the international forms that go with them. We prepare those returns and reports for a fixed fee agreed in writing. This section covers the areas where cross-border filings most often go wrong: pensions, company ownership and relief from double taxation."
       crumbs={[
         { label: 'Services', href: '/services' },
-        { label: 'Cross-Border Advisory', href: '/services/cross-border-advisory' },
+        { label: 'Cross-Border Tax Services', href: '/services/cross-border-advisory' },
       ]}
       author={author}
       reviewedBy={reviewedBy}

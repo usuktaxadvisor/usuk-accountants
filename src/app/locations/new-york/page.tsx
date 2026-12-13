@@ -113,7 +113,7 @@ export default function NewYorkLocation() {
           { label: 'UK citizens in the US', href: '/who-we-help/uk-citizens-in-us', description: 'Built for Britons stateside.' },
           { label: 'UK Accounting', href: '/services/uk-accounting', description: 'Your UK side, handled from the US.' },
           { label: 'US Expat Tax', href: '/services/us-expat-tax', description: 'US filing for dual filers.' },
-          { label: 'Cross-Border Advisory', href: '/services/cross-border-advisory', description: 'Treaty, pensions and structuring.' },
+          { label: 'Cross-Border Tax Services', href: '/services/cross-border-advisory', description: 'Treaty, pensions and structuring.' },
           { label: 'London office', href: '/locations/london', description: 'Our UK-side team.' },
         ]}
       />

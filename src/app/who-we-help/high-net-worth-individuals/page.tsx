@@ -89,7 +89,7 @@ export default function HighNetWorthIndividuals() {
           { label: 'UK inheritance tax vs US estate tax', href: '/resources/blog/uk-inheritance-tax-vs-us-estate-tax', description: 'How the two regimes interact.' },
           { label: 'US–UK estate & gift tax treaty', href: '/resources/blog/us-uk-estate-gift-tax-treaty', description: 'The treaty that survived 2025.' },
           { label: 'Long-term resident IHT', href: '/resources/glossary/long-term-resident-iht', description: 'The post-2025 residence test.' },
-          { label: 'Cross-Border Advisory', href: '/services/cross-border-advisory', description: 'Treaty, structuring and planning.' },
+          { label: 'Cross-Border Tax Services', href: '/services/cross-border-advisory', description: 'Treaty, structuring and planning.' },
           { label: 'Dual citizens', href: '/who-we-help/dual-citizens', description: 'Hold both passports? Start here.' },
         ]}
       />

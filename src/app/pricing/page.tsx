@@ -201,7 +201,7 @@ export default function PricingPage() {
           { label: 'UK Self Assessment', href: '/services/uk-accounting/self-assessment', description: 'Your UK return, prepared alongside the US one.' },
           { label: 'US Expat Tax', href: '/services/us-expat-tax', description: 'Federal and state returns, FBAR, FATCA and Streamlined Filing.' },
           { label: 'UK Accounting', href: '/services/uk-accounting', description: 'Self Assessment, company accounts, Corporation Tax and payroll.' },
-          { label: 'Cross-Border Advisory', href: '/services/cross-border-advisory', description: 'Treaty planning, pensions, structuring and estate coordination.' },
+          { label: 'Cross-Border Tax Services', href: '/services/cross-border-advisory', description: 'Treaty planning, pensions, structuring and estate coordination.' },
           { label: 'Book a consultation', href: '/book', description: 'Individual £350 or business £550, a focused 30 minutes with a specialist.' },
         ]}
       />

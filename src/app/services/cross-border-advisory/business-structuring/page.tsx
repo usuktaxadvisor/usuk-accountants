@@ -46,7 +46,7 @@ export default function BusinessStructuring() {
       answer="A UK limited company owned by a US person is usually a controlled foreign corporation. That brings Form 5471 with the US return each year and can bring US tax on the company’s profits before they are paid out. Elections such as check-the-box and Section 962 change how that works and are made and reported on the return. We prepare Form 5471 and the related filings alongside your US and UK returns."
       crumbs={[
         { label: 'Services', href: '/services' },
-        { label: 'Cross-Border Advisory', href: '/services/cross-border-advisory' },
+        { label: 'Cross-Border Tax Services', href: '/services/cross-border-advisory' },
         { label: 'Business Structuring', href: URL },
       ]}
       author={author}
