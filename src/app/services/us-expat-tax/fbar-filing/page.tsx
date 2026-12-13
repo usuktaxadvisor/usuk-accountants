@@ -268,6 +268,7 @@ export default function FbarFiling() {
       <RelatedLinks
         title="Related areas we handle"
         links={[
+          { label: 'Late and unfiled US returns', href: '/services/us-expat-tax/late-unfiled-us-tax-returns', description: 'Missed returns or never filed: the routes and what we prepare' },
           { label: 'FBAR vs Form 8938', href: '/resources/blog/fbar-vs-fatca-form-8938-uk-expats', description: 'Which reports you need, side by side' },
           {
             label: 'FBAR vs Form 8938',
