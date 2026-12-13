@@ -25,7 +25,7 @@ const faqs = [
   },
   {
     q: 'Do I still have to file if I owe no US tax?',
-    a: 'Usually yes. The filing obligation is separate from whether tax is due. Most Americans in the UK owe little or no US tax once reliefs are applied, but they are still required to file the return, and often FBAR and FATCA reports alongside it.',
+    a: 'Usually yes. The filing obligation is separate from whether tax is due. Foreign tax credits, exclusions and treaty provisions may reduce or eliminate additional US federal income tax, depending on your circumstances, but the return is still required, often with FBAR and FATCA reports alongside it.',
   },
   {
     q: 'What is the US tax filing deadline for Americans abroad?',
@@ -37,7 +37,7 @@ const faqs = [
   },
   {
     q: 'How do I avoid being taxed twice on the same income?',
-    a: 'Through the Foreign Earned Income Exclusion, the Foreign Tax Credit and the US–UK tax treaty. Used correctly and in the right combination, these reliefs mean most Americans in the UK are not taxed twice on the same income, but the right approach depends on your income mix.',
+    a: 'Through the Foreign Earned Income Exclusion, the Foreign Tax Credit and the US–UK tax treaty. Used correctly and in the right combination, these reliefs are designed to stop the same income being taxed twice, but the right approach depends on your income mix.',
   },
   {
     q: 'Do I need to file a US state return as well?',
@@ -63,7 +63,7 @@ export default function UsTaxReturns() {
       url={URL}
       eyebrow="US Expat Tax · US Tax Returns"
       title="US tax returns for Americans in the UK"
-      answer="US citizens and green card holders must file a US federal tax return (Form 1040) on their worldwide income every year, wherever they live. This is citizenship-based taxation. Americans in the UK get an automatic filing extension to 15 June, and reliefs such as the Foreign Earned Income Exclusion, the Foreign Tax Credit and the US–UK treaty usually mean little or no US tax is actually owed. You must still file, often alongside FBAR and FATCA reports."
+      answer="US citizens and green card holders must file a US federal tax return (Form 1040) on their worldwide income every year, wherever they live. This is citizenship-based taxation. Americans in the UK get an automatic filing extension to 15 June, and reliefs such as the Foreign Earned Income Exclusion, the Foreign Tax Credit and the US–UK treaty may reduce or eliminate additional US federal income tax, depending on your circumstances. You must still file, often alongside FBAR and FATCA reports."
       crumbs={[
         { label: 'Services', href: '/services' },
         { label: 'US Expat Tax', href: '/services/us-expat-tax' },
@@ -96,8 +96,8 @@ export default function UsTaxReturns() {
               </p>
               <p>
                 The part that reassures most people: filing a return is <strong>not</strong> the same as owing tax.
-                Because of the Foreign Earned Income Exclusion, the Foreign Tax Credit and the US–UK treaty, the
-                majority of Americans in the UK end up owing <strong>little or no US tax</strong>. But the obligation
+                Foreign tax credits, exclusions and treaty provisions may reduce or eliminate additional US federal
+                income tax, depending on your individual circumstances. But the obligation
                 to <em>file</em> remains, and often comes with FBAR and FATCA reports alongside.
               </p>
               <p>
@@ -206,7 +206,7 @@ export default function UsTaxReturns() {
       <ProseBlock eyebrow="The service" title="What our US return service includes">
         <ul className="list-disc space-y-2 pl-5">
           <li><strong>Form 1040</strong> with the schedules your income calls for: employment, self-employment, interest, dividends, rental income, pensions and gains.</li>
-          <li><strong>Relief from double tax</strong>: Form 1116 for the Foreign Tax Credit or Form 2555 for the Foreign Earned Income Exclusion. We compare the two on your figures before choosing.</li>
+          <li><strong>Relief from double tax</strong>: Form 1116 for the Foreign Tax Credit or Form 2555 for the Foreign Earned Income Exclusion. The choice between them can affect both your current and future US tax position. We consider your circumstances, the foreign tax credits available and any restrictions on changing elections before settling the treatment.</li>
           <li><strong>Form 8938</strong> where your foreign assets are over the reporting threshold, and <strong>Form 8833</strong> where the return relies on the treaty.</li>
           <li><strong>E-filing</strong> with the IRS, and a full copy of the filed return for your records.</li>
           <li><strong>Figures that agree with your UK return.</strong> Where we prepare both, they are prepared side by side.</li>
