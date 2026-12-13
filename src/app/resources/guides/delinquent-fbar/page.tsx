@@ -18,7 +18,7 @@ const url = '/resources/guides/delinquent-fbar';
 export const metadata: Metadata = {
   title: 'Delinquent FBAR Guide: Filing Late FBARs (2026)',
   description:
-    'How to file late FBARs from the UK after the IRS removed the Delinquent FBAR Submission Procedures page in July 2026: your three routes, reasonable cause, penalties and what the reason for late filing should say.',
+    'How to file late FBARs from the UK: the three routes, reasonable cause, penalties, and what the reason for late filing should say. Updated for 2026.',
   alternates: { canonical: url },
 };
 

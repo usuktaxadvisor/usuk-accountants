@@ -105,3 +105,5 @@ The classification turns on the substance of the relationship (control, mutualit
 ---
 
 *This article is general information, not personalised advice. Your exact US forms depend on your income, accounts, and how you use the available reliefs, and the contractor-versus-employee question can be genuinely fact-specific. [Email us](/contact) and we will confirm in writing what you need to file as a freelancer or contractor in the UK.*
+
+Related: [UK Self Assessment](/services/uk-accounting/self-assessment)

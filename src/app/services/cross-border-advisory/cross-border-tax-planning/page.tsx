@@ -125,6 +125,18 @@ export default function CrossBorderTaxPlanning() {
         ]}
       />
 
+      <ProseBlock eyebrow="Sources" title="Official sources" tone="porcelain">
+        <ul className="list-disc space-y-2 pl-5 text-[15px]">
+          <li>IRS, <a href="https://www.irs.gov/businesses/international-businesses/united-kingdom-uk-tax-treaty-documents" rel="noopener" target="_blank" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">United Kingdom (UK) tax treaty documents</a>: the convention and technical explanation.</li>
+          <li>GOV.UK, <a href="https://www.gov.uk/government/publications/usa-tax-treaties" rel="noopener" target="_blank" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">USA: tax treaties</a>: the UK text of the convention.</li>
+          <li>IRS, <a href="https://www.irs.gov/individuals/international-taxpayers/foreign-tax-credit" rel="noopener" target="_blank" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">Foreign tax credit</a>: relief for tax paid in the other country.</li>
+        </ul>
+        <p className="text-sm">
+          These are the primary sources for the rules described on this page. The page is general information, not
+          advice on your circumstances.
+        </p>
+      </ProseBlock>
+
       <RelatedLinks
         title="Explore related areas"
         links={[

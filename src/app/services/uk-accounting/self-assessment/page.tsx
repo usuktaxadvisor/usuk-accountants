@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import {
-  PageShell, Section, Container,
+  ProseBlock, PageShell, Section, Container,
   WhoItsFor, ProcessSteps, KeyFacts, RelatedLinks,
 } from '@/components/library';
 import { authors } from '@/lib/authority-data';
@@ -8,9 +8,9 @@ import { authors } from '@/lib/authority-data';
 const URL = 'https://www.usukaccountants.com/services/uk-accounting/self-assessment';
 
 export const metadata: Metadata = {
-  title: 'UK Self Assessment for US-Connected Filers',
+  title: 'UK Self Assessment for Americans and US-Connected Filers',
   description:
-    'Who must file a UK Self Assessment return, the 31 January deadline, payments on account, common mistakes, and how we prepare it alongside a US return where needed.',
+    'UK Self Assessment for US citizens and other US-connected filers: who must file, the 31 January deadline, and how we prepare it alongside your US return.',
   alternates: { canonical: URL },
 };
 
@@ -188,6 +188,19 @@ export default function SelfAssessment() {
           { label: 'Selling a UK home as a US citizen', href: '/resources/blog/selling-uk-home-as-us-citizen', description: 'Why a tax-free UK sale can still trigger US tax' },
         ]}
       />
+
+      <ProseBlock eyebrow="Sources" title="Official sources" tone="porcelain">
+        <ul className="list-disc space-y-2 pl-5 text-[15px]">
+          <li>GOV.UK, <a href="https://www.gov.uk/self-assessment-tax-returns/deadlines" rel="noopener" target="_blank" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">Self Assessment tax returns: deadlines</a>: filing and payment dates.</li>
+          <li>GOV.UK, <a href="https://www.gov.uk/register-for-self-assessment" rel="noopener" target="_blank" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">Register for Self Assessment</a>: who must register and by when.</li>
+          <li>GOV.UK, <a href="https://www.gov.uk/understand-self-assessment-bill/payments-on-account" rel="noopener" target="_blank" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">Payments on account</a>: how the January and July payments work.</li>
+          <li>GOV.UK, <a href="https://www.gov.uk/income-tax-rates" rel="noopener" target="_blank" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">Income Tax rates and Personal Allowances</a>: current rates and bands.</li>
+        </ul>
+        <p className="text-sm">
+          These are the primary sources for the rules described on this page. The page is general information, not
+          advice on your circumstances.
+        </p>
+      </ProseBlock>
 
       <RelatedLinks
         title="Related areas we handle"

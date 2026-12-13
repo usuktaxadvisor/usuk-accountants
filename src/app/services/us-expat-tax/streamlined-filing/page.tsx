@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import {
-  PageShell, Section, Container,
+  ProseBlock, PageShell, Section, Container,
   WhoItsFor, ProcessSteps, InvestmentBand, KeyFacts, RelatedLinks, ComparisonTable,
 } from '@/components/library';
 import { authors } from '@/lib/authority-data';
@@ -11,7 +11,7 @@ const URL = 'https://www.usukaccountants.com/services/us-expat-tax/streamlined-f
 export const metadata: Metadata = {
   title: 'Streamlined Filing Service for Americans in the UK',
   description:
-    "Behind on US taxes? We prepare the full IRS Streamlined Foreign Offshore package for non-wilful Americans in the UK: three years of returns, six years of FBARs and the certification.",
+    'Behind on US taxes? We prepare the IRS Streamlined Foreign Offshore pack for Americans in the UK: three returns, six FBARs and the certification.',
   alternates: { canonical: URL },
 };
 
@@ -225,6 +225,17 @@ export default function StreamlinedFiling() {
           { label: 'Why is my ISA a problem for US taxes?', href: '/resources/blog/why-is-my-isa-a-problem-for-us-taxes', description: 'A common reason returns need fixing' },
         ]}
       />
+
+      <ProseBlock eyebrow="Sources" title="Official sources" tone="porcelain">
+        <ul className="list-disc space-y-2 pl-5 text-[15px]">
+          <li>IRS, <a href="https://www.irs.gov/individuals/international-taxpayers/streamlined-filing-compliance-procedures" rel="noopener" target="_blank" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">Streamlined filing compliance procedures</a>: eligibility, the non willful requirement and what the procedures cover.</li>
+          <li>IRS, <a href="https://www.irs.gov/individuals/international-taxpayers/us-taxpayers-residing-outside-the-united-states" rel="noopener" target="_blank" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">U.S. taxpayers residing outside the United States</a>: the Streamlined Foreign Offshore Procedures: the returns, FBARs and certification required.</li>
+        </ul>
+        <p className="text-sm">
+          These are the primary sources for the rules described on this page. The page is general information, not
+          advice on your circumstances.
+        </p>
+      </ProseBlock>
 
       <RelatedLinks
         title="Explore related areas"

@@ -60,3 +60,5 @@ Restructuring an investment portfolio that is already PFIC-heavy is more complex
 ## A note on this guide
 
 This guide covers the general framework. The right approach for your specific portfolio, tax profile, and time horizon depends on individual facts.
+
+Related: [FATCA and Form 8938](/services/us-expat-tax/fatca-compliance) · [US tax returns for Americans in the UK](/services/us-expat-tax/us-tax-returns) · [Form 8621](/resources/forms/form-8621)

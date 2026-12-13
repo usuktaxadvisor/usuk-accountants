@@ -11,7 +11,7 @@ const URL = 'https://www.usukaccountants.com/services/us-expat-tax/form-5471';
 export const metadata: Metadata = {
   title: 'Form 5471 for US Owners of UK Companies',
   description:
-    'US persons who own or control a UK limited company may have to file Form 5471 with their US return: who must file, the penalties for not filing, and how we prepare it.',
+    'US owners of a UK limited company may have to file Form 5471 with their US return: who must file, the penalties, and how we prepare it.',
   alternates: { canonical: URL },
 };
 

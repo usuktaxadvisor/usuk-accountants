@@ -14,7 +14,7 @@ const office = OFFICES.find((o) => o.id === 'manchester')!;
 export const metadata: Metadata = {
   title: 'Tax Advisor in Manchester for US and UK Tax',
   description:
-    'Looking for a tax advisor in Manchester who handles both US and UK tax? US UK Accountants prepares US expat returns, FBAR and FATCA, UK Self Assessment and cross-border advice for clients across Greater Manchester, by email.',
+    'US and UK tax returns for clients in Manchester and Greater Manchester: US expat returns, FBAR and FATCA, and UK Self Assessment, handled by email.',
   alternates: { canonical: URL },
 };
 
@@ -127,6 +127,11 @@ export default function ManchesterLocation() {
         links={[
           { label: 'US citizens in the UK', href: '/who-we-help/us-citizens-in-uk', description: 'Built for Americans in Britain.' },
           { label: 'US Expat Tax', href: '/services/us-expat-tax', description: 'The full US side, handled.' },
+          { label: 'US tax returns', href: '/services/us-expat-tax/us-tax-returns', description: 'Form 1040 prepared for Americans living in the UK.' },
+          { label: 'FBAR filing', href: '/services/us-expat-tax/fbar-filing', description: 'Current, late and amended foreign account reports.' },
+          { label: 'FATCA and Form 8938', href: '/services/us-expat-tax/fatca-compliance', description: 'Foreign asset reporting with your US return.' },
+          { label: 'Streamlined Filing', href: '/services/us-expat-tax/streamlined-filing', description: 'Catching up on missed US returns.' },
+          { label: 'UK Self Assessment', href: '/services/uk-accounting/self-assessment', description: 'Your UK return, prepared alongside the US one.' },
           { label: 'UK Accounting', href: '/services/uk-accounting', description: 'Your UK compliance, coordinated.' },
           { label: 'Cross-Border Advisory', href: '/services/cross-border-advisory', description: 'Treaty, pensions and structuring.' },
           { label: 'London office', href: '/locations/london', description: 'Our other UK team.' },

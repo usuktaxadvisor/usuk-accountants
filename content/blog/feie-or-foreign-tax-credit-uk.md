@@ -92,3 +92,5 @@ There's also a lock-in point to know. If you claim the FEIE and then revoke it, 
 ---
 
 *This article is general information, not personalised advice. The FEIE-versus-FTC decision depends on your income type, family situation and longer-term plans, and it interacts with credits and carryforwards in ways worth modelling properly. [Book a consultation](/book) and we'll work out which approach leaves you better off, this year and in future years.*
+
+Related: [Foreign Tax Credit](/services/us-expat-tax/foreign-tax-credit) · [Foreign Earned Income Exclusion](/services/us-expat-tax/foreign-earned-income-exclusion) · [US tax returns for Americans in the UK](/services/us-expat-tax/us-tax-returns)

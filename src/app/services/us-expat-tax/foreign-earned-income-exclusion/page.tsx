@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import {
-  PageShell, Section, Container,
+  ProseBlock, PageShell, Section, Container,
   WhoItsFor, ProcessSteps, KeyFacts, RelatedLinks, ComparisonTable,
 } from '@/components/library';
 import { authors } from '@/lib/authority-data';
@@ -215,6 +215,18 @@ export default function Feie() {
           { label: 'Form 2555 explained', href: '/resources/forms/form-2555', description: 'The IRS form behind the FEIE' },
         ]}
       />
+
+      <ProseBlock eyebrow="Sources" title="Official sources" tone="porcelain">
+        <ul className="list-disc space-y-2 pl-5 text-[15px]">
+          <li>IRS, <a href="https://www.irs.gov/individuals/international-taxpayers/foreign-earned-income-exclusion" rel="noopener" target="_blank" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">Foreign earned income exclusion</a>: the exclusion, the tax home test and the two residence tests.</li>
+          <li>IRS, <a href="https://www.irs.gov/forms-pubs/about-form-2555" rel="noopener" target="_blank" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">About Form 2555, Foreign Earned Income</a>: the form and its instructions.</li>
+          <li>IRS, <a href="https://www.irs.gov/forms-pubs/about-publication-54" rel="noopener" target="_blank" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">Publication 54, Tax Guide for U.S. Citizens and Resident Aliens Abroad</a>: the fuller IRS guide.</li>
+        </ul>
+        <p className="text-sm">
+          These are the primary sources for the rules described on this page. The page is general information, not
+          advice on your circumstances.
+        </p>
+      </ProseBlock>
 
       <RelatedLinks
         title="Related areas we handle"

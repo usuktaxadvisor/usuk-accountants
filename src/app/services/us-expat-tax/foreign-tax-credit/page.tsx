@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import {
-  PageShell, Section, Container,
+  ProseBlock, PageShell, Section, Container,
   WhoItsFor, ProcessSteps, KeyFacts, RelatedLinks, ComparisonTable,
 } from '@/components/library';
 import { authors } from '@/lib/authority-data';
@@ -216,6 +216,18 @@ export default function ForeignTaxCredit() {
           { label: 'Form 1116 explained', href: '/resources/forms/form-1116', description: 'The IRS form behind the credit' },
         ]}
       />
+
+      <ProseBlock eyebrow="Sources" title="Official sources" tone="porcelain">
+        <ul className="list-disc space-y-2 pl-5 text-[15px]">
+          <li>IRS, <a href="https://www.irs.gov/individuals/international-taxpayers/foreign-tax-credit" rel="noopener" target="_blank" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">Foreign tax credit</a>: how the credit works and which foreign taxes qualify.</li>
+          <li>IRS, <a href="https://www.irs.gov/forms-pubs/about-form-1116" rel="noopener" target="_blank" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">About Form 1116, Foreign Tax Credit</a>: the form and its instructions.</li>
+          <li>IRS, <a href="https://www.irs.gov/forms-pubs/about-publication-514" rel="noopener" target="_blank" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">Publication 514, Foreign Tax Credit for Individuals</a>: categories of income, the limitation and carryovers.</li>
+        </ul>
+        <p className="text-sm">
+          These are the primary sources for the rules described on this page. The page is general information, not
+          advice on your circumstances.
+        </p>
+      </ProseBlock>
 
       <RelatedLinks
         title="Related areas we handle"
