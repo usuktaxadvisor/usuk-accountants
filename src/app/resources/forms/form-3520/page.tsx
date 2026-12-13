@@ -38,7 +38,7 @@ const faqs = [
   },
   {
     q: 'When is Form 3520 due?',
-    a: 'It is due with your income tax return. For US citizens and residents living abroad that is 15 June, and an extension of the return can take it to 15 October.',
+    a: 'It is due on 15 April for most individuals, or 15 June for US citizens and residents who live and work abroad, and no later than 15 October if your income tax return is extended. It is filed on its own by post, not attached to the tax return.',
   },
 ];
 
@@ -155,7 +155,8 @@ export default function Page() {
         <ul className="list-disc space-y-2 pl-5">
           <li><strong>From a non US individual or estate:</strong> reportable once gifts or bequests from that person, and people related to them, pass $100,000 in the tax year.</li>
           <li><strong>From a non US company or partnership:</strong> a much lower threshold applies, and it changes each year.</li>
-          <li><strong>When it is due:</strong> with your income tax return. For US citizens and residents living abroad that is 15 June, and an extension of the return can take it to 15 October.</li>
+          <li><strong>When it is due:</strong> 15 April for most individuals, or 15 June for US citizens and residents who live and work abroad. If your income tax return is extended, the form is due no later than 15 October.</li>
+          <li><strong>How it is filed:</strong> on its own, by post to the IRS centre in Ogden, Utah. It is not attached to your income tax return.</li>
           <li><strong>What it is:</strong> a report. Receiving the gift does not by itself mean US income tax is due on it.</li>
           <li><strong>If it is missed:</strong> the law allows a penalty of 5% of the gift for each month it goes unreported, up to 25%, unless there was reasonable cause.</li>
         </ul>
