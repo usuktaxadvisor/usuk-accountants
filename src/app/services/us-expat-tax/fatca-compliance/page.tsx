@@ -43,6 +43,14 @@ const faqs = [
     q: 'I hold UK funds or an ISA. Is there anything else to watch?',
     a: 'Possibly. Many UK pooled investments, including funds held within ISAs, can be treated as PFICs (passive foreign investment companies) for US tax, which carries its own complex reporting and punitive default tax treatment. This is a common and costly trap, and well worth reviewing with a specialist before you invest or file.',
   },
+  {
+    q: 'What do you need from me to prepare Form 8938?',
+    a: 'Year-end and highest values for each non US account, investment, pension and policy, the provider details, and the income each one produced in the year. You upload them through our secure portal once you are a client.',
+  },
+  {
+    q: 'Do I need Form 8938 if I do not have to file a US tax return?',
+    a: 'No. Form 8938 is attached to the income tax return, so if you are not required to file a return for the year you do not need to file Form 8938, even if your assets are over the threshold. The FBAR is a separate report and may still be required.',
+  },
 ];
 
 const fbarVs8938 = {
@@ -208,6 +216,40 @@ export default function FatcaCompliance() {
           { label: 'Form 8938 explained', href: '/resources/forms/form-8938', description: 'The IRS form FATCA reporting uses' },
         ]}
       />
+
+      <ProseBlock eyebrow="The service" title="What our Form 8938 service includes">
+        <ul className="list-disc space-y-2 pl-5">
+          <li><strong>A threshold check</strong> on your filing status and where you live, using year-end and highest values.</li>
+          <li><strong>Form 8938</strong> prepared and filed with your <Link href="/services/us-expat-tax/us-tax-returns" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">US federal return</Link>.</li>
+          <li><strong>The income from each asset</strong> traced to the line of the return where it is reported.</li>
+          <li><strong>Agreement with your FBAR.</strong> The two reports cover overlapping accounts and should not disagree.</li>
+          <li><strong>Related forms flagged</strong> where an asset calls for them, such as <Link href="/resources/forms/form-8621" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">Form 8621</Link> for non US funds or <Link href="/services/us-expat-tax/form-5471" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">Form 5471</Link> for a UK company.</li>
+        </ul>
+        <p>
+          Form 8938 is part of the tax return, so if you are not required to file a US income tax return for the
+          year, Form 8938 is not required either. The FBAR is separate and may still be due.
+        </p>
+        <p>Form 8938 is prepared with your US return. The fee is fixed and confirmed in writing before any work begins. See <Link href="/pricing" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">our pricing</Link>.</p>
+      </ProseBlock>
+
+      <ProseBlock eyebrow="Before we start" title="What we need from you" tone="porcelain">
+        <ul className="list-disc space-y-2 pl-5">
+          <li>Year-end and highest values for each non US account, investment, pension and policy.</li>
+          <li>The provider&rsquo;s name and address and the account or policy number.</li>
+          <li>The date an account was opened or closed, if that happened in the year.</li>
+          <li>Details of shares you hold directly in a non US company, and of any interest in a non US trust or estate.</li>
+          <li>The income each asset produced in the year: interest, dividends, gains or distributions.</li>
+        </ul>
+      </ProseBlock>
+
+      <ProseBlock eyebrow="Avoidable problems" title="Common mistakes with Form 8938">
+        <ul className="list-disc space-y-2 pl-5">
+          <li><strong>Treating it as a replacement for the FBAR.</strong> They are separate reports to separate agencies, and many people need both.</li>
+          <li><strong>Using the US thresholds while living abroad.</strong> The thresholds for people living outside the US are higher.</li>
+          <li><strong>Leaving out assets that are not bank accounts.</strong> Directly held non US shares and some pensions and policies can count.</li>
+          <li><strong>Reporting the asset but not its income.</strong> The form asks where the income appears on the return.</li>
+        </ul>
+      </ProseBlock>
 
       <ProseBlock eyebrow="Sources" title="Official sources" tone="porcelain">
         <ul className="list-disc space-y-2 pl-5 text-[15px]">
