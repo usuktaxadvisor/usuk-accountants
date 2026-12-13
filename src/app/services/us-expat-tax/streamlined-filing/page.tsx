@@ -51,6 +51,14 @@ const faqs = [
     q: 'Can you handle the whole Streamlined process for me?',
     a: 'Yes. We assess your eligibility, prepare the required returns and FBARs, draft the non-willful certification, and file the complete package, all handled by a US specialist and independently reviewed. Most clients find it far less daunting than expected.',
   },
+  {
+    q: 'How much does a Streamlined filing cost?',
+    a: 'Our guide price for a Streamlined filing starts from £1,200. The fee depends on the number of forms and accounts involved, and it is fixed and confirmed in writing before any work begins.',
+  },
+  {
+    q: 'What do I need to provide for a Streamlined filing?',
+    a: 'Income records for the three return years, the highest balance in each of the six FBAR years for every non US account, details of any company, trust or investment fund, your own account of why the returns were missed, and any letter you have had from the IRS.',
+  },
 ];
 
 export default function StreamlinedFiling() {
@@ -205,6 +213,43 @@ export default function StreamlinedFiling() {
         ]}
         note="Streamlined is a defined scope, so once we have reviewed your facts we quote it in writing, case by case, with no open-ended billing."
       />
+
+      <ProseBlock eyebrow="The service" title="What our Streamlined service includes">
+        <ul className="list-disc space-y-2 pl-5">
+          <li><strong>A check that the procedure fits your facts</strong> before anything is prepared: where you have lived, why the returns were missed and whether the IRS has been in touch.</li>
+          <li><strong>Three years of US returns</strong>, with the foreign tax credit or exclusion applied and every required information form attached.</li>
+          <li><strong>Six years of FBARs</strong>, prepared and e-filed through FinCEN.</li>
+          <li><strong>Form 14653</strong>, the signed certification, drafted from your own account of what happened. It has to be true, specific and yours.</li>
+          <li><strong>The assembled pack</strong>, ready for you to sign in ink, with a calculation of any tax and interest to pay with it.</li>
+        </ul>
+        <p>
+          The IRS requires the returns in a Streamlined submission to be sent on paper, so the pack is posted, not
+          e-filed. We prepare the filings. Any tax, interest or penalty the IRS charges is yours to pay, and we do not
+          correspond with the IRS on your behalf. Guide prices are on our <Link href="/pricing" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">pricing page</Link>,
+          and the fee is fixed and confirmed in writing before work starts.
+        </p>
+      </ProseBlock>
+
+      <ProseBlock eyebrow="Documents" title="What we need from you" tone="porcelain">
+        <p>Once you are a client, you upload these through the secure portal. Nothing needs to be sent before then.</p>
+        <ul className="list-disc space-y-2 pl-5">
+          <li>Income records for the three return years: P60s or payslips, UK tax returns, self-employment figures, interest, dividends, pensions and rent.</li>
+          <li>For the six FBAR years: each non US account, with its highest balance in each year.</li>
+          <li>Details of any UK company, trust, ISA or investment fund you hold.</li>
+          <li>Your own account of why the returns were not filed and how you found out. We ask questions; we do not write the story for you.</li>
+          <li>Any letter you have ever had from the IRS.</li>
+        </ul>
+      </ProseBlock>
+
+      <ProseBlock eyebrow="Avoidable problems" title="Common mistakes with Streamlined filings">
+        <ul className="list-disc space-y-2 pl-5">
+          <li><strong>A vague certification.</strong> A few generic lines saying you did not know is the weakest part of many submissions.</li>
+          <li><strong>Leaving out an account.</strong> A pension, an ISA or a joint account missed from the FBARs undermines the whole pack.</li>
+          <li><strong>Quietly filing late returns instead.</strong> Filing old returns without using a recognised procedure does not carry the same terms.</li>
+          <li><strong>Waiting until the IRS writes.</strong> The procedure is not available once an examination has begun.</li>
+          <li><strong>Stopping after the pack is sent.</strong> The years that follow have to be filed on time.</li>
+        </ul>
+      </ProseBlock>
 
       <RelatedLinks
         title="Further reading"
