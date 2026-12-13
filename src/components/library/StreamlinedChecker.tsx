@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { IconArrowRight, IconCheck, IconShield } from '@/components/ui/icons';
+import { streamlinedOutcome } from '@/lib/catch-up-routing';
 
 /**
  * Streamlined Filing Eligibility Checker
@@ -56,10 +57,7 @@ export default function StreamlinedChecker() {
     | { kind: 'willful' };
 
   function outcome(): Outcome {
-    if (s.usPerson === false) return { kind: 'not-us-person' };
-    if (s.contacted === true) return { kind: 'contacted' };
-    if (s.willfulConcern === true) return { kind: 'willful' };
-    return s.metNonResidency ? { kind: 'sfop' } : { kind: 'sdop' };
+    return streamlinedOutcome(s);
   }
 
   const order: Step[] = ['usPerson', 'contacted', 'willful', 'residency', 'result'];
