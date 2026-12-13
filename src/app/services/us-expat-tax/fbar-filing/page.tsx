@@ -120,7 +120,7 @@ export default function FbarFiling() {
               </p>
               <p>
                 For Americans in the UK, the accounts that trigger this are usually ordinary ones: current and
-                savings accounts, cash ISAs, UK investment accounts, and many UK pensions. Joint accounts held with
+                savings accounts, cash ISAs, UK investment accounts, and some UK pension arrangements, depending on their structure. Joint accounts held with
                 a non-US spouse, and accounts you can merely operate, such as an employer or family account, can
                 count too.
               </p>
@@ -218,7 +218,7 @@ export default function FbarFiling() {
       <ProseBlock eyebrow="The service" title="What our FBAR service includes">
         <ul className="list-disc space-y-2 pl-5">
           <li><strong>A check of which accounts are reportable</strong>, including joint accounts and accounts you can only sign on.</li>
-          <li><strong>FinCEN Form 114</strong> prepared for the year, with each account, its institution and its highest balance in US dollars.</li>
+          <li><strong>FinCEN Form 114</strong> prepared for the year, with each account, its institution and its highest balance, converted to US dollars at the US Treasury&rsquo;s rate for the last day of the year.</li>
           <li><strong>E-filing</strong> through the BSA E-Filing System, and a copy of the filed report and its confirmation for your records.</li>
           <li><strong>Figures that agree</strong> with Form 8938 and your US return, where we prepare those too.</li>
           <li><strong>Late FBARs</strong> for earlier years, prepared with the reason for late filing, where that is the right route for you.</li>
