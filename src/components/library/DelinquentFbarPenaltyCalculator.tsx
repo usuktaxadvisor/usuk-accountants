@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import { fbarRoute } from '@/lib/catch-up-routing';
 
 type IncomeReported = 'yes' | 'no' | null;
 type Willful = 'non-willful' | 'unsure' | 'willful' | null;
@@ -15,8 +16,9 @@ interface Outcome {
 }
 
 function assess(income: IncomeReported, willful: Willful): Outcome | null {
-  if (!income) return null;
-  if (income === 'yes') {
+  const kind = fbarRoute(income, willful);
+  if (!kind) return null;
+  if (kind === 'late-fbar-reasonable-cause') {
     return {
       route: 'File the late FBARs with reasonable cause',
       routeHref: '/resources/guides/delinquent-fbar',
@@ -26,8 +28,7 @@ function assess(income: IncomeReported, willful: Willful): Outcome | null {
       tone: 'good',
     };
   }
-  if (!willful) return null;
-  if (willful === 'non-willful') {
+  if (kind === 'streamlined') {
     return {
       route: 'Streamlined Filing Compliance Procedures',
       routeHref: '/services/us-expat-tax/streamlined-filing',
