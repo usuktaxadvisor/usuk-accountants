@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import {
   PageShell, Section, Container,
   ProseBlock, WhoItsFor, ProcessSteps, KeyFacts, InvestmentBand, RelatedLinks,
@@ -8,9 +9,9 @@ import { authors } from '@/lib/authority-data';
 const URL = 'https://www.usukaccountants.com/services/cross-border-advisory/business-structuring';
 
 export const metadata: Metadata = {
-  title: 'US–UK Business Structuring: CFC, GILTI, Elections',
+  title: 'US Filings for Owners of UK Companies: Form 5471, GILTI',
   description:
-    'Cross-border business structuring for US owners of UK companies: controlled foreign corporation rules, Form 5471, GILTI/NCTI, the check-the-box election and Section 962, chosen with both tax systems in view.',
+    'A US owner of a UK limited company usually has Form 5471 and related US filings each year: what is reported, the elections involved and how we prepare it.',
   alternates: { canonical: URL },
 };
 
@@ -40,9 +41,9 @@ export default function BusinessStructuring() {
   return (
     <PageShell
       url={URL}
-      eyebrow="Cross-Border Advisory"
-      title="US–UK business structuring"
-      answer="For a US owner, the way a UK company is structured decides how heavy the US tax layer is. A UK limited company is usually a controlled foreign corporation, bringing Form 5471 and potential GILTI tax on profits before they are distributed, but elections like check-the-box and Section 962 can transform that position. We model the structure across both systems, make the elections on time, and carry them through into the actual filings."
+      eyebrow="Cross-Border Tax"
+      title="US filings for American owners of UK companies"
+      answer="A UK limited company owned by a US person is usually a controlled foreign corporation. That brings Form 5471 with the US return each year and can bring US tax on the company’s profits before they are paid out. Elections such as check-the-box and Section 962 change how that works and are made and reported on the return. We prepare Form 5471 and the related filings alongside your US and UK returns."
       crumbs={[
         { label: 'Services', href: '/services' },
         { label: 'Cross-Border Advisory', href: '/services/cross-border-advisory' },
@@ -58,8 +59,8 @@ export default function BusinessStructuring() {
         description: 'Cross-border business structuring for US owners of UK companies: CFC rules, Form 5471, GILTI, check-the-box and Section 962 elections.',
         serviceType: 'Tax Advisory',
       }}
-      ctaTitle="Structure it right before you incorporate"
-      ctaIntro="Email us to model your company across the UK and US before the structure is set."
+      ctaTitle="Get your company filings prepared correctly"
+      ctaIntro="Email us a short description of your situation. We will reply with the returns and forms involved and a fixed fee in writing before any work begins."
     >
       <Section tone="white">
         <Container>
@@ -124,6 +125,25 @@ export default function BusinessStructuring() {
           'Elections made on time and carried into both filings',
         ]}
       />
+
+      <ProseBlock eyebrow="What we do" title="The company and personal filings we prepare">
+        <p>
+          Our work is preparing and filing. For people and companies under both tax systems, that usually means some
+          combination of the following, prepared together so the figures agree.
+        </p>
+        <ul className="list-disc space-y-2 pl-5">
+          <li><Link href="/services/us-expat-tax/us-tax-returns" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">US tax returns</Link> and <Link href="/services/uk-accounting/self-assessment" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">UK Self Assessment</Link>, or <Link href="/us-uk-tax-services" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">both returns together</Link>.</li>
+          <li><Link href="/services/us-expat-tax/foreign-tax-credit" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">Foreign tax credits</Link> and <Link href="/services/us-expat-tax/us-uk-tax-treaty" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">treaty disclosures</Link> on the returns.</li>
+          <li><Link href="/services/us-expat-tax/fbar-filing" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">FBAR</Link> and <Link href="/services/us-expat-tax/fatca-compliance" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">FATCA Form 8938</Link> reporting.</li>
+          <li><Link href="/services/us-expat-tax/form-5471" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">Form 5471</Link> for UK companies, <Link href="/resources/forms/form-3520" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">Form 3520</Link> for foreign gifts and trusts, and <Link href="/resources/forms/form-8621" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">Form 8621</Link> for PFICs.</li>
+          <li><Link href="/services/us-expat-tax/streamlined-filing" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">Streamlined Filing</Link> for returns that were missed.</li>
+        </ul>
+        <p>
+          Fees are fixed and confirmed in writing before work starts, and guide prices are on our{' '}
+          <Link href="/pricing" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">pricing page</Link>. We are a tax firm: we prepare returns and filings and do not
+          give investment or financial advice.
+        </p>
+      </ProseBlock>
 
       <ProseBlock eyebrow="Sources" title="Official sources" tone="porcelain">
         <ul className="list-disc space-y-2 pl-5 text-[15px]">
