@@ -50,6 +50,7 @@ export const glossaryTerms: GlossaryTerm[] = [
       { label: 'Compare: FBAR vs Form 8938', href: '/resources/compare/fbar-vs-form-8938' },
       { label: 'Do I need to file an FBAR?', href: '/resources/blog/do-i-need-to-file-an-fbar' },
       { label: 'FBAR filing service', href: '/services/us-expat-tax/fbar-filing' },
+      { label: 'Delinquent FBAR penalty estimator', href: '/resources/calculators/delinquent-fbar-penalty' },
     ],
   },
   {
@@ -201,6 +202,8 @@ export const glossaryTerms: GlossaryTerm[] = [
       { label: 'Compare: Streamlined Filing vs Delinquent FBAR', href: '/resources/compare/streamlined-filing-vs-delinquent-fbar' },
       { label: 'Havent filed US taxes living in the UK?', href: '/resources/blog/havent-filed-us-taxes-living-in-uk' },
       { label: 'Streamlined Filing service', href: '/services/us-expat-tax/streamlined-filing' },
+      { label: 'Streamlined eligibility checker', href: '/resources/calculators/streamlined-eligibility' },
+      { label: 'Late and unfiled US tax returns', href: '/services/us-expat-tax/late-unfiled-us-tax-returns' },
     ],
   },
   {
@@ -216,6 +219,7 @@ export const glossaryTerms: GlossaryTerm[] = [
       { label: 'Form 5471 (glossary)', href: '/resources/glossary/form-5471' },
       { label: 'GILTI / NCTI for Americans with UK companies', href: '/resources/blog/gilti-ncti-rules-americans-uk-companies' },
       { label: 'Section 962 election explained', href: '/resources/blog/section-962-election-explained' },
+      { label: 'Check-the-box election (glossary)', href: '/resources/glossary/check-the-box' },
     ],
   },
   {
@@ -245,6 +249,7 @@ export const glossaryTerms: GlossaryTerm[] = [
       { label: 'Form 5471 (glossary)', href: '/resources/glossary/form-5471' },
       { label: 'Running a UK limited company as a US citizen', href: '/resources/blog/running-a-uk-limited-company-as-a-us-citizen' },
       { label: 'Form 5471 explained', href: '/resources/blog/form-5471-explained-americans-uk' },
+      { label: 'Check-the-box election (glossary)', href: '/resources/glossary/check-the-box' },
     ],
   },
   {
@@ -541,6 +546,7 @@ export const glossaryTerms: GlossaryTerm[] = [
       { label: 'Compare: Foreign Tax Credit vs US–UK Tax Treaty', href: '/resources/compare/foreign-tax-credit-vs-tax-treaty' },
       { label: 'US–UK tax treaty service', href: '/services/us-expat-tax/us-uk-tax-treaty' },
       { label: 'Do I pay US tax on my UK pension?', href: '/resources/blog/do-i-pay-us-tax-on-my-uk-pension' },
+      { label: 'W-8BEN explained for UK residents', href: '/resources/blog/w-8ben-explained-for-uk-residents' },
     ],
   },
   {
@@ -646,6 +652,7 @@ export const glossaryTerms: GlossaryTerm[] = [
     category: 'Property & Estate',
     related: [
       { label: 'Selling a UK home as a US citizen', href: '/resources/blog/selling-uk-home-as-us-citizen' },
+      { label: 'Section 988 and a sterling mortgage', href: '/resources/blog/section-988-mortgage-currency-gain' },
     ],
   },
   {
@@ -660,6 +667,7 @@ export const glossaryTerms: GlossaryTerm[] = [
     related: [
       { label: 'Selling a UK home as a US citizen', href: '/resources/blog/selling-uk-home-as-us-citizen' },
       { label: 'UK CGT vs US capital gains tax', href: '/resources/blog/uk-cgt-vs-us-capital-gains-tax-property' },
+      { label: 'Section 988 and a sterling mortgage', href: '/resources/blog/section-988-mortgage-currency-gain' },
     ],
   },
   {
@@ -941,6 +949,8 @@ export const glossaryTerms: GlossaryTerm[] = [
     category: 'US Tax',
     related: [
       { label: 'Havent filed US taxes living in the UK?', href: '/resources/blog/havent-filed-us-taxes-living-in-uk' },
+      { label: 'Streamlined eligibility checker', href: '/resources/calculators/streamlined-eligibility' },
+      { label: 'Late and unfiled US tax returns', href: '/services/us-expat-tax/late-unfiled-us-tax-returns' },
     ],
   },
   {
@@ -1046,6 +1056,9 @@ export const glossaryTerms: GlossaryTerm[] = [
       { label: 'Compare: Streamlined Filing vs Delinquent FBAR', href: '/resources/compare/streamlined-filing-vs-delinquent-fbar' },
       { label: 'FBAR', href: '/resources/glossary/fbar' },
       { label: 'Delinquent FBAR Guide', href: '/resources/guides/delinquent-fbar' },
+      { label: 'Delinquent FBAR penalty estimator', href: '/resources/calculators/delinquent-fbar-penalty' },
+      { label: 'Streamlined eligibility checker', href: '/resources/calculators/streamlined-eligibility' },
+      { label: 'Late and unfiled US tax returns', href: '/services/us-expat-tax/late-unfiled-us-tax-returns' },
     ],
   },
   {
@@ -1057,6 +1070,8 @@ export const glossaryTerms: GlossaryTerm[] = [
     related: [
       { label: 'Delinquent FBAR', href: '/resources/glossary/delinquent-fbar' },
       { label: 'Streamlined Filing', href: '/resources/glossary/streamlined-filing' },
+      { label: 'Delinquent FBAR penalty estimator', href: '/resources/calculators/delinquent-fbar-penalty' },
+      { label: 'Streamlined eligibility checker', href: '/resources/calculators/streamlined-eligibility' },
     ],
   },
   {
@@ -1067,6 +1082,7 @@ export const glossaryTerms: GlossaryTerm[] = [
     category: 'Reporting',
     related: [
       { label: 'Delinquent FBAR', href: '/resources/glossary/delinquent-fbar' },
+      { label: 'Delinquent FBAR penalty estimator', href: '/resources/calculators/delinquent-fbar-penalty' },
     ],
   },
   {
@@ -1080,6 +1096,7 @@ export const glossaryTerms: GlossaryTerm[] = [
       { label: 'Compare: US Tax Return vs UK Tax Return', href: '/resources/compare/us-tax-return-vs-uk-tax-return' },
       { label: 'Foreign Earned Income Exclusion', href: '/resources/glossary/feie' },
       { label: 'Foreign Tax Credit', href: '/resources/glossary/foreign-tax-credit' },
+      { label: 'Late and unfiled US tax returns', href: '/services/us-expat-tax/late-unfiled-us-tax-returns' },
     ],
   },
   {
@@ -1092,6 +1109,7 @@ export const glossaryTerms: GlossaryTerm[] = [
     related: [
       { label: 'Streamlined Filing', href: '/resources/glossary/streamlined-filing' },
       { label: 'Willful vs Non-Willful', href: '/resources/glossary/willful-vs-non-willful' },
+      { label: 'Streamlined eligibility checker', href: '/resources/calculators/streamlined-eligibility' },
     ],
   },
   {
@@ -1229,6 +1247,7 @@ export const glossaryTerms: GlossaryTerm[] = [
       { label: 'Form 8833 (glossary)', href: '/resources/glossary/form-8833' },
       { label: 'US tax returns', href: '/services/us-expat-tax/us-tax-returns' },
       { label: 'Who we help: UK citizens in the US', href: '/who-we-help/uk-citizens-in-us' },
+      { label: 'W-8BEN explained for UK residents', href: '/resources/blog/w-8ben-explained-for-uk-residents' },
     ],
     sameAs: ['https://www.irs.gov/forms-pubs/about-form-1040-nr'],
   },
@@ -1348,6 +1367,7 @@ export const glossaryTerms: GlossaryTerm[] = [
     related: [
       { label: 'Form 1040', href: '/resources/glossary/form-1040' },
       { label: 'Who we help: dual citizens', href: '/who-we-help/dual-citizens' },
+      { label: 'W-8BEN explained for UK residents', href: '/resources/blog/w-8ben-explained-for-uk-residents' },
     ],
     sameAs: ['https://www.irs.gov/individuals/individual-taxpayer-identification-number'],
   },
