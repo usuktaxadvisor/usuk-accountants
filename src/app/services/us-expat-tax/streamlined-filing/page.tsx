@@ -244,7 +244,7 @@ export default function StreamlinedFiling() {
       <ProseBlock eyebrow="Avoidable problems" title="Common mistakes with Streamlined filings">
         <ul className="list-disc space-y-2 pl-5">
           <li><strong>A vague certification.</strong> A few generic lines saying you did not know is the weakest part of many submissions.</li>
-          <li><strong>Leaving out an account.</strong> UK bank accounts, savings accounts, ISAs and jointly held accounts may be reportable on the FBAR. Some pension and investment arrangements may also need reporting, depending on their structure and the US reporting rules that apply.</li>
+          <li><strong>Leaving out an account.</strong> UK bank accounts, savings accounts, ISAs and jointly held accounts may be reportable on the FBAR. Certain UK pension arrangements may also be reportable, depending on their structure, the nature of the account and your financial interest in it. We assess each arrangement separately to determine the reporting that applies.</li>
           <li><strong>Sending overdue returns without checking the route.</strong> Different IRS compliance procedures have different eligibility requirements and possible penalty consequences. Before overdue returns are submitted, we assess your circumstances to establish which filing approach may be appropriate.</li>
           <li><strong>Waiting until the IRS writes.</strong> The procedure is not available once an examination has begun.</li>
           <li><strong>Stopping after the pack is sent.</strong> The years that follow have to be filed on time.</li>
