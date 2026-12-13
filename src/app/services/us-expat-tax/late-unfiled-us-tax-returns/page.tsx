@@ -13,7 +13,8 @@ export const metadata: Metadata = {
   alternates: { canonical: URL },
 };
 
-const author = authors.find((a) => a.slug === 'sam-h')!;
+// No reviewer line on this page until a named reviewer has actually read it.
+const author = { ...authors.find((a) => a.slug === 'sam-h')!, reviewedBy: undefined };
 
 const faqs = [
   {
