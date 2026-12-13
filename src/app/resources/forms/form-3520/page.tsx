@@ -158,7 +158,8 @@ export default function Page() {
           <li><strong>When it is due:</strong> 15 April for most individuals, or 15 June for US citizens and residents who live and work abroad. If your income tax return is extended, the form is due no later than 15 October.</li>
           <li><strong>How it is filed:</strong> on its own, by post to the IRS centre in Ogden, Utah. It is not attached to your income tax return.</li>
           <li><strong>What it is:</strong> a report. Receiving the gift does not by itself mean US income tax is due on it.</li>
-          <li><strong>If it is missed:</strong> the law allows a penalty of 5% of the gift for each month it goes unreported, up to 25%, unless there was reasonable cause.</li>
+          <li><strong>If a gift is not reported:</strong> the law allows a penalty of 5% of the gift for each month it goes unreported, up to 25%, unless there was reasonable cause.</li>
+          <li><strong>Trusts are treated separately:</strong> transfers to a foreign trust, distributions from one and ownership of one are reported in other parts of the same form, under different rules and with different, generally heavier, penalties.</li>
         </ul>
         <p>
           Source: IRS, <a href="https://www.irs.gov/businesses/gifts-from-foreign-person" rel="noopener" target="_blank" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">Gifts from foreign person</a>.
