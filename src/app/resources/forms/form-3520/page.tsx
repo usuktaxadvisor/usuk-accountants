@@ -32,6 +32,14 @@ const faqs = [
     q: 'How does Form 3520 relate to other filings?',
     a: 'It is an information return that accompanies the wider US filing and is closely paired with Form 3520-A, which covers the annual reporting for certain foreign trusts.',
   },
+  {
+    q: 'How large does a gift from abroad have to be before I report it?',
+    a: 'Gifts or bequests from a non US individual or estate are reported on Form 3520 once they pass $100,000 in the tax year, counting gifts from related people together. Gifts from a non US company or partnership have a much lower threshold that changes each year.',
+  },
+  {
+    q: 'When is Form 3520 due?',
+    a: 'It is due with your income tax return. For US citizens and residents living abroad that is 15 June, and an extension of the return can take it to 15 October.',
+  },
 ];
 
 export default function Page() {
@@ -141,6 +149,33 @@ export default function Page() {
           <Link href="/resources/glossary/fatca">foreign asset reporting</Link> that accompanies the main{' '}
           <Link href="/resources/glossary/us-tax-return-1040">US individual tax return</Link>.
         </p>
+      </ProseBlock>
+
+      <ProseBlock eyebrow="The figures" title="When a gift or inheritance has to be reported" tone="porcelain">
+        <ul className="list-disc space-y-2 pl-5">
+          <li><strong>From a non US individual or estate:</strong> reportable once gifts or bequests from that person, and people related to them, pass $100,000 in the tax year.</li>
+          <li><strong>From a non US company or partnership:</strong> a much lower threshold applies, and it changes each year.</li>
+          <li><strong>When it is due:</strong> with your income tax return. For US citizens and residents living abroad that is 15 June, and an extension of the return can take it to 15 October.</li>
+          <li><strong>What it is:</strong> a report. Receiving the gift does not by itself mean US income tax is due on it.</li>
+          <li><strong>If it is missed:</strong> the law allows a penalty of 5% of the gift for each month it goes unreported, up to 25%, unless there was reasonable cause.</li>
+        </ul>
+        <p>
+          Source: IRS, <a href="https://www.irs.gov/businesses/gifts-from-foreign-person" rel="noopener" target="_blank" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">Gifts from foreign person</a>.
+        </p>
+      </ProseBlock>
+
+      <ProseBlock eyebrow="The service" title="What we prepare, and what we need from you">
+        <p>
+          We prepare Form 3520 alongside your <Link href="/services/us-expat-tax/us-tax-returns" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">US federal return</Link>, and
+          late forms for earlier years where one was missed. To do that we need:
+        </p>
+        <ul className="list-disc space-y-2 pl-5">
+          <li>Who the money or asset came from, where they live and how they are related to you.</li>
+          <li>The date and amount of each receipt, with the bank statement showing it arrive.</li>
+          <li>For an inheritance, the estate papers that show your share.</li>
+          <li>For a trust, the trust deed and any statement the trustees have given you.</li>
+        </ul>
+        <p>The fee is fixed and confirmed in writing before any work begins. We are a tax firm, so we prepare the report and do not advise on the gift or investment itself.</p>
       </ProseBlock>
 
       <RelatedLinks
