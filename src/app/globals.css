@@ -75,7 +75,7 @@ html.js .reveal-stagger.is-visible > * {
   font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.01em;
-  color: #A8893A;
+  color: #836820;
 }
 .kicker::before {
   content: '';
@@ -264,7 +264,7 @@ html.js .reveal-stagger.is-visible > * {
 }
 .article-prose p { margin: 0; }
 .article-prose a {
-  color: #A8893A;
+  color: #836820;
   text-decoration: underline;
   text-underline-offset: 2px;
   font-weight: 500;
