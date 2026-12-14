@@ -82,6 +82,8 @@ How you extract profit is the lever you most directly control, and it's genuinel
 - **Optimising extraction for the UK only**, then losing the benefit on the US side.
 - **Treating the treaty as a complete shield.** The saving clause means it isn't, for citizens.
 
+**Related service:** if you own or direct a UK limited company, we prepare [Form 5471](/services/us-expat-tax/form-5471) with your US return for a fixed fee.
+
 ## Related reading
 
 - [GILTI/NCTI rules for Americans with UK companies](/resources/blog/gilti-ncti-rules-americans-uk-companies), the retained-profit tax at the centre of the friction.

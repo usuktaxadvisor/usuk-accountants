@@ -9,9 +9,9 @@ import { authors } from '@/lib/authority-data';
 const URL = 'https://www.usukaccountants.com/services/us-expat-tax/form-5471';
 
 export const metadata: Metadata = {
-  title: 'Form 5471 for US Owners of UK Companies',
+  title: 'Form 5471 Preparation for US Owners of UK Companies',
   description:
-    'US owners of a UK limited company may have to file Form 5471 with their US return: who must file, the penalties, and how we prepare it.',
+    'Fixed-fee Form 5471 preparation for US citizens and green card holders with a UK limited company: what we prepare, what we need from you, and fees from £750.',
   alternates: { canonical: URL },
 };
 
@@ -19,6 +19,18 @@ const author = authors.find((a) => a.slug === 'sam-h')!;
 const reviewedBy = authors.find((a) => a.slug === 'sal-t')!;
 
 const faqs = [
+  {
+    q: 'What does your Form 5471 service include?',
+    a: 'We work out which filing category applies to you, restate the UK company\u2019s accounts into the form\u2019s schedules, and prepare Form 5471 as part of your US tax return. Where earlier years were missed, we prepare those forms too as separately agreed work. We prepare and file returns; we do not deal with the IRS on your behalf.',
+  },
+  {
+    q: 'How much does Form 5471 preparation cost?',
+    a: 'Fees start from £750. The figure depends on the filing category, how active the company was, how many companies you hold and whether earlier years need preparing. We confirm a fixed fee in writing before any work begins.',
+  },
+  {
+    q: 'What do you need from me to prepare Form 5471?',
+    a: 'The company\u2019s accounts for its year, details of who owns the shares and any changes during the year, and a record of what passed between you and the company, such as salary, dividends and loans. If a Form 5471 was filed for an earlier year, we ask for that too. Documents are sent through our secure client portal once you are a client.',
+  },
   {
     q: 'What is Form 5471?',
     a: 'Form 5471 is the Information Return of US Persons With Respect to Certain Foreign Corporations. It is an information return, not a tax return, filed with your US tax return by US persons who own or control a foreign corporation, such as a UK limited company. It reports the company\u2019s existence, ownership and financial activity to the IRS.',
@@ -44,10 +56,6 @@ const faqs = [
     a: 'It is attached to your US income tax return and is due on the same date as that return, including any extension. It is not sent to the IRS on its own.',
   },
   {
-    q: 'What do you need from me to prepare Form 5471?',
-    a: 'The company\u2019s accounts for its year, details of who owns the shares and any changes during the year, and a record of what passed between you and the company, such as salary, dividends and loans. If a Form 5471 was filed for an earlier year, we ask for that too. Documents are sent through our secure client portal once you are a client.',
-  },
-  {
     q: 'What is GILTI, and does it affect me?',
     a: 'GILTI (global intangible low-taxed income) and Subpart F are US rules that can tax certain income of a foreign corporation in the hands of its US owners, even before it is distributed. They frequently arise alongside Form 5471 for owners of UK companies and can be complex. We assess whether they apply as part of reviewing your position.',
   },
@@ -58,8 +66,8 @@ export default function Form5471() {
     <PageShell
       url={URL}
       eyebrow="US Expat Tax · Form 5471"
-      title="Form 5471: Americans who own a foreign company"
-      answer="Form 5471 is an information return that US persons who own or control a foreign corporation, such as a UK limited company, may have to file with their US tax return. The requirement is based on your role and ownership, not on whether the company made a profit, and the penalties for not filing are severe: a $10,000 base penalty per company per year, rising to as much as $60,000. Because the filing categories and related rules (including GILTI) are complex, this is specialist territory."
+      title="Form 5471 preparation for US owners of UK companies"
+      answer="We prepare Form 5471 for US citizens and green card holders who own, control or direct a UK limited company, together with the US tax return it is filed with. You send the company\u2019s accounts and ownership details; we restate the figures for the US form and prepare the schedules your filing category calls for. Fees start from £750 and are confirmed in writing before any work begins. Everything is handled by email."
       crumbs={[
         { label: 'Services', href: '/services' },
         { label: 'US Expat Tax', href: '/services/us-expat-tax' },
@@ -79,6 +87,28 @@ export default function Form5471() {
       ctaTitle="Own a UK company and hold US citizenship?"
       ctaIntro="Form 5471 is one of the most heavily penalised filings in the US tax code, and easy to miss. Email us and we'll confirm whether you need to file, and prepare the return properly if you do."
     >
+      <ProseBlock eyebrow="The work itself" title="What we prepare, and what we need from you" tone="white">
+        <p>
+          Form 5471 is built from schedules. Between them they cover the company&rsquo;s shareholders, its income
+          statement, its balance sheet and its dealings with its owners. The income statement is reported in the
+          company&rsquo;s own currency under US accounting rules, and the balance sheet in US dollars. So the accounts
+          your UK accountant files at Companies House are the starting point, and the figures are then{' '}
+          <strong>restated for the US form</strong>.
+        </p>
+        <ul className="list-disc space-y-2 pl-5">
+          <li><strong>What we prepare:</strong> Form 5471 with the schedules your filing category calls for, attached to your US income tax return and due on the same date as that return, including extensions.</li>
+          <li><strong>A company that did not trade:</strong> it is still reported. For a company that meets the IRS definition of dormant, Revenue Procedure 92-70 allows a summary filing with only the first page completed.</li>
+          <li><strong>What we need from you:</strong> the company&rsquo;s accounts for its year, who owns the shares and any changes in the year, and what passed between you and the company (salary, dividends, loans).</li>
+          <li><strong>Earlier years:</strong> if a Form 5471 was filed before, we work from it so the opening figures agree. If earlier years were missed, we prepare the late forms as separately agreed work.</li>
+        </ul>
+        <p>
+          We prepare the UK and US sides together, so the company&rsquo;s{' '}
+          <Link href="/services/uk-accounting/company-accounts" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">UK accounts</Link>,{' '}
+          its <Link href="/services/uk-accounting/corporation-tax" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">Corporation Tax return</Link>{' '}
+          and your Form 5471 are drawn from one set of figures.
+        </p>
+      </ProseBlock>
+
       <Section tone="white">
         <Container>
           <div className="grid gap-10 lg:grid-cols-[1.4fr_1fr]">
@@ -194,28 +224,6 @@ export default function Form5471() {
           </div>
         </Container>
       </Section>
-
-      <ProseBlock eyebrow="The work itself" title="What we prepare, and what we need from you" tone="white">
-        <p>
-          Form 5471 is built from schedules. Between them they cover the company&rsquo;s shareholders, its income
-          statement, its balance sheet and its dealings with its owners. The income statement is reported in the
-          company&rsquo;s own currency under US accounting rules, and the balance sheet in US dollars. So the accounts
-          your UK accountant files at Companies House are the starting point, and the figures are then{' '}
-          <strong>restated for the US form</strong>.
-        </p>
-        <ul className="list-disc space-y-2 pl-5">
-          <li><strong>What we prepare:</strong> Form 5471 with the schedules your filing category calls for, attached to your US income tax return and due on the same date as that return, including extensions.</li>
-          <li><strong>A company that did not trade:</strong> it is still reported. For a company that meets the IRS definition of dormant, Revenue Procedure 92-70 allows a summary filing with only the first page completed.</li>
-          <li><strong>What we need from you:</strong> the company&rsquo;s accounts for its year, who owns the shares and any changes in the year, and what passed between you and the company (salary, dividends, loans).</li>
-          <li><strong>Earlier years:</strong> if a Form 5471 was filed before, we work from it so the opening figures agree. If earlier years were missed, we prepare the late forms as separately agreed work.</li>
-        </ul>
-        <p>
-          We prepare the UK and US sides together, so the company&rsquo;s{' '}
-          <Link href="/services/uk-accounting/company-accounts" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">UK accounts</Link>,{' '}
-          its <Link href="/services/uk-accounting/corporation-tax" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">Corporation Tax return</Link>{' '}
-          and your Form 5471 are drawn from one set of figures.
-        </p>
-      </ProseBlock>
 
       <ProcessSteps
         eyebrow="How we handle it"

@@ -20,6 +20,8 @@ faqs:
 
 If you own a UK limited company and you're a US citizen or green card holder, **Form 5471** is probably the most important US form you've never heard of. It's the IRS's window into foreign companies owned by US persons. It's mandatory for most American-owned UK companies, and its penalty for non-filing is severe enough that it usually matters more than the tax. This guide explains what it is, who files it, and how it fits with everything else.
 
+**Need the form prepared?** We prepare Form 5471 with the US return it belongs to, for a fixed fee, by email. See our [Form 5471 preparation service](/services/us-expat-tax/form-5471).
+
 ## The short answer
 
 **Form 5471 is the IRS information return that US owners of foreign corporations (including UK limited companies) use to report the company to the IRS.** Most US citizens who own a meaningful stake in a UK Ltd must file it annually. It reports the company's income, balance sheet, and your ownership, and which schedules you complete depends on your "filer category." Because it's an **information return**, the **$10,000-per-year non-filing penalty applies even when no US tax is due**.

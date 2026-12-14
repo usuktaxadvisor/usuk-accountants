@@ -87,6 +87,8 @@ If you've owned the company for a while and only now learned about Form 5471 and
 
 **How we help:** We handle the election and the filings that follow it. Our [US tax returns service](/services/us-expat-tax/us-tax-returns) covers exactly this work.
 
+**Related service:** if you own or direct a UK limited company, we prepare [Form 5471](/services/us-expat-tax/form-5471) with your US return for a fixed fee.
+
 ## Related reading
 
 - [Section 962 election explained](/resources/blog/section-962-election-explained): the alternative election, for owners who keep corporate treatment.
