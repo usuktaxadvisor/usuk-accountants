@@ -46,7 +46,7 @@ export default function CaseStudiesPage() {
 
         <CTASection
           title="Your situation could be our next case study"
-          intro="Book a consultation and we will map the route through your cross-border tax."
+          intro="Tell us about your situation by email and we will reply with what needs filing and a written quote."
           tone="navy"
         />
       </main>
