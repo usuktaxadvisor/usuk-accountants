@@ -16,7 +16,7 @@ faqs:
   - q: "What if I lose money on the mortgage exchange rate?"
     a: "Unfortunately, a currency loss on a personal-residence mortgage is generally treated as a non-deductible personal loss, so you can't claim it. This asymmetry is one of the harshest features of Section 988 for homeowners: a currency gain is taxable, but a currency loss on a personal mortgage typically gives no relief. The treatment can differ for mortgages on investment property."
   - q: "When does a Section 988 gain actually get triggered?"
-    a: "Commonly on three events: selling the property and paying off the mortgage, refinancing or remortgaging (which is treated as repaying the old loan and taking a new one), and otherwise settling the loan. Each repayment or refinancing is a potential recognition event. Because remortgaging is so common in the UK, Americans can trigger this gain without selling anything, simply by switching to a new fixed-rate deal."
+    a: "Commonly on three events: selling the property and paying off the mortgage, remortgaging where a new loan repays the old one, and otherwise settling the loan. Each repayment is a potential recognition event, so a gain can arise without selling anything. A change of rate with the same lender that leaves the original loan in place may not be a repayment; it depends on the terms."
 ---
 
 Of all the cross-border property surprises, the Section 988 mortgage currency gain is the most counterintuitive. It can tax you on "profit" you never saw, on a property sale that was otherwise tax-free, simply because the pound moved against the dollar while you held a UK mortgage. Worse, it can be triggered by an ordinary remortgage, with no sale required. This guide explains exactly how it works and why it matters for every American with a sterling mortgage.
@@ -53,7 +53,7 @@ The "gain" is purely the exchange-rate movement on the debt. You may not feel an
 
 **2. A loss gives no relief.** If the pound **strengthened** instead (you needed more dollars to repay), you have a currency **loss**. On a **personal-residence** mortgage, though, that loss is generally a **non-deductible personal expense**. So the rule is one-directional against you: gains taxed, losses ignored. (Investment-property mortgages can be treated differently.)
 
-**3. Refinancing counts.** A remortgage, such as switching to a new fixed-rate deal, is very common in the UK and is treated for US purposes as **repaying the old loan and taking out a new one**. That repayment is a **recognition event**, so you can trigger a §988 gain **without selling anything**. An American who remortgages every few years could realise these gains repeatedly, unaware.
+**3. Refinancing can count.** A remortgage in which a new loan pays off the old one is a **repayment** of the old loan, and that repayment is a **recognition event**. So a gain can arise **without selling anything**. Not every change of deal is a repayment, though. Moving to a new fixed rate with the same lender, where the original loan stays in place, may not be one. It depends on what the paperwork actually does, so keep the offer and completion documents for each change.
 
 ## There's no UK offset
 
@@ -73,12 +73,18 @@ This is genuinely technical, and the calculations depend on accurate historical 
 ## Common mistakes we see
 
 - **Assuming a tax-free property sale means no US tax.** The currency gain is separate.
-- **Triggering gains by remortgaging** without realising it's a recognition event.
+- **Triggering gains by remortgaging** with a new loan, without realising the repayment is a recognition event.
 - **Claiming a currency loss** on a personal mortgage that isn't deductible.
 - **Not recording the original dollar value** of the mortgage, making the gain hard to compute.
 - **Forgetting there's no UK tax to credit** against this US-only charge.
 
-**How we help:** We handle the Section 988 calculation on your return. Our [US tax returns service](/services/us-expat-tax/us-tax-returns) covers exactly this work.
+## The legal basis, and where it is less settled
+
+The idea that repaying a foreign-currency mortgage is its own taxable event, separate from the sale of the home, is the long-standing IRS position (Revenue Ruling 90-79). A US appeals court took the same approach in *Quijano v. United States* (1996): the mortgage and the house were treated as two transactions, and a currency loss on the mortgage of a personal home could not be set against the gain on the sale, because it was not a loss from a business or a transaction entered into for profit.
+
+One point is less clear than most summaries suggest. Section 988 itself says that its rules do not apply to an individual's personal transactions. For a mortgage on your own home, the gain is therefore taxed under the general rules on realised income, and the statute does not spell out its character. In practice it is commonly reported as ordinary income, which is the treatment this article describes. Whether another treatment is supportable on particular facts is a matter of professional judgement, and the position taken should be consistent from year to year.
+
+**How we help:** We handle the mortgage currency calculation on your return. Our [US tax returns service](/services/us-expat-tax/us-tax-returns) covers exactly this work.
 
 ## Related reading
 
@@ -88,4 +94,9 @@ This is genuinely technical, and the calculations depend on accurate historical 
 
 ---
 
-*This article is general information, not personalised advice. The Section 988 currency gain depends on exchange-rate movements, your mortgage history, and whether the property is personal or investment, and it's genuinely easy to miscalculate. [Book a consultation](/book) and we'll work out your sterling-mortgage position before you sell or remortgage.*
+## Sources
+
+- [26 U.S.C. 988, Treatment of certain foreign currency transactions](https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapN-partIII-subpartJ-sec988.htm), including subsection (e) on individuals.
+- [Quijano v. United States, 93 F.3d 26 (1st Cir. 1996)](https://law.resource.org/pub/us/case/reporter/F3/093/93.F3d.26.96-1053.html), which also describes Revenue Ruling 90-79.
+
+*This article is general information, not personalised advice. The currency gain depends on exchange-rate movements, your mortgage history, and whether the property is personal or investment. If you have sold, repaid or remortgaged, [email us](/contact) with the dates and amounts and we will include the calculation when we prepare your US return.*
