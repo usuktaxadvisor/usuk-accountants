@@ -74,7 +74,7 @@ export default function ReviewsPage() {
 
         <CTASection
           title="Experience the cross-border difference"
-          intro="Book a consultation with specialists who handle both your US and UK tax under one roof."
+          intro="Email us about your tax returns. One team prepares both your US and UK filings, with a fixed fee quoted in writing."
           tone="navy"
         />
       </main>
