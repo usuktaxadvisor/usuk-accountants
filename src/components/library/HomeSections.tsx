@@ -30,7 +30,7 @@ import type { ServiceItem, Testimonial, FaqItem } from '@/lib/types';
 
 const pillarIcons = { bank: IconBank, globe: IconGlobeDoc, treaty: IconTreaty } as const;
 
-/* ---------- Three practice areas: cards, with the featured practice set on navy ---------- */
+/* ---------- Three practice areas: cards, all set on navy ---------- */
 export function Pillars({
   pillars = defaultPillars,
   eyebrow = 'Two specialisms, one firm',
@@ -49,7 +49,7 @@ export function Pillars({
         <Reveal className="grid gap-6 md:grid-cols-3">
           {pillars.map((p) => {
             const Icon = pillarIcons[p.iconKey];
-            const dark = Boolean(p.featured);
+            const dark = true; // all three practice cards sit on navy
             return (
               <article
                 key={p.title}
