@@ -101,7 +101,7 @@ export default function UkAccountingPillar() {
 
       <ProcessSteps
         steps={[
-          { title: 'Book a consultation', description: 'A short call to understand your UK and US position and what you need.' },
+          { title: 'Tell us about your situation', description: 'Email us or send an enquiry with your UK and US position and what you need prepared.' },
           { title: 'Written quote', description: 'A clear proposal priced to your complexity, with no surprises.' },
           { title: 'We do the work', description: 'Accounts, returns and filings prepared, reviewed and coordinated across both jurisdictions.' },
           { title: 'Ongoing partnership', description: 'Proactive planning and support through every deadline, both sides of the Atlantic.' },
@@ -111,12 +111,12 @@ export default function UkAccountingPillar() {
       <InvestmentBand
         fromLabel="Bespoke, complexity-based pricing"
         points={[
-          '£550 30-minute consultation',
+          'Scope agreed by email',
           'Written quote before any work begins',
           'Coordinated UK + US handling',
           'Premium advisory, not budget compliance',
         ]}
-        note="Most clients start with a £550 30-minute consultation, then a written quote based on their situation. Quick questions are answered free by email."
+        note="Most clients start with an email. We agree the scope and send a written quote before any work begins. A paid consultation (£550 for 30 minutes) is available for business matters that need a detailed discussion."
       />
 
       <RelatedLinks
