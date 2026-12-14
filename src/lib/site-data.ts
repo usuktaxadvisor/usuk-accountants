@@ -236,7 +236,7 @@ export const primaryNav: LinkItem[] = [
   { label: 'Who We Help', href: '/who-we-help' },
   { label: 'Resources', href: '/resources' },
   { label: 'About', href: '/about/team' },
-  { label: 'Pricing', href: '/pricing' },
+  { label: 'Case Studies', href: '/about/case-studies' },
 ];
 
 export const megaMenuPanels: MegaMenuPanel[] = [
