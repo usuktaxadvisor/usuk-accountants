@@ -21,7 +21,8 @@ const faqs = [
   { q: "What is the penalty for missing Form 5472?", a: "$25,000 for a failure to file, with further $25,000 penalties if it continues after the IRS gives notice." },
   { q: "When is it due?", a: "On the due date of Form 1120, including extensions. Form 7004 extends it." },
   { q: "Does a multi-member LLC always file Form 1065?", a: "Yes by default, unless it has elected corporate treatment on Form 8832." },
-  { q: "Will I get UK relief for US tax?", a: "It depends on how the LLC is classified in each country. We set out the treatment on your return; this is an area HMRC has published specific guidance on." },
+  { q: "Will I get UK relief for US tax?", a: "It depends on the LLC agreement, the state law that governs it and how the LLC is classified in each country. In Anson v HMRC (2015) the Supreme Court allowed relief on the facts of that case. HMRC treats the decision as specific to those facts and considers claims case by case. We explain the position taken on your UK return before it is filed." },
+  { q: "When is Form 1065 due, and what if it is late?", a: "It is due on the 15th day of the third month after the year end, so 16 March 2026 for a 2025 calendar-year return, and Form 7004 extends it. For 2025 returns the late filing penalty is $255 for each partner for each month or part of a month, for up to 12 months." },
   { q: "Can you set up the LLC or advise which structure to use?", a: "No. We prepare the filings for the structure you have." },
 ];
 
@@ -84,7 +85,7 @@ export default function Page() {
           <li>Assuming no US income means no US filing.</li>
           <li>Trying to e-file Form 5472 for a single-member LLC. It is sent by fax or post to a dedicated IRS address.</li>
           <li>Leaving out contributions and withdrawals. They are reportable.</li>
-          <li>Assuming the UK treats the LLC the way the US does. HMRC generally regards a US LLC as a company in its own right, which changes how profits and US tax are treated on the UK side.</li>
+          <li>Assuming the UK treats the LLC the way the US does. The US may look through an LLC while HMRC, in its published guidance, generally regards a US LLC as a separate entity whose profits belong to it first. The answer can turn on the state law and the LLC agreement, and it affects when you are taxed in the UK and whether relief for US tax is available.</li>
         </ul>
       </ProseBlock>
 
@@ -93,6 +94,8 @@ export default function Page() {
           <li><a href="https://www.irs.gov/instructions/i5472" rel="noopener" target="_blank" className={A}>IRS: Instructions for Form 5472 (Rev. 12/2026)</a></li>
           <li><a href="https://www.irs.gov/businesses/small-businesses-self-employed/single-member-limited-liability-companies" rel="noopener" target="_blank" className={A}>IRS: Single member limited liability companies (27 Jul 2026)</a></li>
           <li><a href="https://www.irs.gov/businesses/small-businesses-self-employed/llc-filing-as-a-corporation-or-partnership" rel="noopener" target="_blank" className={A}>IRS: LLC filing as a corporation or partnership (22 Aug 2026)</a></li>
+          <li><a href="https://www.irs.gov/pub/irs-pdf/i1065.pdf" rel="noopener" target="_blank" className={A}>IRS: Instructions for Form 1065 (2025)</a></li>
+          <li><a href="https://caselaw.nationalarchives.gov.uk/uksc/2015/44/press-summary" rel="noopener" target="_blank" className={A}>UK Supreme Court: Anson v HMRC [2015] UKSC 44, press summary</a></li>
           <li><a href="https://www.gov.uk/hmrc-internal-manuals/international-manual/intm180050" rel="noopener" target="_blank" className={A}>HMRC International Manual INTM180050 (11 Dec 2026)</a></li>
         </ul>
       </ProseBlock>
