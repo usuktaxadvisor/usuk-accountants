@@ -5,6 +5,7 @@ description: "A US broker, client or platform has asked you for a W-8BEN. Here i
 date: "2026-10-05"
 author: "sam-h"
 reviewedBy: "sal-t"
+reviewPending: true
 category: "US Expat Tax & Treaty"
 faqs:
   - q: "What is Form W-8BEN?"

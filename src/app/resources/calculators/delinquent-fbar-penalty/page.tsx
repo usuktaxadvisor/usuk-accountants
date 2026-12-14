@@ -20,8 +20,9 @@ export const metadata: Metadata = {
   alternates: { canonical: url },
 };
 
-const author = authors.find((a) => a.slug === 'sam-h')!;
-const reviewedBy = authors.find((a) => a.slug === 'sal-t')!;
+// Reviewer line withheld until the sections added on 14 December 2026 have had a professional review.
+// Previous reviewer of the tool: sal-t.
+const author = { ...authors.find((a) => a.slug === 'sam-h')!, reviewedBy: undefined };
 
 const faqs = [
   {
@@ -48,7 +49,6 @@ export default function DelinquentFbarPenaltyPage() {
         { label: 'Delinquent FBAR Penalty', href: url },
       ]}
       author={author}
-      reviewedBy={reviewedBy}
       datePublished="2025-01-15"
       faqs={faqs}
       ctaTitle="Ready to catch up correctly?"
@@ -79,7 +79,7 @@ export default function DelinquentFbarPenaltyPage() {
           <li>For a willful violation, the greater of $100,000 in the statute (raised for inflation, $165,353 from the same date) or 50% of the account balance at the time of the violation.</li>
         </ul>
         <p>
-          These are maximum amounts, not what a late filer should expect. The IRS says that filing late may lead to penalties, that this depends on the facts, and that late reports should be filed as soon as possible. Its separate web page on penalty relief for late account reports is no longer published, and we have not found an official statement on what replaces it. The inflation figures change, so check the regulation for the current amount.
+          These are maximum amounts, not what a late filer should expect. The IRS says that filing late may lead to penalties, that this depends on the facts, and that late reports should be filed as soon as possible. Its separate web page on penalty relief for late account reports is no longer published. The IRS manual for its own examiners still says that a penalty will not be asserted where the failure was not willful, was due to reasonable cause, and the account was properly reported on the late report. The manual guides IRS staff and is not a promise to any filer. The inflation figures change, so check the regulation for the current amount.
         </p>
       </ProseBlock>
 
@@ -98,6 +98,7 @@ export default function DelinquentFbarPenaltyPage() {
       <ProseBlock eyebrow="Sources" title="Official sources" tone="porcelain">
         <ul className="list-disc space-y-2 pl-5">
           <li><a href="https://www.irs.gov/businesses/small-businesses-self-employed/report-of-foreign-bank-and-financial-accounts-fbar" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold" rel="noopener noreferrer" target="_blank">IRS: Report of Foreign Bank and Financial Accounts (FBAR)</a> (page updated 30 July 2026)</li>
+          <li><a href="https://www.irs.gov/irm/part4/irm_04-026-016" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold" rel="noopener noreferrer" target="_blank">Internal Revenue Manual 4.26.16, sections 4.26.16.3.11 and 4.26.16.5.4</a> (manual dated 26 August 2025)</li>
           <li><a href="https://www.law.cornell.edu/uscode/text/31/5321" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold" rel="noopener noreferrer" target="_blank">31 U.S.C. 5321: civil penalties</a></li>
           <li><a href="https://www.law.cornell.edu/cfr/text/31/1010.821" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold" rel="noopener noreferrer" target="_blank">31 CFR 1010.821: penalty adjustment table</a> (amended 17 January 2025)</li>
           <li><a href="https://www.irs.gov/individuals/international-taxpayers/streamlined-filing-compliance-procedures" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold" rel="noopener noreferrer" target="_blank">IRS: Streamlined Filing Compliance Procedures</a> (page updated 11 July 2026)</li>

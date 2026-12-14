@@ -5,6 +5,7 @@ description: "Repaying or refinancing a sterling mortgage can create a separate 
 date: "2026-06-27"
 author: "sam-h"
 reviewedBy: "sal-t"
+reviewPending: true
 category: "Property, Gains & Estate"
 faqs:
   - q: "What is the Section 988 mortgage currency gain?"
