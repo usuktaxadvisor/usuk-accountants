@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Belleza, Montserrat } from 'next/font/google';
 import Analytics from '@/components/Analytics';
+import AttributionTracker from '@/components/AttributionTracker';
 import { ConsentProvider } from '@/components/CookieConsent';
 import RevealObserver from '@/components/ui/RevealObserver';
 import ParallaxObserver from '@/components/ui/ParallaxObserver';
@@ -134,6 +135,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ConsentProvider>
           {children}
           <Analytics />
+          <AttributionTracker />
           <RevealObserver />
           <ParallaxObserver />
         </ConsentProvider>
