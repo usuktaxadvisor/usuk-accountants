@@ -88,7 +88,7 @@ const faqs = [
   },
   {
     q: 'Is the consultation fee separate from the work?',
-    a: `The ${CONSULTATION.durationLabel} consultation is ${CONSULTATION.price}. General questions are answered free by email.`,
+    a: `Yes. The ${CONSULTATION.durationLabel} paid consultation is ${CONSULTATION.price} and is optional. Tax return preparation is quoted separately in writing, and you do not need a consultation to get a quote.`,
   },
   {
     q: 'Are you cheaper than US-only expat tax firms?',
@@ -202,7 +202,7 @@ export default function PricingPage() {
           { label: 'US Expat Tax', href: '/services/us-expat-tax', description: 'Federal and state returns, FBAR, FATCA and Streamlined Filing.' },
           { label: 'UK Accounting', href: '/services/uk-accounting', description: 'Self Assessment, company accounts, Corporation Tax and payroll.' },
           { label: 'Cross-Border Tax Services', href: '/services/cross-border-advisory', description: 'Treaty planning, pensions, structuring and estate coordination.' },
-          { label: 'Book a consultation', href: '/book', description: 'Individual £350 or business £550, a focused 30 minutes with a specialist.' },
+          { label: 'Paid consultation', href: '/book', description: 'Optional. Individual £350 or business £550, a focused 30 minutes with a specialist.' },
         ]}
       />
     </PageShell>
