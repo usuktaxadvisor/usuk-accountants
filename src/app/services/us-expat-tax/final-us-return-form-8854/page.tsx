@@ -18,11 +18,11 @@ export const metadata: Metadata = {
 const author = { ...authors.find((a) => a.slug === 'sam-h')!, reviewedBy: undefined };
 
 const faqs = [
-  { q: "Will I have to pay exit tax?", a: "That depends on tests of net worth, average tax paid and five-year compliance. We work through them as part of preparing Form 8854. We cannot tell you the result in advance." },
+  { q: "Will I have to pay exit tax?", a: "First you are tested for covered expatriate status. For people who expatriate in 2026 you are covered if your net worth is $2 million or more (a figure fixed in the legislation), or your average annual US income tax for the previous five years is above $211,000 (a figure adjusted each year), or you cannot certify five years of US tax compliance. Some people who were dual citizens from birth, or who expatriate before age 18 and a half, are excepted from the first two tests but must still certify compliance. Being covered does not by itself mean tax is due. Gains are worked out as if your assets were sold the day before you expatriated, and for 2026 the first $910,000 of gain is excluded. We work through this as part of preparing Form 8854 and cannot tell you the result in advance." },
   { q: "Can you advise whether I should renounce?", a: "No. That is a personal and legal decision. We prepare the tax filings that follow." },
   { q: "Can you book or attend the embassy appointment?", a: "No. Appointments and nationality paperwork are handled by you." },
-  { q: "I renounced years ago and never filed Form 8854. Can it still be filed?", a: "It can be prepared late. Whether a penalty is charged is a matter for the IRS." },
-  { q: "What does it cost?", a: "Quoted in writing after we have your facts. There is no published fee for this work yet." },
+  { q: "I renounced years ago and never filed Form 8854. Can it still be filed?", a: "The form is due with the return for the year you expatriated, including extensions. It can still be prepared and filed late. A $10,000 penalty can apply unless there was reasonable cause, and until the five-year compliance certification is made you are treated as a covered expatriate. Filing the form late does not by itself deal with any earlier returns that were missed, which have to be prepared as well." },
+  { q: "What does it cost?", a: "The fee is fixed and quoted in writing once we have your facts." },
 ];
 
 export default function Page() {
@@ -81,7 +81,7 @@ export default function Page() {
       <ProseBlock eyebrow="Avoid these" title="Common mistakes">
         <ul className="list-disc space-y-2 pl-5">
           <li>Treating the embassy appointment as the end of tax filing.</li>
-          <li>Not filing Form 8854 at all. A $10,000 penalty can apply, and without the five-year certification a person is treated as a covered expatriate.</li>
+          <li>Not filing Form 8854 at all. A $10,000 penalty can apply, and without the five-year certification you are treated as a covered expatriate whatever your net worth.</li>
           <li>Leaving earlier years unfiled before certifying.</li>
           <li>Valuing assets at the wrong date.</li>
         </ul>
