@@ -34,22 +34,28 @@ export default function Home() {
                   { label: 'FATCA / Form 8938', detail: 'Foreign financial asset reporting filed with your US return above the thresholds.', href: '/services/us-expat-tax/fatca-compliance' },
                   { label: 'W-8BEN, W-8BEN-E and W-9', detail: 'The right US withholding form, with treaty rates applied where they apply.', href: '/services/us-expat-tax/w-8ben-us-withholding-forms' },
                   { label: 'Late and catch-up US filings', detail: 'Delinquent FBARs and late returns where the Streamlined route does not apply.', href: '/resources/guides/delinquent-fbar' },
-                ].map((s) => (
+                ].map((s, i) => {
+                  // Checkerboard of navy and gold. On hover or keyboard focus a panel in the
+                  // opposite colour rises from the bottom and the text colour swaps with it.
+                  const navy = (Math.floor(i / 4) + i) % 2 === 0;
+                  return (
                   <li key={s.href} className="flex">
                     <Link
                       href={s.href}
-                      className="group relative flex w-full flex-col overflow-hidden rounded-card border border-gold bg-gold p-6 shadow-e2 transition-all duration-300 hover:-translate-y-1 hover:shadow-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-ink motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                      className={`group relative isolate flex w-full flex-col overflow-hidden rounded-card border p-6 shadow-e2 transition-shadow duration-500 hover:shadow-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold motion-reduce:transition-none ${navy ? 'border-navy-ink bg-navy-ink' : 'border-gold bg-gold'}`}
                     >
-                      <span aria-hidden className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-[0.22] bg-navy-ink transition-transform duration-300 group-hover:scale-x-100 motion-reduce:transition-none" />
-                      <span className="font-display text-xl leading-snug text-navy-ink">{s.label}</span>
-                      <span className="mt-3 block text-sm leading-relaxed text-navy-ink/85">{s.detail}</span>
-                      <span className="mt-auto inline-flex items-center gap-2 pt-5 text-sm font-semibold text-navy-ink">
+                      <span aria-hidden className={`absolute inset-0 -z-10 translate-y-full transition-transform duration-500 ease-out group-hover:translate-y-0 group-focus-visible:translate-y-0 motion-reduce:transition-none ${navy ? 'bg-gold' : 'bg-navy-ink'}`} />
+                      <span aria-hidden className={`absolute inset-x-0 top-0 h-[3px] origin-left scale-x-[0.22] transition-all duration-500 group-hover:scale-x-100 group-focus-visible:scale-x-100 motion-reduce:transition-none ${navy ? 'bg-gold group-hover:bg-navy-ink group-focus-visible:bg-navy-ink' : 'bg-navy-ink group-hover:bg-gold group-focus-visible:bg-gold'}`} />
+                      <span className={`font-display text-xl leading-snug transition-colors duration-500 motion-reduce:transition-none ${navy ? 'text-white group-hover:text-navy-ink group-focus-visible:text-navy-ink' : 'text-navy-ink group-hover:text-white group-focus-visible:text-white'}`}>{s.label}</span>
+                      <span className={`mt-3 block text-sm leading-relaxed transition-colors duration-500 motion-reduce:transition-none ${navy ? 'text-white/80 group-hover:text-navy-ink/85 group-focus-visible:text-navy-ink/85' : 'text-navy-ink/85 group-hover:text-white/80 group-focus-visible:text-white/80'}`}>{s.detail}</span>
+                      <span className={`mt-auto inline-flex items-center gap-2 pt-5 text-sm font-semibold transition-colors duration-500 motion-reduce:transition-none ${navy ? 'text-gold group-hover:text-navy-ink group-focus-visible:text-navy-ink' : 'text-navy-ink group-hover:text-gold group-focus-visible:text-gold'}`}>
                         View service
-                        <IconArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none" />
+                        <IconArrowRight className="h-4 w-4 transition-transform duration-500 group-hover:translate-x-1 motion-reduce:transition-none" />
                       </span>
                     </Link>
                   </li>
-                ))}
+                  );
+                })}
               </ul>
             </div>
           </Container>
