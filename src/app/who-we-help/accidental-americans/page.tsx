@@ -20,8 +20,8 @@ const author = { ...authors.find((a) => a.slug === 'sam-h')!, reviewedBy: undefi
 const faqs = [
   { q: "Am I definitely a US citizen?", a: "Citizenship is a question of US nationality law, not tax, and we cannot decide it for you. If you were born in the US you almost always are. If your claim is through a parent, check with the US Embassy." },
   { q: "Will I owe US tax?", a: "We cannot say before preparing the returns. What is due depends on your income and the UK tax already paid, and is worked out as part of the preparation." },
-  { q: "I do not have a Social Security number. Can you still help?", a: "A return cannot be filed without one. Applying for it is something you do yourself with the Social Security Administration. We can prepare the returns once you have it." },
-  { q: "Should I renounce instead?", a: "That is a personal and legal decision we do not advise on. If you do renounce, tax filing is still required, and we prepare that. See our page on final returns and Form 8854." },
+  { q: "I do not have a Social Security number. Can you still help?", a: "US citizens generally need a Social Security number for US tax filing. If you have never obtained one, we will check the appropriate filing route and explain what is required in your circumstances. Applying for the number itself is something you do with the Social Security Administration." },
+  { q: "Should I renounce instead?", a: "That is a personal and legal decision we do not advise on. If you do renounce, tax filing is still required, and we prepare that. The IRS also runs relief procedures for certain former citizens who gave up citizenship after 18 March 2010, have a net worth under $2 million and owe $25,000 or less in total across the six years involved. The IRS says there is no set end date for them. Whether they fit is decided on your facts." },
   { q: "How long does it take?", a: "It depends mainly on how quickly your documents arrive. We confirm a timetable in writing with the fee." },
 ];
 
@@ -92,7 +92,7 @@ export default function Page() {
         <ul className="list-disc space-y-2 pl-5">
           <li><a href="https://www.irs.gov/individuals/international-taxpayers/u-s-taxpayers-residing-outside-the-united-states" rel="noopener" target="_blank" className={A}>IRS: Streamlined Foreign Offshore Procedures</a></li>
           <li><a href="https://www.irs.gov/businesses/small-businesses-self-employed/report-of-foreign-bank-and-financial-accounts-fbar" rel="noopener" target="_blank" className={A}>IRS: Report of Foreign Bank and Financial Accounts</a></li>
-          <li><a href="https://www.irs.gov/node/71076" rel="noopener" target="_blank" className={A}>IRS: Relief procedures for certain former citizens (archival page, 2019)</a></li>
+          <li><a href="https://www.irs.gov/individuals/international-taxpayers/relief-procedures-for-certain-former-citizens" rel="noopener" target="_blank" className={A}>IRS: Relief procedures for certain former citizens, questions and answers (updated 1 Sep 2026)</a></li>
         </ul>
       </ProseBlock>
 
