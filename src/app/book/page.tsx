@@ -143,17 +143,7 @@ export default async function BookPage({
                   <IconShield className="h-3.5 w-3.5 text-gold" /> Secure &amp; confidential. We never share your details.
                 </p>
 
-                <div className="mt-6 rounded-xl border border-mist p-5 text-sm">
-                  <p className="font-medium text-ink">Prefer to talk now?</p>
-                  <a href={`tel:${SITE.phones.uk.tel}`} className="mt-2 block text-muted hover:text-gold-antique">
-                    {SITE.phones.uk.flag} {SITE.phones.uk.number}
-                  </a>
-                  <a href={`tel:${SITE.phones.us.tel}`} className="mt-1 block text-muted hover:text-gold-antique">
-                    {SITE.phones.us.flag} {SITE.phones.us.number}
-                  </a>
-                </div>
-
-                <div className="mt-4 rounded-xl border border-gold/30 bg-gold/5 p-5 text-sm">
+                <div className="mt-6 rounded-xl border border-gold/30 bg-gold/5 p-5 text-sm">
                   <p className="font-medium text-ink">Need your returns prepared?</p>
                   <p className="mt-2 leading-relaxed text-muted">
                     You do not need a consultation for that. Email us and we reply with the scope and a written quote. The {tier.price}{' '}
