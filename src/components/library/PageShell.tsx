@@ -1,3 +1,4 @@
+import { preload } from 'react-dom';
 import type { ReactNode } from 'react';
 import Header from '@/components/library/Header';
 import Footer from '@/components/library/Footer';
@@ -45,6 +46,19 @@ export interface PageShellProps {
   ctaTitle?: string;
   ctaIntro?: string;
 }
+
+/** The photograph behind each header class (mirrors the .art-* rules in globals.css). */
+const ART_SRC: Record<string, string> = {
+  'art-us-expat': '/images/atlantic/bd-us-expat.webp',
+  'art-uk-accounting': '/images/atlantic/bd-uk-accounting.webp',
+  'art-advisory': '/images/atlantic/bd-advisory.webp',
+  'art-resources': '/images/atlantic/bd-resources.webp',
+  'art-about': '/images/atlantic/bd-about.webp',
+  'art-who': '/images/atlantic/bd-who.webp',
+  'art-london': '/images/atlantic/loc-london-bg.webp',
+  'art-manchester': '/images/atlantic/loc-manchester-bg.webp',
+  'art-newyork': '/images/atlantic/loc-newyork-bg.webp',
+};
 
 /** Picks the section photograph for the page header from the breadcrumb trail (or a location title). */
 function artClass(crumbs: Crumb[], title: string): string {
@@ -117,6 +131,11 @@ export function PageShell({
   const servicePath = url.replace(/^https?:\/\/[^/]+/, '');
   const isServicePage = /^\/services\/[^/]+\/[^/]+/.test(servicePath);
 
+  // The header photograph is the largest element on most pages. As a CSS background it was only found
+  // after the stylesheet loaded; preloading it lets the browser fetch it straight away (faster LCP).
+  const art = artClass(crumbs, title);
+  if (ART_SRC[art]) preload(ART_SRC[art], { as: 'image', fetchPriority: 'high' });
+
   return (
     <>
       <JsonLd schema={schemas} />
@@ -126,7 +145,7 @@ export function PageShell({
 
         {/* Answer-first hero: one photograph per section behind a navy wash, title set large. */}
         <header className="page-header py-20 md:py-28">
-          <div aria-hidden="true" data-parallax="0.1" className={`page-header-art parallax-layer ${artClass(crumbs, title)}`} />
+          <div aria-hidden="true" data-parallax="0.1" className={`page-header-art parallax-layer ${art}`} />
           <Container>
             <div className="max-w-3xl">
               {eyebrow && <div className="mb-5"><Eyebrow tone="gold-light">{eyebrow}</Eyebrow></div>}
