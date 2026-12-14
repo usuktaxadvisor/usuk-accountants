@@ -89,8 +89,9 @@ export async function getPostBySlug(slug: string): Promise<BlogPost | null> {
     description: String(data.description ?? ''),
     date: String(data.date ?? ''),
     updated: data.updated ? String(data.updated) : undefined,
-    author: resolveAuthor(data.author),
-    reviewedBy: data.reviewedBy ? resolveAuthor(data.reviewedBy) : undefined,
+    // reviewPending: later additions have not had a professional review yet, so no reviewer is shown.
+    author: data.reviewPending === true ? { ...resolveAuthor(data.author), reviewedBy: undefined } : resolveAuthor(data.author),
+    reviewedBy: data.reviewedBy && data.reviewPending !== true ? resolveAuthor(data.reviewedBy) : undefined,
     category: data.category ? String(data.category) : undefined,
     readingMinutes: estimateReadingMinutes(content),
     contentHtml: processed.toString(),
