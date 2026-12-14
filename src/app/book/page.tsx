@@ -8,9 +8,9 @@ import { SITE, CONSULTATION_TIERS } from '@/lib/site-data';
 import { breadcrumbSchema } from '@/lib/schema';
 
 export const metadata: Metadata = {
-  title: 'Book a Consultation',
+  title: 'Book a Paid Consultation',
   description:
-    'Book a private consultation with a US–UK cross-border tax specialist. Individual tax consultation (£350) or business & cross-border strategy session (£550). General questions answered free by email.',
+    'Book a private consultation with a US–UK cross-border tax specialist. Individual tax consultation (£350) or business & cross-border strategy session (£550), paid when you book. For tax return preparation, email us for a written quote.',
   alternates: { canonical: 'https://www.usukaccountants.com/book' },
 };
 
@@ -45,7 +45,7 @@ export default async function BookPage({
 
   const bookingSchema = breadcrumbSchema([
     { label: 'Home', href: '/' },
-    { label: 'Book a Consultation', href: '/book' },
+    { label: 'Book a Paid Consultation', href: '/book' },
   ]);
 
   const consultationOfferSchema = {
@@ -154,9 +154,9 @@ export default async function BookPage({
                 </div>
 
                 <div className="mt-4 rounded-xl border border-gold/30 bg-gold/5 p-5 text-sm">
-                  <p className="font-medium text-ink">Just a quick question?</p>
+                  <p className="font-medium text-ink">Need your returns prepared?</p>
                   <p className="mt-2 leading-relaxed text-muted">
-                    General queries are answered free by email, with no booking needed. The {tier.price}{' '}
+                    You do not need a consultation for that. Email us and we reply with the scope and a written quote. The {tier.price}{' '}
                     {isBusiness ? 'strategy session' : 'consultation'} is for a dedicated, in-depth {tier.durationLabel} on your specific situation.
                   </p>
                   <a href={`mailto:${SITE.email}`} className="mt-3 inline-block font-semibold text-navy hover:text-gold">
@@ -233,7 +233,7 @@ export default async function BookPage({
                 </div>
               </div>
 
-              <p className="mx-auto mb-4 max-w-2xl text-sm leading-relaxed text-muted">For most enquiries, we recommend contacting us by email. We reply within one business day. If your matter requires personalised tax advice or a detailed discussion, please book a consultation with one of our specialists.</p>
+              <p className="mx-auto mb-4 max-w-2xl text-sm leading-relaxed text-muted">For most enquiries, including tax return preparation, we recommend contacting us by email. We reply within one business day with a written quote. This page is for a paid consultation, where your matter needs personalised tax advice or a detailed discussion.</p>
               <p className="mt-8 text-center text-sm text-muted">
                 Not sure you need a full consultation yet?{' '}
                 <a href={`mailto:${SITE.email}`} className="font-medium text-navy hover:text-gold">
