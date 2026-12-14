@@ -207,6 +207,7 @@ export default function W8BenForms() {
           { label: 'US Tax Returns', href: '/services/us-expat-tax/us-tax-returns', description: 'For US citizens who need Form W-9 and a US return' },
           { label: 'US–UK Tax Treaty', href: '/services/us-expat-tax/us-uk-tax-treaty', description: 'The treaty articles behind the reduced rates' },
           { label: 'FATCA Compliance', href: '/services/us-expat-tax/fatca-compliance', description: 'Why a W-8BEN-E asks about FATCA' },
+          { label: 'W-8BEN-E for UK companies', href: '/services/us-expat-tax/w-8ben-e-uk-companies', description: 'The company form, prepared from your company facts' },
           { label: 'W-8BEN explained', href: '/resources/blog/w-8ben-explained-for-uk-residents', description: 'A plain-English guide to the form' },
         ]}
       />
