@@ -23,65 +23,59 @@ export function ConsultationTiers({ heading = true }: { heading?: boolean }) {
         </div>
       )}
 
-      <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-3">
+      {/* On large screens the three cards share one row grid (subgrid), so the badge, title, price, text, list
+          and button sit on the same lines across all three cards, whatever the length of each card's text. */}
+      <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-3 lg:grid-rows-[auto_auto_auto_auto_1fr_auto] lg:gap-x-6 lg:gap-y-0">
         {CONSULTATION_TIERS.map((tier) => (
           <div
             key={tier.id}
-            className={[
-              'flex min-w-0 flex-col rounded-card border p-6 sm:p-7',
-              'border-gold bg-navy-ink text-white shadow-xl',
-              tier.featured ? 'lg:-mt-3 lg:mb-3' : '',
-            ].join(' ')}
+            className="flex min-w-0 flex-col rounded-card border border-gold bg-navy-ink p-6 text-white shadow-xl sm:p-7 lg:row-span-6 lg:grid lg:grid-rows-subgrid lg:gap-y-0"
           >
-            {tier.featured && (
-              <span className="mb-4 inline-flex w-fit rounded-full bg-gold/20 px-3 py-1 text-xs font-semibold uppercase tracking-eyebrow text-gold">
-                Most popular for businesses
-              </span>
-            )}
-
-            <h3 className={`font-display text-xl font-semibold text-white`}>
-              {tier.name}
-            </h3>
-
-            <div className="mt-4 flex items-baseline gap-2">
-              <span className={`font-display text-3xl font-semibold text-gold-champagne`}>
-                {tier.price}
-              </span>
-              <span className={`text-sm text-softwhite/70`}>
-                {tier.durationLabel}
-              </span>
+            {/* Row 1: badge (an empty slot of the same height on the other cards, large screens only) */}
+            <div>
+              {tier.featured ? (
+                <span className="mb-4 inline-flex w-fit rounded-full bg-gold/20 px-3 py-1 text-xs font-semibold uppercase tracking-eyebrow text-gold">
+                  Most popular for businesses
+                </span>
+              ) : (
+                <span aria-hidden className="mb-4 hidden rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-eyebrow lg:invisible lg:inline-flex">
+                  &nbsp;
+                </span>
+              )}
             </div>
 
-            {tier.credited ? (
-              <p className={`mt-1 text-xs text-softwhite/60`}>
-                Booked and paid securely online
-              </p>
-            ) : (
-              <p className={`mt-1 text-xs text-softwhite/60`}>
-                Confidential · quoted to scope
-              </p>
-            )}
+            {/* Row 2: name */}
+            <h3 className="font-display text-xl font-semibold text-white">{tier.name}</h3>
 
-            <p className={`mt-4 text-sm leading-relaxed text-softwhite/85`}>
-              {tier.tagline}
-            </p>
+            {/* Row 3: price */}
+            <div className="mt-4">
+              <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                <span className="font-display text-3xl font-semibold text-gold-champagne">{tier.price}</span>
+                <span className="text-sm text-softwhite/70">{tier.durationLabel}</span>
+              </div>
+              <p className="mt-1 text-xs text-softwhite/60">
+                {tier.credited ? 'Booked and paid securely online' : 'Confidential · quoted to scope'}
+              </p>
+            </div>
 
+            {/* Row 4: description */}
+            <p className="mt-4 text-sm leading-relaxed text-softwhite/85">{tier.tagline}</p>
+
+            {/* Row 5: who it suits */}
             <ul className="mt-5 space-y-2.5">
               {tier.idealFor.map((item) => (
                 <li key={item} className="flex items-start gap-2.5 text-sm">
-                  <IconCheck className={`mt-0.5 h-4 w-4 shrink-0 text-gold`} />
+                  <IconCheck className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
                   <span className="text-softwhite/90">{item}</span>
                 </li>
               ))}
             </ul>
 
-            <div className="mt-7 pt-1">
+            {/* Row 6: button, pinned to the bottom */}
+            <div className="mt-auto pt-8 lg:mt-0">
               <Link
                 href={tier.bookHref}
-                className={[
-                  'inline-flex w-full items-center justify-center rounded-full px-3 py-3 text-center text-sm font-semibold transition xl:px-5',
-                  'bg-gold text-navy-ink hover:bg-gold-champagne',
-                ].join(' ')}
+                className="inline-flex w-full items-center justify-center rounded-full bg-gold px-3 py-3 text-center text-sm font-semibold text-navy-ink transition hover:bg-gold-champagne xl:px-5"
               >
                 {tier.ctaLabel}
               </Link>
