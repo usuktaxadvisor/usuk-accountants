@@ -32,7 +32,7 @@ const faqs = [
   },
   {
     q: 'Is the information here a substitute for advice?',
-    a: 'No. Our articles explain how the rules generally work, but cross-border tax turns on the detail of your individual situation. Use them to understand your position, then book a consultation for advice specific to you.',
+    a: 'No. Our articles explain how the rules generally work, but cross-border tax turns on the detail of your individual situation. Use them to understand your position. If you need your returns prepared, email us for a written quote. A paid consultation is available where you need advice specific to you.',
   },
 ];
 
