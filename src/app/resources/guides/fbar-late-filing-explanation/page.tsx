@@ -87,6 +87,12 @@ export default function FbarLateFilingExplanationPage() {
           internal guidance and can change; it is not a promise. But it tells you what the explanation is for: to show,
           briefly and truthfully, that the lateness was a genuine mistake and that you have now put it right.
         </p>
+        <p>
+          If you would like the late reports prepared and filed for you, see our{' '}
+          <Link href="/services/us-expat-tax/fbar-filing" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">FBAR filing service</Link>. If US tax returns are
+          also missing, see <Link href="/services/us-expat-tax/late-unfiled-us-tax-returns" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">late and unfiled US tax returns</Link>.
+          Both are fixed-fee and handled by email.
+        </p>
       </ProseBlock>
 
       <Section>
