@@ -387,10 +387,10 @@ export const audiences: AudienceItem[] = [
 ];
 
 export const processSteps: ProcessStep[] = [
-  { title: 'Book a consultation', description: 'A focused 30-minute paid consultation (£350) to understand your situation on both sides. Quick questions are answered free by email.' },
-  { title: 'Tailored plan', description: 'A clear written plan and quote covering exactly what you need filed.' },
-  { title: 'We file & optimise', description: 'We prepare, review and submit, minimising tax legally.' },
-  { title: 'Year-round support', description: 'Deadlines tracked and questions answered all year.' },
+  { title: 'Email us your situation', description: 'Send a short outline by email or through the contact form. We reply in writing with the returns and forms that apply to you.' },
+  { title: 'Fixed fee in writing', description: 'A clear written quote covering exactly what we will prepare and file, agreed before any work starts.' },
+  { title: 'We prepare, you approve', description: 'You upload your documents to the secure portal. We prepare and review the returns, and you approve them before anything is filed.' },
+  { title: 'Filed, with deadlines tracked', description: 'Your returns are filed and next year\'s dates are noted, so nothing is missed.' },
 ];
 
 export const stats: StatItem[] = [
