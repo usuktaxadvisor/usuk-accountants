@@ -11,6 +11,9 @@ const nextConfig = {
   },
   experimental: {
     optimizePackageImports: [],
+    // Inline the (small) site stylesheet into each page so it no longer blocks first paint.
+    // PageSpeed flagged it as the only render-blocking request (~14 KB, ~150 ms on mobile).
+    inlineCss: true,
   },
   async headers() {
     return [
