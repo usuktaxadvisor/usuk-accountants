@@ -50,7 +50,11 @@ export default function WhoWeHelpHub() {
           <Container>
             <SectionHeading eyebrow="Find your situation" title="We work with" />
             <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {audiences.map((a) => (
+              {[
+                ...audiences,
+                { flag: '\u{1F4C4}', title: 'Accidental Americans', description: 'Born in the US, raised in the UK, and never filed a US return.', href: '/who-we-help/accidental-americans' },
+                { flag: '\u{1FAAA}', title: 'Green card holders in the UK', description: 'Still a US tax resident while the card is in place.', href: '/who-we-help/green-card-holders-in-uk' },
+              ].map((a) => (
                 <a
                   key={a.href}
                   href={a.href}
