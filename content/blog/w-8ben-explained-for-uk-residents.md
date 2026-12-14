@@ -28,7 +28,7 @@ US payers must withhold tax at source on certain US-source income paid to non-US
 - **Royalties** (books, music, software, licence fees): usually **0%**.
 - **Services performed in the UK**: generally **no US withholding**, because the income is foreign-source; the W-8BEN still confirms your status.
 
-The payer keeps the form and applies the rate. Nothing is sent to the IRS, and the withholding is usually final for dividends, interest and royalties, so no US return is needed for that income.
+The payer keeps the form and applies the rate. The form itself is not sent to the IRS. The payer reports what it paid you and what it withheld on Form 1042-S, and gives you a copy. The withholding is usually final for dividends, interest and royalties, so no US return is needed for that income.
 
 ## Who should use it, and who must not
 
@@ -62,5 +62,11 @@ Reduced US withholding doesn't change your UK position. US dividends, interest a
 ## How we handle it
 
 Tell us who is asking and what the income is. We confirm whether you are a US person, which form applies, complete the treaty section correctly, and tell you whether a US return or UK disclosure follows. Fixed fee, by email.
+
+## Sources
+
+- [IRS: Instructions for Form W-8BEN (10/2021)](https://www.irs.gov/instructions/iw8ben): who gives the form, the foreign tax number, the treaty lines, how long it lasts and the 30-day rule on a change in circumstances.
+- [IRS: About Form W-8BEN](https://www.irs.gov/forms-pubs/about-form-w-8-ben).
+- [IRS: United Kingdom tax treaty documents](https://www.irs.gov/businesses/international-businesses/united-kingdom-uk-tax-treaty-documents): Articles 10, 11 and 12 on dividends, interest and royalties.
 
 Related: [W-8BEN and US withholding forms](/services/us-expat-tax/w-8ben-us-withholding-forms) · [The US–UK tax treaty explained](/resources/blog/us-uk-tax-treaty-explained) · [US tax returns for Americans in the UK](/services/us-expat-tax/us-tax-returns)
