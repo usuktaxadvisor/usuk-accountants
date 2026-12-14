@@ -1,7 +1,7 @@
 import { eq } from 'drizzle-orm';
 import { headers } from 'next/headers';
 import { db, tables } from './db';
-import { sendPortalEmail, requestEmailHtml, uploadNotifyHtml, deliveryReadyHtml, deliveryResponseHtml } from './email';
+import { sendPortalEmail, requestEmailHtml, uploadNotifyHtml, deliveryReadyHtml, deliveryRecordsHtml, deliveryResponseHtml } from './email';
 
 /** Base URL derived from the current request (falls back to AUTH_URL / production). */
 export async function requestBase(): Promise<string> {
@@ -35,15 +35,17 @@ export async function notifyStaffOfUpload(clientId: string, requestId: string, f
   } catch { /* never block the upload on email */ }
 }
 
-/** Email the client that a document is ready for their review. Best effort — never throws. */
-export async function notifyClientOfDelivery(clientId: string, title: string, note: string | null): Promise<boolean> {
+/** Email the client that a document is ready for their review (or, for information-only documents, added for their records). Best effort — never throws. */
+export async function notifyClientOfDelivery(clientId: string, title: string, note: string | null, recordsOnly = false): Promise<boolean> {
   try {
     const [row] = await db.select({ email: tables.users.email, firstName: tables.users.firstName, displayName: tables.clients.displayName })
       .from(tables.clients).innerJoin(tables.users, eq(tables.users.id, tables.clients.userId))
       .where(eq(tables.clients.id, clientId)).limit(1);
     if (!row) return false;
     const base = await requestBase();
-    return await sendPortalEmail(row.email, `Ready for your review: ${title}`, deliveryReadyHtml(row.firstName ?? row.displayName.split(' ')[0], title, note, `${base}/portal`));
+    const first = row.firstName ?? row.displayName.split(' ')[0];
+    if (recordsOnly) return await sendPortalEmail(row.email, `For your records: ${title}`, deliveryRecordsHtml(first, title, note, `${base}/portal`));
+    return await sendPortalEmail(row.email, `Ready for your review: ${title}`, deliveryReadyHtml(first, title, note, `${base}/portal`));
   } catch { return false; }
 }
 

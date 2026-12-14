@@ -4,7 +4,7 @@ import { desc, eq } from 'drizzle-orm';
 import { db, tables } from '@/lib/portal/db';
 import { clientExists } from '@/lib/portal/client-overview';
 import { inferTaxYear } from '@/lib/portal/engagements';
-import { listDeliveriesForClient, DELIVERY_STATUS_LABEL } from '@/lib/portal/deliveries';
+import { listDeliveriesForClient, deliveryStatusLabel, isRecordsOnly } from '@/lib/portal/deliveries';
 import { listRequestsForClient } from '@/lib/portal/esign-store';
 import { EmptyNote, FileMark, Panel, Pill, btn, fileSize, shortDate } from '@/components/portal/classic/ui';
 import { SectionHead, SubHead } from '@/components/portal/classic/sections';
@@ -85,7 +85,7 @@ export default async function FilesSection({ params, searchParams }: { params: P
                   <p className="truncate text-sm font-semibold text-navy-ink">{d.title} <span className="font-normal text-muted">v{d.version}</span></p>
                   <p className="text-[11px] text-muted">{d.originalName} · sent {shortDate(d.sentAt)} · {fileSize(d.sizeBytes)}</p>
                 </div>
-                <Pill tone={d.status === 'APPROVED' ? 'done' : d.status === 'WITHDRAWN' ? 'muted' : d.status === 'CHANGES_REQUESTED' ? 'attention' : 'waiting'}>{DELIVERY_STATUS_LABEL[d.status]}</Pill>
+                <Pill tone={d.status === 'APPROVED' ? 'done' : d.status === 'WITHDRAWN' ? 'muted' : d.status === 'CHANGES_REQUESTED' ? 'attention' : isRecordsOnly(d.category) ? 'done' : 'waiting'}>{deliveryStatusLabel(d.status, d.category)}</Pill>
                 <a href={`/api/portal/deliveries/${d.id}/file?client=${id}`} target="_blank" rel="noopener" className={btn.small}>Open</a>
                 <a href={`/api/portal/deliveries/${d.id}/file?client=${id}&download=1`} className={btn.small}>Download</a>
               </li>

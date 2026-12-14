@@ -1,3 +1,4 @@
+import { awaitsClientFeedback } from './deliveries';
 import { and, eq, inArray, sql } from 'drizzle-orm';
 import { db, tables } from './db';
 import { listMembers } from './members';
@@ -59,7 +60,7 @@ export async function loadOverview(clientId: string, today = new Date()): Promis
     requests: { outstanding: reqCount('REQUESTED'), followUp: reqCount('UNDER_REVIEW'), awaitingReview: reqCount('UPLOADED'), received: reqCount('RECEIVED'), accepted: reqCount('COMPLETED'), overdue: overdueReq },
     files: { uploads: Number(uploads), prepared: deliveries.filter(d => d.status !== 'WITHDRAWN').length, signed: sigs.filter(s => s.status === 'COMPLETED' && s.sealed).length },
     work: {
-      awaitingFeedback: latest.filter(d => d.status === 'READY_FOR_REVIEW' || d.status === 'VIEWED').length,
+      awaitingFeedback: latest.filter(d => awaitsClientFeedback(d)).length,
       changesRequested: latest.filter(d => d.status === 'CHANGES_REQUESTED').length,
       approved: latest.filter(d => d.status === 'APPROVED').length,
     },

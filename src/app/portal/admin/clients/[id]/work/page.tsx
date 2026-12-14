@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { eq, inArray } from 'drizzle-orm';
 import { db, tables } from '@/lib/portal/db';
 import { clientExists } from '@/lib/portal/client-overview';
-import { DELIVERY_CATEGORIES, DELIVERY_STATUS_LABEL, canReplace, canWithdraw, listDeliveriesForClient, listResponsesForClient, type DeliveryRow } from '@/lib/portal/deliveries';
+import { DELIVERY_CATEGORIES, DELIVERY_STATUS_LABEL, awaitsClientFeedback, deliveryStatusLabel, isRecordsOnly, canReplace, canWithdraw, listDeliveriesForClient, listResponsesForClient, type DeliveryRow } from '@/lib/portal/deliveries';
 import { SIG_STATUS_LABEL } from '@/lib/portal/esign';
 import DeliveryUploadForm from '@/components/portal/DeliveryUploadForm';
 import WithdrawButton from '@/components/portal/WithdrawButton';
@@ -33,7 +33,8 @@ export default async function WorkSection({ params }: { params: Promise<{ id: st
   const lastResponse = (did: string) => responses.find(r => r.deliveryId === did) ?? null;
 
   const groups: Array<[string, DeliveryRow[], string]> = [
-    ['Awaiting client feedback', latest.filter(d => d.status === 'READY_FOR_REVIEW' || d.status === 'VIEWED'), 'Nothing is waiting for the client to review.'],
+    ['Awaiting client feedback', latest.filter(d => awaitsClientFeedback(d)), 'Nothing is waiting for the client to review.'],
+    ['Sent for the client\'s records', latest.filter(d => isRecordsOnly(d.category) && d.status !== 'WITHDRAWN'), 'Nothing sent for the client\'s records.'],
     ['Changes requested', latest.filter(d => d.status === 'CHANGES_REQUESTED'), 'No change requests from the client.'],
     ['Approved', latest.filter(d => d.status === 'APPROVED'), 'Nothing approved yet.'],
   ];
@@ -51,7 +52,7 @@ export default async function WorkSection({ params }: { params: Promise<{ id: st
             <p className="mt-1 text-xs text-muted">Sent {shortDate(d.sentAt)} · {fileSize(d.sizeBytes)} · {d.viewedAt ? `opened by the client ${shortDate(d.viewedAt)}` : 'not opened yet'}</p>
             {d.note ? <p className="mt-2 text-sm text-ink">{d.note}</p> : null}
           </div>
-          <Pill tone={d.status === 'APPROVED' ? 'done' : d.status === 'CHANGES_REQUESTED' ? 'attention' : d.status === 'WITHDRAWN' ? 'muted' : 'waiting'}>{DELIVERY_STATUS_LABEL[d.status]}</Pill>
+          <Pill tone={d.status === 'APPROVED' ? 'done' : d.status === 'CHANGES_REQUESTED' ? 'attention' : d.status === 'WITHDRAWN' ? 'muted' : isRecordsOnly(d.category) ? 'done' : 'waiting'}>{deliveryStatusLabel(d.status, d.category)}</Pill>
         </div>
         {resp ? (
           <div className="mx-5 mb-3 rounded-md border-l-2 border-gold bg-porcelain px-4 py-3 text-sm">

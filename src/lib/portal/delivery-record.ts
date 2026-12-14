@@ -1,3 +1,4 @@
+import { isRecordsOnly } from './deliveries';
 import { eq } from 'drizzle-orm';
 import { db, tables } from './db';
 import { audit } from './audit';
@@ -46,7 +47,7 @@ export async function recordDelivery(a: {
     if (superseded.length) await audit(a.uid, 'ESIGN_REQUESTS_SUPERSEDED', { targetType: 'delivery', targetId: previous.id, meta: { requests: superseded } });
   }
 
-  const emailed = await notifyClientOfDelivery(a.clientId, row.title, a.note);
+  const emailed = await notifyClientOfDelivery(a.clientId, row.title, a.note, isRecordsOnly(previous ? previous.category : a.category));
   await audit(a.uid, 'DELIVERY_CREATED', {
     targetType: 'delivery', targetId: row.id,
     meta: { clientId: a.clientId, version: a.version, sizeBytes: a.sizeBytes, ext: a.ext, clientEmailed: emailed, ...(a.path ? { path: a.path } : {}) },

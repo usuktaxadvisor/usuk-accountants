@@ -4,7 +4,7 @@ import { portalSession, signOut } from '@/lib/portal/auth';
 import { db, tables } from '@/lib/portal/db';
 import UploadButton from '@/components/portal/UploadButton';
 import DeliveryResponseForm from '@/components/portal/DeliveryResponseForm';
-import { DELIVERY_STATUS_LABEL, canClientAccess, canClientRespond, listDeliveriesForClient, listResponsesForClient } from '@/lib/portal/deliveries';
+import { deliveryStatusLabel, isRecordsOnly, canClientAccess, canClientRespond, listDeliveriesForClient, listResponsesForClient } from '@/lib/portal/deliveries';
 import { listRequestsForClient } from '@/lib/portal/esign-store';
 import { canClientApprove } from '@/lib/portal/members';
 import { SIG_ACTION_LABEL, SIG_STATUS_LABEL, isOpen, signerIsComplete, signerMayAct, type SigAction } from '@/lib/portal/esign';
@@ -32,7 +32,7 @@ export default async function Dashboard() {
   const open = requests.filter(r => r.status === 'REQUESTED');
 
   const deliveries = (await listDeliveriesForClient(session.clientId)).filter(d => canClientAccess(d.status));
-  const awaiting = deliveries.filter(d => canClientRespond(d.status));
+  const awaiting = deliveries.filter(d => canClientRespond(d.status, d.category));
   const responses = await listResponsesForClient(session.clientId);
   const mayApprove = await canClientApprove(session.clientId, session.uid); // view-only contacts see status only
   const myResponse = (deliveryId: string) => responses.find(r => r.deliveryId === deliveryId) ?? null;
@@ -135,11 +135,11 @@ export default async function Dashboard() {
 
       {deliveries.length ? (
         <section className="mt-12">
-          <SectionTitle title="Prepared for you" count={deliveries.length} note="Documents our team has prepared. Open each one, then let us know it looks right or what should change." />
+          <SectionTitle title="Prepared for you" count={deliveries.length} note="Documents our team has prepared. Open each one, then let us know it looks right or what should change. Anything marked For your records needs no reply." />
           <div className="mt-4 space-y-3">
             {deliveries.map(d => {
               const resp = myResponse(d.id);
-              const due = canClientRespond(d.status);
+              const due = canClientRespond(d.status, d.category);
               return (
                 <div key={d.id} className={`rounded-md border bg-white px-5 py-4 ${due && mayApprove ? 'border-gold/50' : 'border-mist'}`}>
                   <div className="flex flex-wrap items-start justify-between gap-3">
@@ -148,13 +148,13 @@ export default async function Dashboard() {
                       <p className="mt-1 text-xs text-muted">{shortDate(d.sentAt)}{d.category ? ` · ${d.category}` : ''} · {fileSize(d.sizeBytes)}</p>
                       {d.note ? <p className="mt-2 text-sm leading-relaxed text-ink">{d.note}</p> : null}
                     </div>
-                    <Pill tone={due ? 'action' : d.status === 'APPROVED' ? 'done' : 'neutral'}>{DELIVERY_STATUS_LABEL[d.status]}</Pill>
+                    <Pill tone={due ? 'action' : d.status === 'APPROVED' ? 'done' : 'neutral'}>{deliveryStatusLabel(d.status, d.category)}</Pill>
                   </div>
                   <div className="mt-3 flex flex-wrap gap-2">
                     <a href={`/api/portal/deliveries/${d.id}/file`} target="_blank" rel="noopener" className={btn.primary}>View document</a>
                     <a href={`/api/portal/deliveries/${d.id}/file?download=1`} className={btn.secondary}>Download</a>
                   </div>
-                  {due ? (mayApprove ? <DeliveryResponseForm deliveryId={d.id} /> : <p className="mt-3 text-xs text-muted">Awaiting the account holder&apos;s response. Your access is view only.</p>) : resp ? (
+                  {isRecordsOnly(d.category) ? <p className="mt-3 text-xs text-muted">For your records. There is nothing to approve.</p> : due ? (mayApprove ? <DeliveryResponseForm deliveryId={d.id} /> : <p className="mt-3 text-xs text-muted">Awaiting the account holder&apos;s response. Your access is view only.</p>) : resp ? (
                     <p className="mt-3 text-xs text-muted">{resp.respondedById === session.uid ? 'You' : 'Another person on your account'} {resp.decision === 'APPROVED' ? 'approved this' : 'requested changes'} on {shortDate(resp.createdAt)}.{resp.comment ? ` “${resp.comment}”` : ''}</p>
                   ) : null}
                 </div>

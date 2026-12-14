@@ -36,7 +36,7 @@ export async function POST(req: Request, ctx: { params: Promise<{ id: string }> 
   // View-only members can read but never record a client approval or change request.
   if (!(await canClientApprove(session.clientId, session.uid)))
     return NextResponse.json({ error: 'Your portal access is view-only, so you cannot approve or respond on behalf of the client. Please ask the account holder, or contact US UK Accountants.' , code: 'VIEW_ONLY' }, { status: 403 });
-  if (!canClientRespond(row.status)) return NextResponse.json({ error: 'This document is no longer open for a response.' }, { status: 409 });
+  if (!canClientRespond(row.status, row.category)) return NextResponse.json({ error: 'This document is no longer open for a response.' }, { status: 409 });
 
   try {
     const status = statusAfterDecision(b.decision);

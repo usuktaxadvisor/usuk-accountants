@@ -30,11 +30,34 @@ export const DELIVERY_CATEGORIES = [
   'Report',
   'Advisory document',
   'Engagement / letter',
+  'For your records',
   'Other',
 ] as const;
 
-/** A client may only respond while the delivery is live and unanswered. */
-export function canClientRespond(status: DeliveryStatus): boolean {
+/**
+ * Documents sent "For your records" (a filing receipt, a filed copy, a letter) are information only:
+ * the client can open and download them but is never asked to approve or request changes, and staff
+ * never see them as awaiting feedback. Keyed on the category so no schema change is needed.
+ */
+export const RECORDS_CATEGORY = 'For your records';
+export function isRecordsOnly(category: string | null | undefined): boolean {
+  return category === RECORDS_CATEGORY;
+}
+
+/** Waiting on the client: open for a response and not an information-only document. */
+export function awaitsClientFeedback(d: { status: DeliveryStatus; category?: string | null }): boolean {
+  return !isRecordsOnly(d.category) && (d.status === 'READY_FOR_REVIEW' || d.status === 'VIEWED');
+}
+
+/** Status wording, with information-only documents shown as "For your records" rather than "for your review". */
+export function deliveryStatusLabel(status: DeliveryStatus, category?: string | null): string {
+  if (isRecordsOnly(category) && status !== 'WITHDRAWN') return 'For your records';
+  return DELIVERY_STATUS_LABEL[status];
+}
+
+/** A client may only respond while the delivery is live and unanswered, and never to an information-only document. */
+export function canClientRespond(status: DeliveryStatus, category?: string | null): boolean {
+  if (isRecordsOnly(category)) return false;
   return status === 'READY_FOR_REVIEW' || status === 'VIEWED';
 }
 
