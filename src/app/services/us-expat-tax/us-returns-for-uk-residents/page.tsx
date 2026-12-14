@@ -20,7 +20,8 @@ const author = { ...authors.find((a) => a.slug === 'sam-h')!, reviewedBy: undefi
 const faqs = [
   { q: "Which form do I need?", a: "Non-residents file Form 1040-NR. In a year when you are resident for part of the year, the return depends on your status on the last day of the year." },
   { q: "When is it due?", a: "Generally 15 April. Non-residents with no wages subject to US withholding generally have until 15 June." },
-  { q: "Do I also report this income in the UK?", a: "Usually yes if you are UK resident. The UK return then claims relief for US tax on the same income where the rules allow." },
+  { q: "Do I also report this income in the UK?", a: "A UK resident is normally taxable in the UK on income from anywhere in the world. There are exceptions. People in their first four years of UK residence after at least ten years abroad can claim relief on most foreign income and gains under the regime that began on 6 April 2025, although it does not cover foreign employment income. Where both countries can tax the same income, the US-UK treaty sets which has the first right, and the other gives relief up to set limits. Some income is taxable in only one of the two countries. The answer differs for wages, pensions, dividends, interest, rent and gains, so we work it through for each type you have." },
+  { q: "How is rent from a US property taxed if I am not a US citizen or resident?", a: "Without an election, US tax is 30% of the gross rent, or a lower treaty rate, with no deduction for costs. You can instead elect to have the rent treated as business income, which is taxed on the profit after expenses at the ordinary rates. The election is made by a statement with Form 1040-NR and stays in place for later years. Deductions can be refused if the return is filed more than 16 months late, so filing on time matters." },
   { q: "Can you tell me how to arrange my move to pay less tax?", a: "No. We prepare returns. We do not provide planning advice." },
   { q: "What does it cost?", a: "A US return starts from £450. Move-year and state returns are quoted in writing once we have your facts." },
 ];
@@ -74,8 +75,8 @@ export default function Page() {
 
       <ProseBlock eyebrow="Examples" title="How this looks in practice" tone="porcelain">
         <ul className="list-disc space-y-2 pl-5">
-          <li>A UK employee seconded to New York from March to November. The US return covers the US period; the UK return reports the full year and claims relief for US tax on the same earnings.</li>
-          <li>A UK resident who lets a flat in Florida. A US return reports the rent each year and the UK return reports it again with relief.</li>
+          <li>A UK employee seconded to New York from March to November. The US return covers the US period. The UK return covers the UK tax year, with relief claimed for US tax on the same earnings where it is due.</li>
+          <li>A UK resident who lets a flat in Florida. A US return reports the rent each year, normally with the election to be taxed on the profit, and the UK return reports it too, with relief for the US tax up to the UK tax on the same income.</li>
           <li>A family moving to the US in April on a work visa. The first US return is a dual-status return, with the UK year closed off on the UK return.</li>
         </ul>
       </ProseBlock>
@@ -86,6 +87,7 @@ export default function Page() {
           <li>Using the standard deduction on a dual-status return. It is not allowed.</li>
           <li>Filing jointly in a dual-status year without making the election that permits it.</li>
           <li>Counting US days loosely. The residence tests depend on exact dates.</li>
+          <li>Letting a US property and never filing, so the election to deduct costs is lost.</li>
         </ul>
       </ProseBlock>
 
@@ -93,6 +95,9 @@ export default function Page() {
         <ul className="list-disc space-y-2 pl-5">
           <li><a href="https://www.irs.gov/individuals/international-taxpayers/taxation-of-dual-status-individuals" rel="noopener" target="_blank" className={A}>IRS: Taxation of dual-status individuals (updated 24 Nov 2026)</a></li>
           <li><a href="https://www.irs.gov/node/86516" rel="noopener" target="_blank" className={A}>IRS: Tax residency status, first-year choice (12 Mar 2026)</a></li>
+          <li><a href="https://www.irs.gov/individuals/international-taxpayers/nonresident-aliens-real-property-located-in-the-u-s" rel="noopener" target="_blank" className={A}>IRS: Nonresident aliens, real property located in the US (23 Jul 2026)</a></li>
+          <li><a href="https://www.gov.uk/guidance/check-if-you-can-claim-the-4-year-foreign-income-and-gains-regime" rel="noopener" target="_blank" className={A}>GOV.UK: Check if you can claim the 4-year foreign income and gains regime</a></li>
+          <li><a href="https://www.gov.uk/government/publications/calculating-foreign-tax-credit-relief-on-income-hs263-self-assessment-helpsheet/relief-for-foreign-tax-paid-2026-hs263" rel="noopener" target="_blank" className={A}>HMRC helpsheet HS263: Relief for foreign tax paid (2026)</a></li>
           <li><a href="https://www.gov.uk/government/publications/usa-tax-treaties" rel="noopener" target="_blank" className={A}>GOV.UK: USA tax treaties</a></li>
         </ul>
       </ProseBlock>
