@@ -150,6 +150,34 @@ export default function Page() {
         </p>
       </ProseBlock>
 
+      <ProseBlock eyebrow="The service" title="Having Form 8938 prepared" tone="porcelain">
+        <p>
+          Form 8938 is not filed on its own. It is prepared as part of your US tax return, so we handle it within
+          our <Link href="/services/us-expat-tax/us-tax-returns" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">US tax return service</Link>, alongside the FBAR
+          where both are due. The detail of who must file, and how it differs from the FBAR, is on our{' '}
+          <Link href="/services/us-expat-tax/fatca-compliance" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">FATCA compliance page</Link>.
+        </p>
+        <p>To prepare it we need, for each account, pension or investment held outside the US:</p>
+        <ul className="list-disc space-y-2 pl-5">
+          <li>the name and address of the bank, provider or scheme, and the account or policy number;</li>
+          <li>the highest value during the year and the value at 31 December;</li>
+          <li>any income it produced in the year, such as interest or dividends;</li>
+          <li>the date it was opened or closed, if that happened during the year.</li>
+        </ul>
+        <p>
+          <Link href="/contact" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">Email us</Link> with the tax year and a list of what you hold, and we will
+          reply with a written fixed fee.
+        </p>
+      </ProseBlock>
+
+      <ProseBlock eyebrow="Sources" title="Official sources">
+        <ul className="list-disc space-y-2 pl-5">
+          <li><a href="https://www.irs.gov/forms-pubs/about-form-8938" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold" rel="noopener noreferrer" target="_blank">IRS: About Form 8938</a></li>
+          <li><a href="https://www.irs.gov/businesses/corporations/do-i-need-to-file-form-8938-statement-of-specified-foreign-financial-assets" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold" rel="noopener noreferrer" target="_blank">IRS: Do I need to file Form 8938?</a></li>
+          <li><a href="https://www.irs.gov/businesses/comparison-of-form-8938-and-fbar-requirements" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold" rel="noopener noreferrer" target="_blank">IRS: Comparison of Form 8938 and FBAR requirements</a></li>
+        </ul>
+      </ProseBlock>
+
       <RelatedLinks
         title="Related resources"
         links={[

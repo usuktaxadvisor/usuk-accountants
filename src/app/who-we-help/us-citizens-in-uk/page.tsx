@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import {
   PageShell, Section, Container, SectionHeading, ServiceGrid,
   ProseBlock, WhoItsFor, RelatedLinks,
@@ -58,6 +59,25 @@ export default function UsCitizensInUk() {
           the Foreign Earned Income Exclusion and the US–UK treaty, most of our clients legally owe tax on a given
           income source in only one country. The usual risks are missed filings, mishandled
           pensions, and reliefs claimed in the wrong order. That&rsquo;s what we get right.
+        </p>
+      </ProseBlock>
+
+      <ProseBlock eyebrow="What we prepare" title="US and UK tax returns, prepared together" tone="porcelain">
+        <p>
+          Most American citizens living in the UK come to us for the same set of filings. We prepare them as one
+          piece of work, so the figures on your US return and your UK return agree.
+        </p>
+        <ul className="list-disc space-y-2 pl-5">
+          <li><strong>US tax return preparation</strong> from the UK: your federal Form 1040 and the forms that go with it, from £450.</li>
+          <li><strong>FBAR</strong> for your UK bank, savings and investment accounts, from £200, and Form 8938 where it applies.</li>
+          <li><strong>UK Self Assessment</strong> where HMRC needs a return from you, from £300.</li>
+          <li><strong>Catching up</strong> if you have missed years, through the <Link href="/services/us-expat-tax/streamlined-filing" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">Streamlined procedures</Link> or as <Link href="/services/us-expat-tax/late-unfiled-us-tax-returns" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">late and unfiled US returns</Link>.</li>
+        </ul>
+        <p>
+          You deal with one team that works as both your US tax accountant and your UK accountant. Everything is
+          handled by email, so each answer is in writing. Fees are quoted in writing before work starts, and our{' '}
+          <Link href="/pricing" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">price guide</Link> is published. To start, <Link href="/contact" className="font-semibold text-gold-antique underline underline-offset-2 hover:text-gold">email us</Link>{' '}
+          with the tax years involved and your sources of income.
         </p>
       </ProseBlock>
 
