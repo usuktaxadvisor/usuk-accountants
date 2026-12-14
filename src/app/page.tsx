@@ -38,12 +38,12 @@ export default function Home() {
                   <li key={s.href} className="flex">
                     <Link
                       href={s.href}
-                      className="group relative flex w-full flex-col overflow-hidden rounded-card border border-mist bg-porcelain p-6 transition-all duration-300 hover:-translate-y-1 hover:border-gold/70 hover:bg-white hover:shadow-e2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                      className="group relative flex w-full flex-col overflow-hidden rounded-card border border-gold bg-gold p-6 shadow-e2 transition-all duration-300 hover:-translate-y-1 hover:shadow-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-ink motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                     >
-                      <span aria-hidden className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-[0.22] bg-gold transition-transform duration-300 group-hover:scale-x-100 motion-reduce:transition-none" />
-                      <span className="font-display text-xl leading-snug text-ink">{s.label}</span>
-                      <span className="mt-3 block text-sm leading-relaxed text-muted">{s.detail}</span>
-                      <span className="mt-auto inline-flex items-center gap-2 pt-5 text-sm font-semibold text-gold-antique">
+                      <span aria-hidden className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-[0.22] bg-navy-ink transition-transform duration-300 group-hover:scale-x-100 motion-reduce:transition-none" />
+                      <span className="font-display text-xl leading-snug text-navy-ink">{s.label}</span>
+                      <span className="mt-3 block text-sm leading-relaxed text-navy-ink/85">{s.detail}</span>
+                      <span className="mt-auto inline-flex items-center gap-2 pt-5 text-sm font-semibold text-navy-ink">
                         View service
                         <IconArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none" />
                       </span>
