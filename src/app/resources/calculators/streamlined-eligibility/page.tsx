@@ -13,8 +13,9 @@ export const metadata: Metadata = {
   alternates: { canonical: URL },
 };
 
-const author = authors.find((a) => a.slug === 'sam-h')!;
-const reviewedBy = authors.find((a) => a.slug === 'sal-t')!;
+// Reviewer line withheld until the sections added on 14 December 2026 have had a professional review.
+// Previous reviewer of the tool: sal-t.
+const author = { ...authors.find((a) => a.slug === 'sam-h')!, reviewedBy: undefined };
 
 const faqs = [
   {
@@ -52,7 +53,6 @@ export default function StreamlinedPage() {
         { label: 'Streamlined Filing Eligibility', href: URL },
       ]}
       author={author}
-      reviewedBy={reviewedBy}
       datePublished="2026-06-24"
       faqs={faqs}
       ctaTitle="Behind on US filings?"
