@@ -30,7 +30,7 @@ import type { ServiceItem, Testimonial, FaqItem } from '@/lib/types';
 
 const pillarIcons = { bank: IconBank, globe: IconGlobeDoc, treaty: IconTreaty } as const;
 
-/* ---------- Three practice areas: editorial columns, not boxes ---------- */
+/* ---------- Three practice areas: cards, with the featured practice set on navy ---------- */
 export function Pillars({
   pillars = defaultPillars,
   eyebrow = 'Two specialisms, one firm',
@@ -46,27 +46,42 @@ export function Pillars({
         <Reveal className="mx-auto mb-14 max-w-2xl text-center">
           <SectionHeading eyebrow={eyebrow} title={title} align="center" />
         </Reveal>
-        <Reveal className="rule-cols grid md:grid-cols-3">
+        <Reveal className="grid gap-6 md:grid-cols-3">
           {pillars.map((p) => {
             const Icon = pillarIcons[p.iconKey];
+            const dark = Boolean(p.featured);
             return (
-              <article key={p.title} className="relative px-0 py-8 md:px-8 md:py-2 first:md:pl-0 last:md:pr-0">
-                {p.featured && (
-                  <span className="absolute left-0 top-0 h-px w-10 bg-gold md:top-2" aria-hidden />
-                )}
-                <Icon className="h-7 w-7 text-gold-antique" />
-                <h3 className="mt-5 font-display text-display-sm text-ink">{p.title}</h3>
-                <p className="mt-3 text-[15px] leading-relaxed text-muted">{p.description}</p>
-                <ul className="mt-6 space-y-2.5">
+              <article
+                key={p.title}
+                className={`group relative flex flex-col overflow-hidden rounded-card border p-7 transition-all duration-300 hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-8 ${
+                  dark
+                    ? 'border-navy-ink bg-navy-ink text-white shadow-e3'
+                    : 'border-mist bg-porcelain hover:border-gold/70 hover:bg-white hover:shadow-e2'
+                }`}
+              >
+                <span aria-hidden className={`absolute inset-x-0 top-0 h-[3px] origin-left bg-gold transition-transform duration-300 motion-reduce:transition-none ${dark ? '' : 'scale-x-[0.22] group-hover:scale-x-100'}`} />
+                <span className={`inline-flex h-12 w-12 items-center justify-center rounded-full border ${dark ? 'border-gold/40 bg-white/5' : 'border-gold/30 bg-white'}`}>
+                  <Icon className={`h-6 w-6 ${dark ? 'text-gold-champagne' : 'text-gold-antique'}`} />
+                </span>
+                <h3 className={`mt-6 font-display text-display-sm ${dark ? 'text-white' : 'text-ink'}`}>{p.title}</h3>
+                <p className={`mt-3 text-[15px] leading-relaxed ${dark ? 'text-softwhite/80' : 'text-muted'}`}>{p.description}</p>
+                <ul className={`mt-6 divide-y ${dark ? 'divide-softwhite/10 border-y border-softwhite/10' : 'divide-mist border-y border-mist'}`}>
                   {p.links.map((l) => (
                     <li key={l.label}>
-                      <Link href={l.href} className="inline-flex items-center gap-2 text-sm font-medium text-ink transition-colors hover:text-gold-antique">
-                        <span aria-hidden className="h-px w-3 bg-gold" /> {l.label}
+                      <Link
+                        href={l.href}
+                        className={`group/link flex items-center justify-between gap-3 py-3 text-sm font-medium transition-colors ${dark ? 'text-softwhite hover:text-gold-champagne' : 'text-ink hover:text-gold-antique'}`}
+                      >
+                        {l.label}
+                        <IconArrowRight className={`h-3.5 w-3.5 shrink-0 transition-transform duration-200 group-hover/link:translate-x-1 motion-reduce:transition-none ${dark ? 'text-gold-champagne' : 'text-gold-antique'}`} />
                       </Link>
                     </li>
                   ))}
                 </ul>
-                <Link href={p.href} className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-gold-antique transition-colors hover:text-gold">
+                <Link
+                  href={p.href}
+                  className={`mt-auto inline-flex items-center gap-2 pt-7 text-sm font-semibold transition-colors ${dark ? 'text-gold-champagne hover:text-white' : 'text-gold-antique hover:text-gold'}`}
+                >
                   Explore {p.title}
                   <IconArrowRight className="h-4 w-4" />
                 </Link>
