@@ -165,14 +165,14 @@ export default async function ContactPage({
 
                 <Link href="/book" className="group flex items-center justify-between rounded-card bg-navy-ink p-6 text-white transition-colors hover:bg-navy-royal">
                   <span>
-                    <span className="block font-display text-lg font-semibold">Book a consultation</span>
-                    <span className="mt-1 block text-sm text-softwhite/70">30 minutes</span>
+                    <span className="block font-display text-lg font-semibold">Paid consultation</span>
+                    <span className="mt-1 block text-sm text-softwhite/70">Optional, 30 minutes, from £350</span>
                   </span>
                   <IconArrowRight className="h-5 w-5 text-gold transition-transform group-hover:translate-x-0.5" />
                 </Link>
               </aside>
             </div>
-          <p className="mx-auto mt-12 max-w-2xl text-center text-sm text-muted">We handle enquiries by email, which keeps everything documented, and reply within one business day. If your matter requires personalised tax advice or a detailed discussion, please book a consultation with one of our specialists.</p>
+          <p className="mx-auto mt-12 max-w-2xl text-center text-sm text-muted">We handle enquiries by email, which keeps everything documented, and reply within one business day with the scope of work and a written quote. If your matter needs personalised tax advice or a detailed discussion, a paid consultation with one of our specialists is available.</p>
           <p className="mt-10 text-center text-xs text-muted">US UK Accountants Ltd · Registered in England &amp; Wales, Company No. 17336015</p>
           </Container>
         </div>

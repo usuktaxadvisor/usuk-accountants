@@ -19,7 +19,7 @@ const author = authors.find((a) => a.slug === 'sam-h')!;
 const reviewedBy = authors.find((a) => a.slug === 'sal-t')!;
 
 const faqs = [
-  { q: 'Are these tax calculators free to use?', a: 'Yes. Every tool here is free and gives an indicative estimate to help you understand your cross-border position. They are educational, not formal advice — for a precise answer we offer a £350 30-minute consultation, and general questions are answered free by email.' },
+  { q: 'Are these tax calculators free to use?', a: 'Yes. Every tool here is free and gives an indicative estimate to help you understand your cross-border position. They are educational, not formal advice. To have your returns prepared, email us for a written quote. A paid consultation (£350 for 30 minutes) is available if you need advice on your own position.' },
   { q: 'How accurate are the estimates?', a: 'They use current headline rules and rates to give a directional figure. Real outcomes depend on the full detail of your situation, which is why each tool ends with the option to speak to a specialist.' },
 ];
 
@@ -38,8 +38,8 @@ export default function CalculatorHub() {
       reviewedBy={reviewedBy}
       datePublished="2026-01-22"
       faqs={faqs}
-      ctaTitle="Want a precise answer for your situation?"
-      ctaIntro="The tools give you a direction. A £350 30-minute consultation gives you certainty — and quick questions are answered free by email."
+      ctaTitle="Ready to have your returns prepared?"
+      ctaIntro="The tools give you a direction. Email us your situation and we reply with the scope of work and a fixed fee in writing."
     >
       <Section tone="white">
         <Container>

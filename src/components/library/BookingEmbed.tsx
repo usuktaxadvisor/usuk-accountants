@@ -129,7 +129,7 @@ export default function BookingEmbed({
       <ConsultationSummary tierId={tierId} />
       <BookingForm tierId={tierId} />
       <p className="mt-3 text-center text-xs text-muted">
-        {SITE.email && `General questions are answered free by email at ${SITE.email}.`}
+        {SITE.email && `Need your tax returns prepared? Email ${SITE.email} for a written quote. No consultation is needed.`}
       </p>
     </div>
   );

@@ -169,7 +169,7 @@ export default function ExitTaxEstimator() {
             </div>
             <p className="mt-4 text-sm text-muted">If covered, worldwide assets are deemed sold at FMV the day before expatriation. Gains above {fmt(MTM_EXCLUSION_2025)} (2025) are taxed. Planning well before renunciation can significantly reduce the impact.</p>
             <Link href="/book" className="mt-6 inline-flex items-center gap-2 rounded-xl bg-navy px-6 py-4 text-sm font-semibold text-white transition-colors hover:bg-navy-ink">
-              Discuss exit planning <IconArrowRight className="h-4 w-4" />
+              Book a paid consultation <IconArrowRight className="h-4 w-4" />
             </Link>
           </div>
         )}
@@ -233,7 +233,7 @@ export default function ExitTaxEstimator() {
 
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">
               <Link href="/book" className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-navy px-6 py-4 text-sm font-semibold text-white transition-colors hover:bg-navy-ink">
-                Plan my expatriation properly
+                Book a paid consultation
                 <IconArrowRight className="h-4 w-4" />
               </Link>
               <button onClick={() => { setShow(false); setExpatType(''); setNetWorth(''); setAvgTax(''); setCompliant(''); }} className="rounded-xl border border-mist px-6 py-4 text-sm font-semibold text-ink transition-colors hover:bg-porcelain">

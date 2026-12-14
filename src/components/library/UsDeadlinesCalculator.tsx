@@ -139,8 +139,8 @@ export default function UsDeadlinesCalculator() {
             </p>
 
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-              <Link href="/book" className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-navy px-6 py-4 text-sm font-semibold text-white transition-colors hover:bg-navy-ink">
-                Get help meeting these deadlines
+              <Link href="/contact" className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-navy px-6 py-4 text-sm font-semibold text-white transition-colors hover:bg-navy-ink">
+                Get help with these filings
                 <IconArrowRight className="h-4 w-4" />
               </Link>
               <button onClick={() => setAbroad(null)} className="rounded-xl border border-mist px-6 py-4 text-sm font-semibold text-ink transition-colors hover:bg-porcelain">Start over</button>

@@ -98,10 +98,10 @@ export default function CorporationTaxCalculator() {
         </p>
         <div className="mt-4 flex flex-wrap gap-3">
           <Link
-            href="/book"
+            href="/contact"
             className="inline-flex items-center gap-2 rounded-lg bg-navy px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-navy-ink"
           >
-            Book a consultation <IconArrowRight className="h-4 w-4" />
+            Request a fixed-fee quote <IconArrowRight className="h-4 w-4" />
           </Link>
           <Link
             href="/services/uk-accounting/corporation-tax"

@@ -110,7 +110,7 @@ export default function Pensions401kSipp() {
 
       <ProcessSteps
         steps={[
-          { title: 'Book a consultation', description: 'We review your pensions and what you plan to do with them.' },
+          { title: 'Email us your details', description: 'Tell us which pensions you hold and the tax years involved.' },
           { title: 'Position the treatment', description: 'We set out how the treaty and US rules apply to each arrangement.' },
           { title: 'Explain the choices', description: 'Where the law is contested, we give you both positions and the risks.' },
           { title: 'Report it correctly', description: 'We handle the reporting, including Form 8833 where a position requires it.' },

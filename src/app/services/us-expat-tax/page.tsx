@@ -101,7 +101,7 @@ export default function UsExpatTaxPillar() {
 
       <ProcessSteps
         steps={[
-          { title: 'Book a consultation', description: 'We review your situation, filing history and any catch-up needs.' },
+          { title: 'Email us your situation', description: 'Tell us your circumstances, filing history and any years you have missed.' },
           { title: 'Written quote', description: 'A clear proposal priced to your complexity before any work starts.' },
           { title: 'We prepare & review', description: 'Returns, FBAR and FATCA prepared by a US specialist and reviewed for accuracy.' },
           { title: 'Coordinated filing', description: 'Filed and aligned with your UK position so reliefs and credits line up.' },

@@ -105,7 +105,7 @@ export default function CrossBorderAdvisoryPillar() {
 
       <ProcessSteps
         steps={[
-          { title: 'Book a consultation', description: 'We map your situation and the cross-border decisions ahead.' },
+          { title: 'Tell us about your situation', description: 'Email us with your position in both countries and what needs filing.' },
           { title: 'Position review', description: 'We model the treaty, pension, structuring or planning options.' },
           { title: 'Clear recommendation', description: 'A written position you can act on, with the reasoning and risks set out.' },
           { title: 'Coordinated execution', description: 'We carry it through into your actual US and UK filings.' },

@@ -87,6 +87,6 @@ Coming into compliance through Streamlined is a starting point, not a one-off fi
 
 > This article is general information, not personal tax advice. Eligibility for the Streamlined Procedures depends on your specific circumstances, and the certification requires care. Consult a qualified US-UK cross-border tax adviser before proceeding.
 
-If you have fallen behind on US filings while living abroad, [book a consultation](/book?tier=individual) and we will assess honestly whether the Streamlined Procedures fit your situation and guide you through them. Our guides to [IRS Form 8833](/resources/blog/irs-form-8833-explained) and the [US-UK tax treaty](/resources/blog/us-uk-tax-treaty-explained) provide useful background on the obligations that continue afterwards.
+If you have fallen behind on US filings while living abroad, [email us about your situation](/contact) and we will reply with what needs filing and a written quote. Our guides to [IRS Form 8833](/resources/blog/irs-form-8833-explained) and the [US-UK tax treaty](/resources/blog/us-uk-tax-treaty-explained) provide useful background on the obligations that continue afterwards.
 
 Related: [Streamlined Filing](/services/us-expat-tax/streamlined-filing) · [FBAR filing](/services/us-expat-tax/fbar-filing) · [Streamlined eligibility checker](/resources/calculators/streamlined-eligibility)

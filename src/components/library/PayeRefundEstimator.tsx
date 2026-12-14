@@ -185,10 +185,10 @@ export default function PayeRefundEstimator() {
 
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">
               <Link
-                href="/book"
+                href="/contact"
                 className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-navy px-6 py-4 text-sm font-semibold text-white transition-colors hover:bg-navy-ink"
               >
-                {likelyRefund ? 'Reclaim my overpayment' : 'Review my UK tax position'}
+                {likelyRefund ? 'Request a written quote for my UK return' : 'Tell us about your UK tax return'}
                 <IconArrowRight className="h-4 w-4" />
               </Link>
               <button
