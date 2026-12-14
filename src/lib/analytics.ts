@@ -20,8 +20,16 @@ declare global {
 
 export const GA_ID = process.env.NEXT_PUBLIC_GA_ID ?? '';
 
+/** True only when the visitor has accepted analytics in the cookie banner. */
+export function analyticsAllowed(): boolean {
+  try { return window.localStorage.getItem('usuk-consent-v1') === 'granted'; } catch { return false; }
+}
+
 export function track(event: string, params: Record<string, unknown> = {}) {
   if (typeof window === 'undefined') return;
+  // Without consent nothing is recorded at all, not even queued in the page, so an
+  // event can never be sent later if the visitor changes their mind mid-visit.
+  if (!analyticsAllowed()) return;
   if (typeof window.gtag !== 'function') {
     // Queue into dataLayer if gtag hasn't initialised yet.
     window.dataLayer = window.dataLayer || [];
