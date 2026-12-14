@@ -23,6 +23,8 @@ faqs:
 
 Discovering that you were meant to be filing US tax returns all along, years after moving abroad, is one of the most common and most stressful situations US citizens face overseas. The good news is that the IRS provides a designed route back to compliance for exactly this circumstance, and for those who qualify it avoids the usual late-filing penalties. This guide explains how the Streamlined Foreign Offshore Procedures work.
 
+**Want it prepared for you?** We prepare Streamlined submissions for a fixed fee, by email. See our [Streamlined filing service](/services/us-expat-tax/streamlined-filing), or try the [eligibility checker](/resources/calculators/streamlined-eligibility) first.
+
 ## The short answer
 
 **The IRS Streamlined Foreign Offshore Procedures let US citizens and Green Card holders abroad, whose failure to file was non-wilful, catch up on their US tax obligations without the usual late-filing penalties where the conditions are met.** In general, you file the last three years of tax returns and six years of FBARs, plus a certification explaining that your failure to file was non-wilful. For those who qualify as foreign residents, the failure-to-file, failure-to-pay, and FBAR penalties are not applied. You pay only the tax due plus interest.
