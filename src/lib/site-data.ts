@@ -150,12 +150,12 @@ export const CONSULTATION = {
   currency: 'GBP',
   durationMins: 30,
   durationLabel: '30-minute',
-  ctaLabel: 'Book a consultation',
-  ctaTitle: 'Book a private consultation',
+  ctaLabel: 'Book a paid consultation',
+  ctaTitle: 'Book a paid consultation',
   ctaIntro:
-    'A focused 30-minute consultation with a US–UK specialist for £350. Prefer to ask a quick question first? Email us: general queries are answered free.',
+    'A focused 30-minute paid consultation with a US–UK specialist for £350. For tax return preparation, email us and we reply with a written quote.',
   blurb: 'A dedicated 30-minute private consultation with a cross-border specialist at £350, booked at a time that suits you.',
-  freeEmailLine: 'General questions are answered free by email at hello@usukaccountants.com.',
+  freeEmailLine: 'To have your returns prepared, email hello@usukaccountants.com and we reply with the scope and a fixed fee in writing.',
 } as const;
 
 export interface ConsultationTier {
