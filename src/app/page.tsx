@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { IconArrowRight } from '@/components/ui/icons';
 import { JsonLd } from '@/components/library';
 import { faqSchema, speakableSchema } from '@/lib/schema';
 import { faqs as siteFaqs } from '@/lib/site-data';
@@ -23,7 +24,7 @@ export default function Home() {
               <Eyebrow className="mb-4">What we prepare and file</Eyebrow>
               <h2 className="font-display text-display-md text-ink">Tax returns and compliance, US and UK, under one roof</h2>
               <p className="speakable mt-5 max-w-prose text-lg leading-relaxed text-muted">Most of our clients come to us for the filings themselves. These are the returns and reports we prepare every year, each quoted in writing, case by case, before we start.</p>
-              <ul className="mt-10 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+              <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
                 {[
                   { label: 'US tax returns (Form 1040)', detail: 'Federal and state returns for US citizens and green card holders living in the UK.', href: '/services/us-expat-tax/us-tax-returns' },
                   { label: 'UK Self Assessment', detail: 'HMRC returns for the self-employed, landlords, high earners and people with US income.', href: '/services/uk-accounting/self-assessment' },
@@ -34,10 +35,18 @@ export default function Home() {
                   { label: 'W-8BEN, W-8BEN-E and W-9', detail: 'The right US withholding form, with treaty rates applied where they apply.', href: '/services/us-expat-tax/w-8ben-us-withholding-forms' },
                   { label: 'Late and catch-up US filings', detail: 'Delinquent FBARs and late returns where the Streamlined route does not apply.', href: '/resources/guides/delinquent-fbar' },
                 ].map((s) => (
-                  <li key={s.href} className="border-t border-navy-ink/15 pt-4">
-                    <Link href={s.href} className="group block">
-                      <span className="font-display text-xl text-ink transition-colors group-hover:text-gold-antique">{s.label}</span>
-                      <span className="mt-2 block text-sm leading-relaxed text-muted">{s.detail}</span>
+                  <li key={s.href} className="flex">
+                    <Link
+                      href={s.href}
+                      className="group relative flex w-full flex-col overflow-hidden rounded-card border border-mist bg-porcelain p-6 transition-all duration-300 hover:-translate-y-1 hover:border-gold/70 hover:bg-white hover:shadow-e2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                    >
+                      <span aria-hidden className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-[0.22] bg-gold transition-transform duration-300 group-hover:scale-x-100 motion-reduce:transition-none" />
+                      <span className="font-display text-xl leading-snug text-ink">{s.label}</span>
+                      <span className="mt-3 block text-sm leading-relaxed text-muted">{s.detail}</span>
+                      <span className="mt-auto inline-flex items-center gap-2 pt-5 text-sm font-semibold text-gold-antique">
+                        View service
+                        <IconArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none" />
+                      </span>
                     </Link>
                   </li>
                 ))}
