@@ -347,6 +347,7 @@ export const glossaryTerms: GlossaryTerm[] = [
       'By filing Form 8832, an eligible entity such as a UK limited company can elect to be disregarded for US purposes, so its income flows directly onto the owner return rather than being taxed under the corporate/CFC rules. This can avoid GILTI complexity but creates other consequences — self-employment tax exposure, a deemed liquidation on election, and a 60-month lock-in. It is a powerful but double-edged tool that should be modelled before filing.',
     category: 'Entity & Business',
     related: [
+      { label: 'US LLC filings for UK owners', href: '/services/us-expat-tax/us-llc-uk-owners' },
       { label: 'Form 5471 (glossary)', href: '/resources/glossary/form-5471' },
       { label: 'Check-the-box election for a UK company', href: '/resources/blog/check-the-box-election-uk-limited-company' },
     ],
@@ -572,6 +573,7 @@ export const glossaryTerms: GlossaryTerm[] = [
       'When a taxpayer relies on a treaty to reduce or modify their US tax in specified situations, the position must be disclosed on Form 8833. Not every treaty benefit requires it, but where it does and the form is omitted, a penalty (generally $1,000 for individuals) can apply. Because the saving clause complicates US-citizen treaty claims, Form 8833 frequently appears in cross-border returns taking less-conservative positions.',
     category: 'Cross-Border',
     related: [
+      { label: 'Green card holders in the UK', href: '/who-we-help/green-card-holders-in-uk' },
       { label: 'Is the 25% UK lump sum taxable in the US?', href: '/resources/blog/is-the-25-percent-uk-lump-sum-taxable-in-the-us' },
       { label: 'The US–UK tax treaty explained', href: '/resources/blog/us-uk-tax-treaty-explained' },
       { label: 'US–UK tax treaty (glossary)', href: '/resources/glossary/us-uk-tax-treaty' },
@@ -870,6 +872,7 @@ export const glossaryTerms: GlossaryTerm[] = [
       'Holding a green card makes you a US tax resident regardless of where you live, with the same worldwide-income filing and foreign-account reporting duties as a citizen. Many green card holders living abroad wrongly assume the card immigration lapse ends US tax — it does not; the tax status continues until formally abandoned, which itself can trigger exit-tax considerations. The treaty tie-breaker can sometimes help, but with disclosure consequences.',
     category: 'US Tax',
     related: [
+      { label: 'Green card holders in the UK', href: '/who-we-help/green-card-holders-in-uk' },
       { label: 'Who we help: US citizens in the UK', href: '/who-we-help/us-citizens-in-uk' },
       { label: 'Exit tax (glossary)', href: '/resources/glossary/exit-tax' },
       { label: 'Form 8854 (glossary)', href: '/resources/glossary/form-8854' },
@@ -948,6 +951,7 @@ export const glossaryTerms: GlossaryTerm[] = [
       'Because the US taxes by citizenship, people who acquired US citizenship at birth but never really lived there still owe US tax filing and FBAR/FATCA reporting. Many discover this only when a foreign bank asks for US tax information under FATCA. Routes back into compliance (such as the Streamlined Procedures) and, for some, renunciation with its exit-tax rules, are the typical paths considered.',
     category: 'US Tax',
     related: [
+      { label: 'Accidental Americans in the UK', href: '/who-we-help/accidental-americans' },
       { label: 'Havent filed US taxes living in the UK?', href: '/resources/blog/havent-filed-us-taxes-living-in-uk' },
       { label: 'Streamlined eligibility checker', href: '/resources/calculators/streamlined-eligibility' },
       { label: 'Late and unfiled US tax returns', href: '/services/us-expat-tax/late-unfiled-us-tax-returns' },
@@ -1286,6 +1290,7 @@ export const glossaryTerms: GlossaryTerm[] = [
     long: 'Form 5472 captures transactions between a reporting US corporation and related foreign parties — loans, sales, services, rent and similar. It applies to US corporations that are at least 25% foreign-owned, and to foreign-owned single-member US LLCs, which are treated as reporting corporations for this purpose. For a UK resident who owns a US LLC or corporation, this is a common and easily-missed obligation. Penalties for non-filing are substantial and begin per form.',
     category: 'Reporting',
     related: [
+      { label: 'US LLC filings for UK owners', href: '/services/us-expat-tax/us-llc-uk-owners' },
       { label: 'Who we help: UK citizens in the US', href: '/who-we-help/uk-citizens-in-us' },
       { label: 'Business structuring', href: '/services/cross-border-advisory/business-structuring' },
     ],
@@ -1473,6 +1478,7 @@ export const glossaryTerms: GlossaryTerm[] = [
     long: 'Form 8854 is the expatriation statement filed when a US citizen renounces or a long-term green card holder abandons status. It certifies five years of US tax compliance and establishes whether you are a covered expatriate — the status that triggers the exit tax, a mark-to-market charge treating worldwide assets as sold on the day before expatriation. Failing to file Form 8854 can itself cause covered-expatriate treatment regardless of the other tests.',
     category: 'US Tax',
     related: [
+      { label: 'Final return and Form 8854 service', href: '/services/us-expat-tax/final-us-return-form-8854' },
       { label: 'Exit Tax', href: '/resources/glossary/exit-tax' },
       { label: 'Green Card Holder', href: '/resources/glossary/green-card-holder' },
       { label: 'Exit Tax Estimator', href: '/resources/calculators/exit-tax' },
@@ -1526,6 +1532,7 @@ export const glossaryTerms: GlossaryTerm[] = [
     long: 'A dual-status year arises when US tax residency begins or ends mid-year — commonly the year a Briton moves to the US, or the year an American or long-term resident leaves. The return applies resident rules (worldwide income) to the resident portion and non-resident rules (US-source income) to the rest, and certain elections and restrictions apply. Getting the residency start or end date right drives the whole calculation, and arrival and departure years are among the most error-prone US filings.',
     category: 'US Tax',
     related: [
+      { label: 'US returns for UK residents', href: '/services/us-expat-tax/us-returns-for-uk-residents' },
       { label: 'Substantial Presence Test', href: '/resources/glossary/substantial-presence-test' },
       { label: 'Form 1040-NR', href: '/resources/glossary/form-1040nr' },
       { label: 'Who we help: UK citizens in the US', href: '/who-we-help/uk-citizens-in-us' },
