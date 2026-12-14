@@ -97,4 +97,4 @@ Companies are not always wrong. The point is that the decision can't be made on 
 
 ---
 
-*This article is general information, not personalised advice. Whether a property company helps or hurts depends on your portfolio, leverage, plans, and both tax systems together, and the structure is costly to reverse. [Book a consultation](/book) and we'll model personal versus corporate ownership across the UK and US before you buy.*
+*This article is general information, not personalised advice. Whether a property company helps or hurts depends on your portfolio, leverage, plans, and both tax systems together, and the structure is costly to reverse. Advice on how to hold a property is a [paid consultation](/book). For the returns themselves, [email us](/contact) for a written quote.*

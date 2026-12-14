@@ -81,4 +81,4 @@ One point that surprises people: there is **no direct rollover** between UK and 
 
 ---
 
-*This article is general information, not personalised tax advice. US–UK pension taxation, and the treatment of the 25% lump sum in particular, depends on your specific facts and the positions you're willing to support. [Book a consultation](/book) and we'll walk through your pension situation across both tax systems before you make any irreversible decisions.*
+*This article is general information, not personalised tax advice. US–UK pension taxation, and the treatment of the 25% lump sum in particular, depends on your specific facts and the positions you're willing to support. We report UK pensions on US returns as part of preparing them. [Email us](/contact) for a written quote. Advice before you take benefits is a separate [paid consultation](/book).*

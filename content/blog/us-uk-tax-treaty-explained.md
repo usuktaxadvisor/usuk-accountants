@@ -86,6 +86,6 @@ The treaty rewards precision and punishes assumptions, especially around residen
 
 > This article is general information, not personal tax advice. Treaty outcomes depend heavily on individual facts. Consult a qualified US-UK cross-border adviser for your situation.
 
-Unsure how the treaty applies to your income? [Book a consultation](/book?tier=individual) with our cross-border specialists. If a treaty position is involved, our guide to [IRS Form 8833](/resources/blog/irs-form-8833-explained) explains when disclosure is required.
+Treaty positions are applied on your return as part of preparing it. [Email us](/contact) for a written quote, or book a [paid consultation](/book?tier=individual) if you need advice on your own position. If a treaty position is involved, our guide to [IRS Form 8833](/resources/blog/irs-form-8833-explained) explains when disclosure is required.
 
 Related: [US–UK tax treaty](/services/us-expat-tax/us-uk-tax-treaty) · [Foreign Tax Credit](/services/us-expat-tax/foreign-tax-credit) · [W-8BEN and US withholding forms](/services/us-expat-tax/w-8ben-us-withholding-forms)

@@ -88,4 +88,4 @@ These gaps are where planning earns its keep, and where a generalist on either s
 
 ---
 
-*This article is general information, not personalised advice. Because the UK and US compute property gains differently, in different currencies and with different reliefs, the only way to know your real combined tax is to model both. [Book a consultation](/book) and we'll calculate the UK and US position on your disposal and line up the foreign tax credit correctly.*
+*This article is general information, not personalised advice. Because the UK and US compute property gains differently, in different currencies and with different reliefs, the only way to know your real combined tax is to model both. We prepare the UK and US returns for a property sale together. [Get started by email](/contact) and we will send a written quote.*
