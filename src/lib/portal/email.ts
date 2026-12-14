@@ -94,6 +94,21 @@ export function deliveryReadyHtml(firstName: string, title: string, note: string
   <p>Kind regards,<br/>US UK Accountants</p></div>`;
 }
 
+/** Information-only document (e.g. a filing receipt): nothing to approve. */
+export function deliveryRecordsHtml(firstName: string, title: string, note: string | null, link: string): string {
+  const noteHtml = note ? `<p style="margin:14px 0;padding:12px 14px;background:#f6f7fa;border-radius:10px;font-size:14px">${escapeHtml(note)}</p>` : '';
+  return `<div style="font-family:Georgia,serif;max-width:560px;margin:0 auto;color:#111">
+  <h2 style="font-weight:600">A document has been added to your portal</h2>
+  <p>Dear ${escapeHtml(firstName)},</p>
+  <p>We've placed a document in your client portal for your records:</p>
+  <p style="font-size:17px;font-weight:600;margin:18px 0">${escapeHtml(title)}</p>
+  ${noteHtml}
+  <p>There is nothing to approve. Please sign in to view or download it and keep a copy with your records.</p>
+  <p style="margin:28px 0"><a href="${link}" style="background:#0A1330;color:#fff;padding:12px 22px;border-radius:10px;text-decoration:none">Open your portal</a></p>
+  <p style="font-size:13px;color:#555">For your security the document is only available inside the portal — it is not attached to this email.</p>
+  <p>Kind regards,<br/>US UK Accountants</p></div>`;
+}
+
 export function deliveryResponseHtml(clientName: string, clientRef: string, title: string, decision: 'APPROVED' | 'CHANGES_REQUESTED', comment: string | null): string {
   const verdict = decision === 'APPROVED' ? 'APPROVED' : 'REQUESTED CHANGES';
   const commentHtml = comment ? `<p style="margin:12px 0;padding:12px 14px;background:#f6f7fa;border-radius:10px;white-space:pre-wrap">${escapeHtml(comment)}</p>` : '<p style="color:#555">No comment left.</p>';
