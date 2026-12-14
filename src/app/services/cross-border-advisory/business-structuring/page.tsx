@@ -109,7 +109,7 @@ export default function BusinessStructuring() {
 
       <ProcessSteps
         steps={[
-          { title: 'Book a consultation', description: 'We review your business, ownership and plans.' },
+          { title: 'Send us an enquiry', description: 'Tell us about your business, its ownership and the filings you need.' },
           { title: 'Model the structure', description: 'We test entity options and elections against your numbers.' },
           { title: 'Elect on time', description: 'We make and document the elections before the deadlines bite.' },
           { title: 'Handle both sides', description: 'UK accounts and Corporation Tax plus US Form 5471 and personal return.' },
