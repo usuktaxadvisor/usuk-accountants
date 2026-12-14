@@ -18,11 +18,12 @@ export const metadata: Metadata = {
 const author = { ...authors.find((a) => a.slug === 'sam-h')!, reviewedBy: undefined };
 
 const faqs = [
-  { q: "Does every UK company get the treaty rate?", a: "No. The company must be UK resident for treaty purposes, be the one that derives the income, and meet a limitation on benefits test." },
+  { q: "Does every UK company get the treaty rate?", a: "No. Being incorporated in the UK is not enough. The company must be UK resident under the treaty, be the one that derives and beneficially owns the income, and satisfy one of the limitation on benefits tests in Article 23. Those include an ownership and base erosion test, an active trade or business test, and tests for listed companies and the companies they own." },
+  { q: "What is an active NFFE?", a: "It is the FATCA status most ordinary trading companies use. A company that is not a financial institution is an active NFFE if, for the previous calendar or financial year, less than 50% of its gross income was passive income, such as dividends, interest, rents and royalties, and less than 50% of its assets, measured quarterly and averaged, were assets that produce passive income. A company that fails either test is usually a passive NFFE and must identify any substantial US owners. Other statuses exist, for example for listed companies." },
   { q: "Do we need a US tax number?", a: "For a treaty claim the form needs either a US taxpayer number or your UK tax number, with limited exceptions." },
   { q: "How long is the form valid?", a: "Generally until the end of the third calendar year after the year it is signed. A change in circumstances must be notified to the payer within 30 days." },
-  { q: "Our company is owned by one person. Which form?", a: "It depends on how the company is classified for US purposes. We confirm that first." },
-  { q: "What does it cost?", a: "Quoted in writing. There is no published fee for this form yet." },
+  { q: "Our company is owned by one person. Which form?", a: "The number of shareholders does not decide it. A UK private limited company is treated as a corporation for US tax by default, because its members have limited liability, unless it has filed an election on Form 8832 to be treated differently. A UK public limited company is always a corporation. A company gives Form W-8BEN-E. An individual trading in their own name gives Form W-8BEN. If an election has made the company disregarded, the form is completed for its owner. We confirm the classification first." },
+  { q: "What does it cost?", a: "The fee is fixed and quoted in writing once we have your facts." },
 ];
 
 export default function Page() {
@@ -93,6 +94,9 @@ export default function Page() {
         <ul className="list-disc space-y-2 pl-5">
           <li><a href="https://www.irs.gov/instructions/iw8bene" rel="noopener" target="_blank" className={A}>IRS: Instructions for Form W-8BEN-E (Rev. 10/2021)</a></li>
           <li><a href="https://www.gov.uk/government/publications/usa-tax-treaties" rel="noopener" target="_blank" className={A}>GOV.UK: USA tax treaties</a></li>
+          <li><a href="https://home.treasury.gov/system/files/131/Treaty-UK-7-24-2001.pdf" rel="noopener" target="_blank" className={A}>US Treasury: US-UK income tax convention (2001), Article 23</a></li>
+          <li><a href="https://www.ecfr.gov/current/title-26/chapter-I/subchapter-A/part-1/subject-group-ECFR88a2d1b64bcecd8/section-1.1472-1" rel="noopener" target="_blank" className={A}>26 CFR 1.1472-1: active NFFE definition</a></li>
+          <li><a href="https://www.law.cornell.edu/cfr/text/26/301.7701-3" rel="noopener" target="_blank" className={A}>26 CFR 301.7701-3: classification of foreign entities</a></li>
         </ul>
       </ProseBlock>
 
