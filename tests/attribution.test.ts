@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { channelFor, cleanCampaign, cleanCampaignValue, cleanChannel, cleanPath, getAttribution, recordPageView, resetAttribution } from '../src/lib/attribution';
 import { buildLeadEmail, sanitiseAttribution } from '../src/lib/lead';
+import { softNavigationTarget } from '../src/lib/soft-nav';
 
 const HOST = 'www.usukaccountants.com';
 
@@ -112,5 +113,23 @@ describe('enquiry email', () => {
   it('sanitiseAttribution leaves the enquiry fields untouched', () => {
     const s = sanitiseAttribution({ ...base, landing: '/pricing?x=1', channel: 'direct' });
     expect(s.name).toBe('Test Person'); expect(s.message).toBe('Hello'); expect(s.landing).toBe('/pricing'); expect(s.channel).toBe('direct');
+  });
+});
+
+describe('softNavigationTarget', () => {
+  const here = 'https://www.usukaccountants.com/resources/blog/streamlined-filing-explained';
+  const L = (href: string | null, extra: Partial<{ target: string; download: boolean; rel: string }> = {}) =>
+    softNavigationTarget({ href, target: extra.target ?? null, download: extra.download ?? false, rel: extra.rel ?? null }, here);
+  it('takes ordinary internal page links', () => {
+    expect(L('/services/us-expat-tax/streamlined-filing')).toBe('/services/us-expat-tax/streamlined-filing');
+    expect(L('https://www.usukaccountants.com/contact?enquiry=private-client')).toBe('/contact?enquiry=private-client');
+    expect(L('/pricing#fees')).toBe('/pricing#fees');
+  });
+  it('leaves everything else to the browser', () => {
+    for (const v of [null, '', 'https://www.irs.gov/', 'mailto:hello@usukaccountants.com', 'tel:03330904030', '/portal/login', '/api/lead', '/llms.txt', '/files/guide.pdf', '#section', '/resources/blog/streamlined-filing-explained#faq']) {
+      expect(L(v)).toBeNull();
+    }
+    expect(L('/contact', { target: '_blank' })).toBeNull();
+    expect(L('/contact', { download: true })).toBeNull();
   });
 });
