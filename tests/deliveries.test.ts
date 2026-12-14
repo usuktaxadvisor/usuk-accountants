@@ -68,3 +68,37 @@ describe('labels and categories', () => {
     expect((DELIVERY_CATEGORIES as readonly string[]).includes('Tax return')).toBe(true);
   });
 });
+
+import { isRecordsOnly, awaitsClientFeedback, deliveryStatusLabel, RECORDS_CATEGORY } from '@/lib/portal/deliveries';
+import { deliveryRecordsHtml } from '@/lib/portal/email';
+
+describe('information-only ("For your records") deliveries', () => {
+  it('is offered as a category', () => {
+    expect((DELIVERY_CATEGORIES as readonly string[]).includes(RECORDS_CATEGORY)).toBe(true);
+    expect(isRecordsOnly('For your records')).toBe(true);
+    expect(isRecordsOnly('Tax return')).toBe(false);
+    expect(isRecordsOnly(null)).toBe(false);
+  });
+  it('can never be approved or rejected by the client', () => {
+    expect(canClientRespond('READY_FOR_REVIEW', RECORDS_CATEGORY)).toBe(false);
+    expect(canClientRespond('VIEWED', RECORDS_CATEGORY)).toBe(false);
+    expect(canClientRespond('READY_FOR_REVIEW', 'Tax return')).toBe(true);
+    expect(canClientRespond('READY_FOR_REVIEW')).toBe(true);
+  });
+  it('is never counted as awaiting client feedback', () => {
+    expect(awaitsClientFeedback({ status: 'READY_FOR_REVIEW', category: RECORDS_CATEGORY })).toBe(false);
+    expect(awaitsClientFeedback({ status: 'VIEWED', category: 'Tax return' })).toBe(true);
+    expect(awaitsClientFeedback({ status: 'APPROVED', category: 'Tax return' })).toBe(false);
+  });
+  it('is labelled For your records, except once withdrawn', () => {
+    expect(deliveryStatusLabel('READY_FOR_REVIEW', RECORDS_CATEGORY)).toBe('For your records');
+    expect(deliveryStatusLabel('WITHDRAWN', RECORDS_CATEGORY)).toBe(DELIVERY_STATUS_LABEL.WITHDRAWN);
+    expect(deliveryStatusLabel('READY_FOR_REVIEW', 'Tax return')).toBe(DELIVERY_STATUS_LABEL.READY_FOR_REVIEW);
+  });
+  it('emails the client without asking for a review', () => {
+    const html = deliveryRecordsHtml('Tim', 'Receipt <x>', null, 'https://example.test/portal');
+    expect(html).toContain('nothing to approve');
+    expect(html).not.toContain('ready for your review');
+    expect(html).toContain('Receipt &lt;x&gt;');
+  });
+});
