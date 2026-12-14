@@ -55,3 +55,32 @@ describe('Delinquent FBAR estimator routing', () => {
     expect(fbarRoute('no', 'unsure')).toBe('specialist');
   });
 });
+
+describe('catch-up routing invariants across every answer combination', () => {
+  const tri = [true, false, null] as const;
+  it('never shows a Streamlined route when a gate fails', () => {
+    for (const usPerson of tri) for (const contacted of tri) for (const willfulConcern of tri) for (const metNonResidency of tri) {
+      const o = streamlinedOutcome({ usPerson, contacted, willfulConcern, metNonResidency });
+      if (usPerson === false) expect(o.kind).toBe('not-us-person');
+      if (usPerson !== false && contacted === true) expect(o.kind).toBe('contacted');
+      if (usPerson !== false && contacted !== true && willfulConcern === true) expect(o.kind).toBe('willful');
+      if (o.kind === 'sfop') {
+        expect(usPerson).not.toBe(false);
+        expect(contacted).not.toBe(true);
+        expect(willfulConcern).not.toBe(true);
+        expect(metNonResidency).toBe(true);
+      }
+      if (o.kind === 'sdop') expect(metNonResidency).not.toBe(true);
+    }
+  });
+  it('never routes a possibly willful or unsure case to self-filing', () => {
+    for (const income of ['yes', 'no', null] as const) for (const willful of ['non-willful', 'unsure', 'willful', null] as const) {
+      const r = fbarRoute(income, willful);
+      if (income === null) expect(r).toBeNull();
+      if (income === 'yes') expect(r).toBe('late-fbar-reasonable-cause');
+      if (income === 'no' && willful === null) expect(r).toBeNull();
+      if (income === 'no' && (willful === 'unsure' || willful === 'willful')) expect(r).toBe('specialist');
+      if (income === 'no' && willful === 'non-willful') expect(r).toBe('streamlined');
+    }
+  });
+});
