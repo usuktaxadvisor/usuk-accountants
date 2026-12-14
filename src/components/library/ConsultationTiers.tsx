@@ -3,8 +3,8 @@ import { CONSULTATION_TIERS } from '@/lib/site-data';
 import { IconCheck } from '@/components/ui/icons';
 
 /**
- * Renders the three consultation products as premium cards. The middle
- * (business) tier is visually featured as the value anchor. The private tier
+ * Renders the three consultation products as navy cards. The middle
+ * (business) tier is raised slightly and carries the badge. The private tier
  * is deliberately unpriced and routes to a confidential enquiry, not a booking.
  */
 export function ConsultationTiers({ heading = true }: { heading?: boolean }) {
@@ -29,9 +29,8 @@ export function ConsultationTiers({ heading = true }: { heading?: boolean }) {
             key={tier.id}
             className={[
               'flex min-w-0 flex-col rounded-card border p-6 sm:p-7',
-              tier.featured
-                ? 'border-gold bg-navy-ink text-white shadow-xl lg:-mt-3 lg:mb-3'
-                : 'border-mist bg-white',
+              'border-gold bg-navy-ink text-white shadow-xl',
+              tier.featured ? 'lg:-mt-3 lg:mb-3' : '',
             ].join(' ')}
           >
             {tier.featured && (
@@ -40,38 +39,38 @@ export function ConsultationTiers({ heading = true }: { heading?: boolean }) {
               </span>
             )}
 
-            <h3 className={`font-display text-xl font-semibold ${tier.featured ? 'text-white' : 'text-ink'}`}>
+            <h3 className={`font-display text-xl font-semibold text-white`}>
               {tier.name}
             </h3>
 
             <div className="mt-4 flex items-baseline gap-2">
-              <span className={`font-display text-3xl font-semibold ${tier.featured ? 'text-gold-champagne' : 'text-navy'}`}>
+              <span className={`font-display text-3xl font-semibold text-gold-champagne`}>
                 {tier.price}
               </span>
-              <span className={`text-sm ${tier.featured ? 'text-softwhite/70' : 'text-muted'}`}>
+              <span className={`text-sm text-softwhite/70`}>
                 {tier.durationLabel}
               </span>
             </div>
 
             {tier.credited ? (
-              <p className={`mt-1 text-xs ${tier.featured ? 'text-softwhite/60' : 'text-muted'}`}>
+              <p className={`mt-1 text-xs text-softwhite/60`}>
                 Booked and paid securely online
               </p>
             ) : (
-              <p className={`mt-1 text-xs ${tier.featured ? 'text-softwhite/60' : 'text-muted'}`}>
+              <p className={`mt-1 text-xs text-softwhite/60`}>
                 Confidential · quoted to scope
               </p>
             )}
 
-            <p className={`mt-4 text-sm leading-relaxed ${tier.featured ? 'text-softwhite/85' : 'text-muted'}`}>
+            <p className={`mt-4 text-sm leading-relaxed text-softwhite/85`}>
               {tier.tagline}
             </p>
 
             <ul className="mt-5 space-y-2.5">
               {tier.idealFor.map((item) => (
                 <li key={item} className="flex items-start gap-2.5 text-sm">
-                  <IconCheck className={`mt-0.5 h-4 w-4 shrink-0 ${tier.featured ? 'text-gold' : 'text-gold-antique'}`} />
-                  <span className={tier.featured ? 'text-softwhite/90' : 'text-ink'}>{item}</span>
+                  <IconCheck className={`mt-0.5 h-4 w-4 shrink-0 text-gold`} />
+                  <span className="text-softwhite/90">{item}</span>
                 </li>
               ))}
             </ul>
@@ -81,9 +80,7 @@ export function ConsultationTiers({ heading = true }: { heading?: boolean }) {
                 href={tier.bookHref}
                 className={[
                   'inline-flex w-full items-center justify-center rounded-full px-3 py-3 text-center text-sm font-semibold transition xl:px-5',
-                  tier.featured
-                    ? 'bg-gold text-navy-ink hover:bg-gold-champagne'
-                    : 'border border-navy text-navy hover:bg-navy hover:text-white',
+                  'bg-gold text-navy-ink hover:bg-gold-champagne',
                 ].join(' ')}
               >
                 {tier.ctaLabel}
