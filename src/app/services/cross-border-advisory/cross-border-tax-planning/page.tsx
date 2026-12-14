@@ -109,7 +109,7 @@ export default function CrossBorderTaxPlanning() {
 
       <ProcessSteps
         steps={[
-          { title: 'Book a consultation', description: 'We review your income mix and the decisions ahead.' },
+          { title: 'Tell us about your situation', description: 'Email us your income sources in both countries and the years involved.' },
           { title: 'Model the options', description: 'We test relief combinations and timing against your numbers.' },
           { title: 'Written plan', description: 'A clear position with the reasoning, risks and reporting set out.' },
           { title: 'Carry it through', description: 'We align the plan with your actual US and UK filings.' },
