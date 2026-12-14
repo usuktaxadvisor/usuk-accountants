@@ -125,9 +125,9 @@ export default function LateFilingPenaltyEstimator() {
               <Link href="/resources/blog/delinquent-fbar-vs-streamlined-filing" className="font-semibold text-navy underline-offset-4 hover:text-gold hover:underline">Delinquent FBAR vs Streamlined</Link>
             </div>
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-              <Link href="/book"
+              <Link href="/contact"
                 className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-navy px-6 py-4 text-sm font-semibold text-white transition-colors hover:bg-navy-ink">
-                Discuss reducing my penalties
+                Get help with my late returns
                 <IconArrowRight className="h-4 w-4" />
               </Link>
               <button onClick={() => { setShow(false); setTax(''); setMonths(''); }}

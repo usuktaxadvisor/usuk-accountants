@@ -17,8 +17,8 @@ export function ConsultationTiers({ heading = true }: { heading?: boolean }) {
             Choose the right conversation
           </h2>
           <p className="mt-4 text-muted">
-            Every consultation is a private, prepared session with a specialist. Prefer to ask a quick question
-            first? General queries are answered free by email.
+            Every consultation is a paid, private, prepared session with a specialist. For tax return preparation you
+            do not need one: email us and we reply with a written quote.
           </p>
         </div>
       )}

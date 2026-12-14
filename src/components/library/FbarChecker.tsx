@@ -217,10 +217,10 @@ export default function FbarChecker() {
 
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
             <Link
-              href="/book"
+              href="/contact"
               className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-navy px-6 py-4 text-sm font-semibold text-white transition-colors hover:bg-navy-ink"
             >
-              Book a consultation
+              Get help with your FBAR
               <IconArrowRight className="h-4 w-4" />
             </Link>
             <button

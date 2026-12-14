@@ -173,13 +173,13 @@ export function Calculator() {
               ) : (
                 <div className="rounded-lg border border-gold/40 bg-gold/10 p-4">
                   <p className="flex items-center gap-2 text-sm font-medium text-gold-champagne">
-                    <IconCheck className="h-4 w-4" /> On its way. Want it reviewed live?
+                    <IconCheck className="h-4 w-4" /> On its way. Want the returns prepared for you?
                   </p>
                   <Link
-                    href="/book"
+                    href="/contact"
                     className="btn-gold mt-3 inline-flex items-center gap-2 rounded-md px-5 py-2.5 text-sm font-semibold"
                   >
-                    Book a consultation <IconArrowRight className="h-4 w-4" />
+                    Request a written quote <IconArrowRight className="h-4 w-4" />
                   </Link>
                 </div>
               )}
