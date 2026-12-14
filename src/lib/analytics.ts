@@ -4,6 +4,8 @@
  * before gtag loads — calls are no-ops until GA is ready.
  */
 
+import { getAttribution, type Attribution } from '@/lib/attribution';
+
 type GtagArgs =
   | ['event', string, Record<string, unknown>?]
   | ['config', string, Record<string, unknown>?]
@@ -53,8 +55,15 @@ export const analytics = {
       currency: 'GBP',
     }),
 
-  contactSubmitted: (situation?: string, source?: string) =>
-    track('generate_lead', { lead_type: 'contact', situation, source, value: 1, currency: 'GBP' }),
+  // Attribution values are page paths and a fixed channel name only. No name, email,
+  // phone number or message text is ever passed to analytics.
+  contactSubmitted: (situation?: string, source?: string, attr?: Attribution) =>
+    track('generate_lead', {
+      lead_type: 'contact', situation, source, value: 1, currency: 'GBP',
+      landing_page: attr?.landing ?? 'unknown',
+      previous_page: attr?.previous ?? 'unknown',
+      traffic_channel: attr?.channel ?? 'unknown',
+    }),
 
   leadCaptured: (source: string) =>
     track('generate_lead', { lead_type: 'lead_magnet', source }),
@@ -87,10 +96,11 @@ export async function submitLead(payload: {
 }): Promise<{ ok: boolean; error?: string }> {
   try {
     const page = typeof window !== 'undefined' ? window.location.pathname.slice(0, 200) : undefined;
+    const attr = typeof window !== 'undefined' ? getAttribution() : {};
     const res = await fetch('/api/lead', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ ...payload, page }),
+      body: JSON.stringify({ ...payload, page, landing: attr.landing, previous: attr.previous, channel: attr.channel, campaign: attr.campaign }),
     });
     const data = await res.json().catch(() => ({ ok: false }));
 
@@ -99,7 +109,7 @@ export async function submitLead(payload: {
         const tier = payload.source?.includes('business') ? 'business' : 'individual';
         analytics.bookingCompleted(payload.situation, tier);
       }
-      else if (payload.type === 'contact') analytics.contactSubmitted(payload.situation, payload.source);
+      else if (payload.type === 'contact') analytics.contactSubmitted(payload.situation, payload.source, attr);
       else if (payload.type === 'lead') analytics.leadCaptured(payload.source ?? 'unknown');
       else if (payload.type === 'newsletter') analytics.newsletterSubscribed(payload.source ?? 'footer');
     }

@@ -16,6 +16,27 @@ export interface LeadPayload {
   source?: string;
   /** Path of the page the enquiry was sent from, e.g. /services/us-expat-tax/fbar-filing */
   page?: string;
+  /** Attribution, all optional and re-validated on the server. See src/lib/attribution.ts. */
+  landing?: string;
+  previous?: string;
+  channel?: string;
+  campaign?: string;
+}
+
+import { channelLabel, cleanCampaignValue, cleanChannel, cleanPath } from '@/lib/attribution';
+
+/**
+ * Keeps only well-formed attribution values. A bad value is dropped, never a reason
+ * to reject the enquiry: delivery of the message always comes first.
+ */
+export function sanitiseAttribution(body: LeadPayload): LeadPayload {
+  return {
+    ...body,
+    landing: cleanPath(body.landing),
+    previous: cleanPath(body.previous),
+    channel: cleanChannel(body.channel),
+    campaign: cleanCampaignValue(body.campaign),
+  };
 }
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -56,6 +77,21 @@ export function buildLeadEmail(body: LeadPayload): { subject: string; html: stri
     .map((k) => [k, body[k]] as const)
     .filter(([, v]) => v != null && String(v).trim() !== '');
 
+  // Where the enquiry came from. Shown for real enquiries only, and "Not known" is said plainly.
+  const showAttribution = body.type === 'contact' || body.type === 'booking';
+  const safe = sanitiseAttribution(body);
+  const attribution: [string, string][] = showAttribution
+    ? [
+        ['Landing page', safe.landing ?? 'Not known'],
+        ['Page before the form', safe.previous ?? 'Not known'],
+        ['Traffic source', channelLabel(cleanChannel(safe.channel))],
+        ...(safe.campaign ? [['Campaign', safe.campaign] as [string, string]] : []),
+      ]
+    : [];
+  const attributionRows = attribution
+    .map(([k, v]) => `<tr><td style="padding:4px 12px 4px 0;color:#5A6276;vertical-align:top;white-space:nowrap">${escapeHtml(k)}</td><td style="padding:4px 0;font-weight:600">${escapeHtml(v)}</td></tr>`)
+    .join('');
+
   const rows = fields
     .map(([k, v]) => `<tr><td style="padding:4px 12px 4px 0;color:#5A6276;vertical-align:top;white-space:nowrap">${escapeHtml(LABELS[k])}</td><td style="padding:4px 0;font-weight:600;white-space:pre-wrap">${escapeHtml(String(v))}</td></tr>`)
     .join('');
@@ -64,7 +100,7 @@ export function buildLeadEmail(body: LeadPayload): { subject: string; html: stri
   const html = `
     <div style="font-family:system-ui,sans-serif;max-width:560px">
       <h2 style="font-family:Georgia,serif;color:#0A1330">New ${escapeHtml(body.type)} submission</h2>
-      <table style="border-collapse:collapse;font-size:14px">${rows}</table>
+      <table style="border-collapse:collapse;font-size:14px">${rows}${attributionRows}</table>
       <p style="color:#5A6276;font-size:12px;margin-top:24px">Sent from usukaccountants.com</p>
     </div>`;
   // Plain-text part, one field per line, so the enquiry reads cleanly in previews and plain-text clients.
@@ -72,6 +108,7 @@ export function buildLeadEmail(body: LeadPayload): { subject: string; html: stri
     `New ${body.type} submission`,
     '',
     ...fields.map(([k, v]) => `${LABELS[k]}: ${String(v)}`),
+    ...attribution.map(([k, v]) => `${k}: ${v}`),
     '',
     'Sent from usukaccountants.com',
   ].join('\n');
