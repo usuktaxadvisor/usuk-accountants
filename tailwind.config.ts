@@ -14,7 +14,7 @@ const config: Config = {
         gold: {
           DEFAULT: '#C9A84C',
           champagne: '#E2CE92',
-          antique: '#A8893A',
+          antique: '#836820', // darkened from #A8893A so gold text meets WCAG AA (4.5:1) on white, porcelain and tint
           tint: '#F6EFD9',
         },
         porcelain: '#F7F8FB',
