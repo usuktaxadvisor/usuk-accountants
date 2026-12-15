@@ -27,11 +27,11 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
   const docMap = new Map(docsByClient.map(r => [r.clientId, Number(r.n)]));
   const rows: ClientRow[] = clientRows.map(c => ({
     id: c.id, ref: c.clientRef, name: c.displayName, archived: !!c.archivedAt,
-    open: count(c.id, 'REQUESTED'), review: count(c.id, 'UPLOADED'), docs: docMap.get(c.id) ?? 0,
+    open: count(c.id, 'REQUESTED') + count(c.id, 'PARTIAL'), review: count(c.id, 'UPLOADED'), docs: docMap.get(c.id) ?? 0,
   }));
   const active = allClients.filter(c => !c.archivedAt);
   const totalReview = reqCounts.filter(r => r.status === 'UPLOADED').reduce((a, r) => a + Number(r.n), 0);
-  const totalOpen = reqCounts.filter(r => r.status === 'REQUESTED' && active.some(c => c.id === r.clientId)).reduce((a, r) => a + Number(r.n), 0);
+  const totalOpen = reqCounts.filter(r => (r.status === 'REQUESTED' || r.status === 'PARTIAL') && active.some(c => c.id === r.clientId)).reduce((a, r) => a + Number(r.n), 0);
 
   return (
     <div>

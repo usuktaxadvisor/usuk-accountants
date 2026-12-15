@@ -1,9 +1,10 @@
-import { FileMark, StatusPill, fileSize, shortDate, type RequestStatus } from './ui';
+import { FileMark, StatusPill, dateTime, fileSize, shortDate, type RequestStatus } from './ui';
 
 export type RequestFile = { id: string; name: string; sizeBytes: number; createdAt: Date };
 export type RequestItem = {
   id: string; title: string; description: string | null; status: RequestStatus;
   requestedAt: Date; deadline?: Date | null; files: RequestFile[];
+  staffFeedback?: string | null; clientNote?: string | null; clientNoteAt?: Date | null; lastNotifiedAt?: Date | null;
 };
 
 /**
@@ -28,7 +29,7 @@ export default function RequestCard({ item, audience, fileHref, actions, collaps
         {fileHref
           ? <a href={fileHref(f.id)} target="_blank" rel="noopener" className="block truncate text-sm text-navy-ink underline decoration-mist underline-offset-4 hover:decoration-gold">{f.name}</a>
           : <p className="truncate text-sm text-ink">{f.name}</p>}
-        <p className="text-[11px] text-muted">{shortDate(f.createdAt)} · {fileSize(f.sizeBytes)}</p>
+        <p className="text-[11px] text-muted">Uploaded {dateTime(f.createdAt)} · {fileSize(f.sizeBytes)}</p>
       </div>
     </li>
   );
@@ -47,6 +48,18 @@ export default function RequestCard({ item, audience, fileHref, actions, collaps
         </div>
         <StatusPill status={item.status} audience={audience} />
       </div>
+      {item.staffFeedback ? (
+        <div className="mx-5 mb-3 rounded-md border-l-2 border-gold bg-gold-tint/60 px-3 py-2 text-sm leading-relaxed text-ink">
+          <span className="block text-[11px] font-semibold text-gold-antique">{audience === 'client' ? 'Note from our team' : 'Feedback shown to the client'}</span>
+          {item.staffFeedback}
+        </div>
+      ) : null}
+      {item.clientNote ? (
+        <div className="mx-5 mb-3 rounded-md border border-navy/10 bg-navy/[0.03] px-3 py-2 text-sm leading-relaxed text-ink">
+          <span className="block text-[11px] font-semibold text-navy">{audience === 'client' ? 'Your note to us' : 'Client says this is unavailable'}{item.clientNoteAt ? ` · ${dateTime(item.clientNoteAt)}` : ''}</span>
+          {item.clientNote}
+        </div>
+      ) : null}
       {item.files.length ? (
         <div className="border-t border-mist px-5">
           <ul className="divide-y divide-mist/70">{first.map(fileRow)}</ul>

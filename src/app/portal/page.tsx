@@ -1,5 +1,5 @@
 import { redirect } from 'next/navigation';
-import { eq, desc } from 'drizzle-orm';
+import { eq, desc, asc } from 'drizzle-orm';
 import { portalSession, signOut } from '@/lib/portal/auth';
 import { db, tables } from '@/lib/portal/db';
 import UploadButton from '@/components/portal/UploadButton';
@@ -11,11 +11,15 @@ import { SIG_ACTION_LABEL, SIG_STATUS_LABEL, isOpen, signerIsComplete, signerMay
 import RequestCard from '@/components/portal/classic/RequestCard';
 import { EmptyNote, PageTitle, Pill, SectionTitle, btn, fileSize, shortDate } from '@/components/portal/classic/ui';
 import { nestFiles } from '@/lib/portal/request-view';
+import { DONE, OUTSTANDING, WITH_TEAM, progress } from '@/lib/portal/request-checklist';
+import SubmitButton from '@/components/portal/SubmitButton';
+import { clientNoteAction } from './request-actions';
 
 export const dynamic = 'force-dynamic';
 
 
-export default async function Dashboard() {
+export default async function Dashboard({ searchParams }: { searchParams: Promise<{ note?: string }> }) {
+  const { note } = await searchParams;
   const session = await portalSession();
   if (!session) redirect('/portal/login');
   if (session.role !== 'CLIENT') redirect('/portal/admin');
@@ -27,9 +31,7 @@ export default async function Dashboard() {
   const requests = await db.select()
     .from(tables.documentRequests)
     .where(eq(tables.documentRequests.clientId, session.clientId))
-    .orderBy(desc(tables.documentRequests.requestedAt));
-
-  const open = requests.filter(r => r.status === 'REQUESTED');
+    .orderBy(desc(tables.documentRequests.requestedAt), asc(tables.documentRequests.sortOrder));
 
   const deliveries = (await listDeliveriesForClient(session.clientId)).filter(d => canClientAccess(d.status));
   const awaiting = deliveries.filter(d => canClientRespond(d.status, d.category));
@@ -69,11 +71,11 @@ export default async function Dashboard() {
   }
 
   const items = nestFiles(requests, docs);
-  const needed = items.filter(i => i.status === 'REQUESTED' || i.status === 'UNDER_REVIEW');
-  const withUs = items.filter(i => i.status === 'UPLOADED' || i.status === 'RECEIVED');
-  const complete = items.filter(i => i.status === 'COMPLETED');
-  const receivedCount = items.length - open.length;
-  const pct = items.length ? Math.round((receivedCount / items.length) * 100) : 0;
+  const needed = items.filter(i => OUTSTANDING.includes(i.status));
+  const withUs = items.filter(i => WITH_TEAM.includes(i.status));
+  const complete = items.filter(i => DONE.includes(i.status));
+  const open = needed;
+  const prog = progress(items.map(i => i.status));
   const reviewsDue = mayApprove ? awaiting.length : 0;
   const actionCount = open.length + reviewsDue + sigOpen.length;
   const firstName = client ? client.displayName.split(' ')[0] : '';
@@ -88,14 +90,20 @@ export default async function Dashboard() {
         <form action={doLogout}><button className={btn.secondary}>Log out</button></form>
       </PageTitle>
 
+      {note ? (
+        <p role={note === 'saved' ? 'status' : 'alert'} className={`mt-6 rounded-md border px-4 py-2.5 text-sm ${note === 'saved' ? 'border-[#2F5D46]/25 bg-[#2F5D46]/[0.06] text-[#2F5D46]' : 'border-red-200 bg-red-50 text-red-700'}`}>
+          {note === 'saved' ? 'Thank you. Your note has been sent to our team, who will review it and let you know if anything else is needed.' : 'Your note could not be saved. Please try again.'}
+        </p>
+      ) : null}
+
       {items.length ? (
         <div className="mt-8 rounded-md border border-mist bg-white px-6 py-5">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <p className="text-sm text-ink"><span className="font-brand text-2xl text-navy-ink">{receivedCount}</span> of {items.length} requested documents received</p>
-            <p className="text-xs text-muted">{complete.length} checked and complete</p>
+            <p className="text-sm text-ink">Document progress: <span className="font-brand text-2xl text-navy-ink">{prog.completed}</span> of {prog.total} requirements completed</p>
+            <p className="text-xs text-muted">{open.length} still needed · {withUs.length} with our team</p>
           </div>
-          <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-mist" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="Documents received">
-            <div className="h-full rounded-full bg-gradient-to-r from-gold-antique to-gold" style={{ width: `${pct}%` }} />
+          <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-mist" role="progressbar" aria-valuenow={prog.pct} aria-valuemin={0} aria-valuemax={100} aria-label="Document progress">
+            <div className="h-full rounded-full bg-gradient-to-r from-gold-antique to-gold" style={{ width: `${prog.pct}%` }} />
           </div>
         </div>
       ) : null}
@@ -169,11 +177,26 @@ export default async function Dashboard() {
           note={needed.length ? 'Upload each item against its request. You can select several files at once.' : undefined} />
         <div className="mt-4 grid items-start gap-3 lg:grid-cols-2">
           {needed.length === 0 ? <EmptyNote>{items.length ? 'Thank you. We have everything we asked for so far.' : 'No document requests yet. When our team needs something from you, it will appear here.'}</EmptyNote> : needed.map(i => (
-            <RequestCard key={i.id} item={i} audience="client" fileHref={fileHref}
-              actions={<div className="flex w-full flex-wrap items-center justify-between gap-2">
-                <span className="text-xs text-muted">{i.status === 'UNDER_REVIEW' ? 'We have your upload and may need a little more. Add anything extra here.' : 'PDF, photos, Word or Excel, up to 25 MB each.'}</span>
-                <UploadButton requestId={i.id} />
-              </div>} />
+            <div key={i.id} id={`r-${i.id}`} className="scroll-mt-24">
+              <RequestCard item={i} audience="client" fileHref={fileHref}
+                actions={<>
+                  <div className="flex w-full flex-wrap items-center justify-between gap-2">
+                    <span className="text-xs text-muted">{i.status === 'UNDER_REVIEW' ? 'We need a little more for this item. Please see the note above and add anything extra here.' : i.status === 'PARTIAL' ? 'We have part of this. Please add the rest here.' : 'PDF, photos, Word or Excel, up to 25 MB each. You can select several files at once.'}</span>
+                    <UploadButton requestId={i.id} />
+                  </div>
+                  <details className="w-full">
+                    <summary className="cursor-pointer text-xs font-semibold text-navy-ink underline decoration-dotted underline-offset-2">{i.clientNote ? 'Update your note about this document' : 'Can’t provide this document?'}</summary>
+                    <form action={clientNoteAction} className="mt-2 space-y-2">
+                      <input type="hidden" name="requestId" value={i.id} />
+                      <label className="sr-only" htmlFor={`cn-${i.id}`}>Why is this document unavailable?</label>
+                      <textarea id={`cn-${i.id}`} name="note" required maxLength={1000} rows={2} defaultValue={i.clientNote ?? ''}
+                        placeholder="Tell us why it is unavailable, e.g. I never had an account with this bank. Our team will review your note."
+                        className="w-full rounded-md border border-mist bg-white px-3 py-2 text-sm text-ink" />
+                      <SubmitButton className={btn.small} pendingText="Sending…">Send note to our team</SubmitButton>
+                    </form>
+                  </details>
+                </>} />
+            </div>
           ))}
         </div>
       </section>
@@ -194,7 +217,7 @@ export default async function Dashboard() {
         <section className="mt-12">
           <details className="group">
             <summary className="cursor-pointer list-none marker:hidden">
-              <SectionTitle title="Completed" count={complete.length + sigDone.length}>
+              <SectionTitle title="Completed or not needed" count={complete.length + sigDone.length}>
                 <span className="text-xs font-semibold text-navy-ink"><span className="group-open:hidden">Show</span><span className="hidden group-open:inline">Hide</span></span>
               </SectionTitle>
             </summary>

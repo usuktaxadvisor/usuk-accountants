@@ -34,7 +34,7 @@ export default async function EngagementsSection({ params, searchParams }: { par
   // Dates already set elsewhere in the portal, shown here automatically.
   const reqDates = await db.select({ id: tables.documentRequests.id, title: tables.documentRequests.title, deadline: tables.documentRequests.deadline })
     .from(tables.documentRequests)
-    .where(and(eq(tables.documentRequests.clientId, id), inArray(tables.documentRequests.status, ['REQUESTED', 'UNDER_REVIEW']), isNotNull(tables.documentRequests.deadline)));
+    .where(and(eq(tables.documentRequests.clientId, id), inArray(tables.documentRequests.status, ['REQUESTED', 'PARTIAL', 'UNDER_REVIEW']), isNotNull(tables.documentRequests.deadline)));
   const sigDates = await db.select({ id: tables.signatureRequests.id, title: tables.signatureRequests.title, dueAt: tables.signatureRequests.dueAt })
     .from(tables.signatureRequests)
     .where(and(eq(tables.signatureRequests.clientId, id), inArray(tables.signatureRequests.status, ['AWAITING_CLIENT', 'VIEWED', 'PARTIALLY_SIGNED']), isNotNull(tables.signatureRequests.dueAt)));

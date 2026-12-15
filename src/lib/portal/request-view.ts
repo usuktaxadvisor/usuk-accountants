@@ -4,7 +4,7 @@ import { audit } from './audit';
 import type { RequestItem } from '@/components/portal/classic/RequestCard';
 import type { RequestStatus } from '@/components/portal/classic/ui';
 
-export const REQUEST_STATUSES: RequestStatus[] = ['REQUESTED', 'UPLOADED', 'RECEIVED', 'UNDER_REVIEW', 'COMPLETED'];
+export const REQUEST_STATUSES: RequestStatus[] = ['REQUESTED', 'PARTIAL', 'UPLOADED', 'RECEIVED', 'UNDER_REVIEW', 'COMPLETED', 'NOT_APPLICABLE'];
 
 /** Groups uploads under the request they answer. Drive ids never leave the server. */
 export function nestFiles(
@@ -14,6 +14,8 @@ export function nestFiles(
   return requests.map(r => ({
     id: r.id, title: r.title, description: r.description, status: r.status as RequestStatus,
     requestedAt: r.requestedAt, deadline: r.deadline,
+    staffFeedback: r.staffFeedback ?? null, clientNote: r.clientNote ?? null, clientNoteAt: r.clientNoteAt ?? null,
+    lastNotifiedAt: r.lastNotifiedAt ?? null,
     files: docs.filter(d => d.requestId === r.id)
       .sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime())
       .map(d => ({ id: d.id, name: d.originalName, sizeBytes: d.sizeBytes, createdAt: d.createdAt })),
@@ -22,7 +24,7 @@ export function nestFiles(
 
 export async function requestItemsForClient(clientId: string): Promise<RequestItem[]> {
   const requests = await db.select().from(tables.documentRequests)
-    .where(eq(tables.documentRequests.clientId, clientId)).orderBy(desc(tables.documentRequests.requestedAt));
+    .where(eq(tables.documentRequests.clientId, clientId)).orderBy(desc(tables.documentRequests.requestedAt), asc(tables.documentRequests.sortOrder));
   const docs = await db.select().from(tables.documents).where(eq(tables.documents.clientId, clientId));
   return nestFiles(requests, docs);
 }
@@ -51,15 +53,18 @@ export async function reviewQueue(statuses: RequestStatus[]) {
  * forged request id can never touch another client's record. Audited; the
  * client is not emailed (status changes are internal housekeeping).
  */
-export async function setRequestStatus(staffUid: string, clientId: string, requestId: string, status: string, via: string) {
+export async function setRequestStatus(staffUid: string, clientId: string, requestId: string, status: string, via: string, feedback?: string | null) {
   if (!REQUEST_STATUSES.includes(status as RequestStatus)) return false;
   const [owned] = await db.select({ id: tables.documentRequests.id }).from(tables.documentRequests)
     .where(and(eq(tables.documentRequests.id, requestId), eq(tables.documentRequests.clientId, clientId))).limit(1);
   if (!owned) return false;
+  const done = status === 'COMPLETED' || status === 'NOT_APPLICABLE';
+  // feedback: undefined leaves it unchanged; '' clears it; text replaces it. It is shown to the client.
+  const fb = feedback === undefined ? {} : { staffFeedback: feedback ? feedback.slice(0, 1000) : null };
   await db.update(tables.documentRequests)
-    .set({ status: status as RequestStatus, updatedAt: new Date(), completedAt: status === 'COMPLETED' ? new Date() : null })
+    .set({ status: status as RequestStatus, updatedAt: new Date(), completedAt: done ? new Date() : null, ...fb })
     .where(eq(tables.documentRequests.id, requestId));
-  await audit(staffUid, 'STATUS_CHANGE', { targetType: 'request', targetId: requestId, meta: { status, via } });
+  await audit(staffUid, 'STATUS_CHANGE', { targetType: 'request', targetId: requestId, meta: { status, via, feedbackChanged: feedback !== undefined } });
   return true;
 }
 

@@ -3,7 +3,7 @@ import { sql } from 'drizzle-orm';
 
 export const roleEnum = pgEnum('role', ['CLIENT', 'STAFF', 'ADMIN']);
 export const userStatusEnum = pgEnum('user_status', ['INVITED', 'ACTIVE', 'SUSPENDED', 'DEACTIVATED']);
-export const requestStatusEnum = pgEnum('request_status', ['REQUESTED', 'UPLOADED', 'RECEIVED', 'UNDER_REVIEW', 'COMPLETED']);
+export const requestStatusEnum = pgEnum('request_status', ['REQUESTED', 'UPLOADED', 'RECEIVED', 'UNDER_REVIEW', 'COMPLETED', 'PARTIAL', 'NOT_APPLICABLE']);
 // Staff → client direction. Kept separate from request_status so the two directions can never be confused.
 export const deliveryStatusEnum = pgEnum('delivery_status', ['READY_FOR_REVIEW', 'VIEWED', 'APPROVED', 'CHANGES_REQUESTED', 'WITHDRAWN']);
 export const deliveryDecisionEnum = pgEnum('delivery_decision', ['APPROVED', 'CHANGES_REQUESTED']);
@@ -86,6 +86,70 @@ export const documentRequests = pgTable('document_requests', {
   status: requestStatusEnum('status').notNull().default('REQUESTED'),
   requestedAt: timestamp('requested_at', { withTimezone: true }).notNull().defaultNow(),
   completedAt: timestamp('completed_at', { withTimezone: true }),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  // Migration 0007 (all nullable): staff note shown to the client, the client's "I can't provide this" note,
+  // the batch a request was created in, its order within the checklist, and when the client was last emailed about it.
+  staffFeedback: text('staff_feedback'),
+  clientNote: text('client_note'),
+  clientNoteAt: timestamp('client_note_at', { withTimezone: true }),
+  batchId: uuid('batch_id'),
+  sortOrder: integer('sort_order'),
+  lastNotifiedAt: timestamp('last_notified_at', { withTimezone: true }),
+});
+
+/** Staff-only drafts. Kept out of document_requests so a draft can never reach a client or accept an upload. */
+export const documentRequestDrafts = pgTable('document_request_drafts', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  clientId: uuid('client_id').notNull().references(() => clients.id),
+  batchId: uuid('batch_id'),
+  title: text('title').notNull(),
+  instructions: text('instructions'),
+  deadline: timestamp('deadline', { withTimezone: true }),
+  sortOrder: integer('sort_order').notNull().default(0),
+  createdById: uuid('created_by_id').references(() => users.id),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+});
+
+/** Every email about document requests. The unique key stops a double click or a retry sending twice. */
+export const requestNotifications = pgTable('request_notifications', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  clientId: uuid('client_id').notNull().references(() => clients.id),
+  kind: text('kind').notNull(), // CHECKLIST | SINGLE | REMINDER | AUTO_REMINDER
+  idempotencyKey: text('idempotency_key').notNull(),
+  requestIds: jsonb('request_ids').$type<string[]>().notNull().default([]),
+  subject: text('subject').notNull(),
+  recipient: text('recipient').notNull(),
+  status: text('status').notNull().default('SENDING'), // SENDING | SENT | FAILED
+  attempts: integer('attempts').notNull().default(1),
+  providerId: text('provider_id'),
+  html: text('html'), // the exact email sent, so a failed send can be retried unchanged
+  error: text('error'),
+  createdById: uuid('created_by_id').references(() => users.id),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  sentAt: timestamp('sent_at', { withTimezone: true }),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [uniqueIndex('request_notifications_key_uq').on(t.idempotencyKey)]);
+
+export type TemplateItem = { title: string; instructions: string };
+export const requestTemplates = pgTable('request_templates', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  name: text('name').notNull(),
+  service: text('service'),
+  description: text('description'),
+  items: jsonb('items').$type<TemplateItem[]>().notNull().default([]),
+  archivedAt: timestamp('archived_at', { withTimezone: true }),
+  createdById: uuid('created_by_id').references(() => users.id),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [uniqueIndex('request_templates_name_uq').on(t.name)]);
+
+/** Automatic reminders stay off unless staff switch them on for a client and the firm-wide switch is on. */
+export const clientReminderSettings = pgTable('client_reminder_settings', {
+  clientId: uuid('client_id').primaryKey().references(() => clients.id),
+  enabled: integer('enabled').notNull().default(0),
+  offsets: jsonb('offsets').$type<number[]>().notNull().default([7, 3, 0, -3]),
+  updatedById: uuid('updated_by_id').references(() => users.id),
   updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
 });
 

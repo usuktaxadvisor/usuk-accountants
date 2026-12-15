@@ -5,9 +5,9 @@ import { and, eq, inArray } from 'drizzle-orm';
 import { requireRole } from '@/lib/portal/auth';
 import { db, tables } from '@/lib/portal/db';
 import { audit } from '@/lib/portal/audit';
-import { notifyClientOfRequest, requestBase } from '@/lib/portal/notify';
+import { requestBase } from '@/lib/portal/notify';
 import { createInvitation } from '@/lib/portal/invite';
-import { sendPortalEmail, resetEmailHtml, reminderEmailHtml } from '@/lib/portal/email';
+import { sendPortalEmail, resetEmailHtml } from '@/lib/portal/email';
 import { removeEmptyRequest, setRequestStatus } from '@/lib/portal/request-view';
 import { clientExists, type Section } from '@/lib/portal/client-overview';
 import { createEngagement, getEngagementForClient } from '@/lib/portal/engagement-store';
@@ -45,34 +45,10 @@ function parseDate(v: string): Date | null {
 
 /* ── Document requests ─────────────────────────────────────────────────────────────── */
 
-export async function createRequestAction(f: FormData) {
-  const { s, client } = await staffClient(f);
-  const title = str(f, 'title', 200);
-  if (!title) back(client.id, f, 'missing');
-  const description = str(f, 'description', 1000) || null;
-  const deadline = parseDate(str(f, 'deadline', 10));
-  const [r] = await db.insert(tables.documentRequests).values({ clientId: client.id, title, description, deadline }).returning({ id: tables.documentRequests.id });
-  const emailed = await notifyClientOfRequest(client.id, title);
-  await audit(s.uid, 'REQUEST_CREATED', { targetType: 'request', targetId: r.id, meta: { clientId: client.id, clientEmailed: emailed } });
-  back(client.id, f, emailed ? 'requested' : 'email-failed');
-}
-
 export async function setRequestStatusAction(f: FormData) {
   const { s, client } = await staffClient(f, { allowArchived: true });
   const ok = await setRequestStatus(s.uid, client.id, str(f, 'requestId', 64), str(f, 'status', 20), 'client-section');
   back(client.id, f, ok ? 'saved' : 'failed');
-}
-
-export async function setRequestDeadlineAction(f: FormData) {
-  const { s, client } = await staffClient(f);
-  const requestId = str(f, 'requestId', 64);
-  const raw = str(f, 'deadline', 10);
-  const deadline = raw ? parseDate(raw) : null;
-  if (raw && !deadline) back(client.id, f, 'failed');
-  const updated = await db.update(tables.documentRequests).set({ deadline, updatedAt: new Date() })
-    .where(and(eq(tables.documentRequests.id, requestId), eq(tables.documentRequests.clientId, client.id))).returning({ id: tables.documentRequests.id });
-  if (updated.length) await audit(s.uid, 'REQUEST_DEADLINE_SET', { targetType: 'request', targetId: requestId, meta: { clientId: client.id, deadline: raw || null } });
-  back(client.id, f, updated.length ? 'saved' : 'failed');
 }
 
 /** Removes a document request made by mistake or twice. Refused if anything has been uploaded to it. */
@@ -80,23 +56,6 @@ export async function removeRequestAction(f: FormData) {
   const { s, client } = await staffClient(f);
   const result = await removeEmptyRequest(s.uid, client.id, str(f, 'requestId', 64), str(f, 'reason', 200));
   back(client.id, f, result === 'removed' ? 'request-removed' : 'remove-refused');
-}
-
-/** Emails the primary contact a reminder for one outstanding request, or for all of them. */
-export async function remindAction(f: FormData) {
-  const { s, client } = await staffClient(f);
-  const which = str(f, 'requestId', 64);
-  const open = await db.select({ id: tables.documentRequests.id, title: tables.documentRequests.title })
-    .from(tables.documentRequests)
-    .where(and(eq(tables.documentRequests.clientId, client.id), inArray(tables.documentRequests.status, ['REQUESTED', 'UNDER_REVIEW'])));
-  const chosen = which === 'all' ? open : open.filter(r => r.id === which);
-  if (!chosen.length) back(client.id, f, 'nothing');
-  const [u] = await db.select({ email: tables.users.email, firstName: tables.users.firstName }).from(tables.users).where(eq(tables.users.id, client.userId)).limit(1);
-  const base = await requestBase();
-  const sent = u ? await sendPortalEmail(u.email, chosen.length === 1 ? `Reminder: ${chosen[0].title}` : `Reminder: ${chosen.length} documents still needed`,
-    reminderEmailHtml(u.firstName ?? client.displayName.split(' ')[0], chosen.map(r => r.title), `${base}/portal`)) : false;
-  for (const r of chosen) await audit(s.uid, 'REQUEST_REMINDER_SENT', { targetType: 'request', targetId: r.id, meta: { clientId: client.id, sent } });
-  back(client.id, f, sent ? 'reminded' : 'email-failed');
 }
 
 /* ── People ─────────────────────────────────────────────────────────────────────────── */
