@@ -29,7 +29,7 @@ export async function loadOverview(clientId: string, today = new Date()): Promis
     .from(tables.documentRequests).where(eq(tables.documentRequests.clientId, clientId))
     .groupBy(tables.documentRequests.status, tables.documentRequests.deadline);
   const reqCount = (s: string) => reqRows.filter(r => r.status === s).reduce((a, r) => a + Number(r.n), 0);
-  const overdueReq = reqRows.filter(r => (r.status === 'REQUESTED' || r.status === 'UNDER_REVIEW') && r.deadline && r.deadline < today).reduce((a, r) => a + Number(r.n), 0);
+  const overdueReq = reqRows.filter(r => (r.status === 'REQUESTED' || r.status === 'PARTIAL' || r.status === 'UNDER_REVIEW') && r.deadline && r.deadline < today).reduce((a, r) => a + Number(r.n), 0);
 
   const [{ uploads }] = await db.select({ uploads: sql<number>`count(*)` }).from(tables.documents).where(eq(tables.documents.clientId, clientId));
   const deliveries = await db.select({ id: tables.deliveries.id, status: tables.deliveries.status, supersedesId: tables.deliveries.supersedesId })
@@ -57,7 +57,7 @@ export async function loadOverview(clientId: string, today = new Date()): Promis
       contacts: activeMembers.filter(m => m.role === 'CONTACT' || m.role === 'DIRECTOR' || m.role === 'MEMBER').length,
       notActive: activeMembers.filter(m => m.userStatus !== 'ACTIVE').length,
     },
-    requests: { outstanding: reqCount('REQUESTED'), followUp: reqCount('UNDER_REVIEW'), awaitingReview: reqCount('UPLOADED'), received: reqCount('RECEIVED'), accepted: reqCount('COMPLETED'), overdue: overdueReq },
+    requests: { outstanding: reqCount('REQUESTED') + reqCount('PARTIAL'), followUp: reqCount('UNDER_REVIEW'), awaitingReview: reqCount('UPLOADED'), received: reqCount('RECEIVED'), accepted: reqCount('COMPLETED') + reqCount('NOT_APPLICABLE'), overdue: overdueReq },
     files: { uploads: Number(uploads), prepared: deliveries.filter(d => d.status !== 'WITHDRAWN').length, signed: sigs.filter(s => s.status === 'COMPLETED' && s.sealed).length },
     work: {
       awaitingFeedback: latest.filter(d => awaitsClientFeedback(d)).length,

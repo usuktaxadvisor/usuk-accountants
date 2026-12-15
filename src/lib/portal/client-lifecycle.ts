@@ -96,7 +96,7 @@ export async function assessClient(clientId: string): Promise<Assessment | null>
 
   const counts: Assessment['counts'] = {
     members: members.filter(m => m.status === 'ACTIVE').length || 1, activeLogins: users.filter(u => u.status === 'ACTIVE').length, invitations: invitations.length,
-    documentRequests: docReqs.length, openDocumentRequests: docReqs.filter(r => r.status === 'REQUESTED').length, uploads: uploads.length, deliveries: deliveries.length,
+    documentRequests: docReqs.length, openDocumentRequests: docReqs.filter(r => r.status === 'REQUESTED' || r.status === 'PARTIAL').length, uploads: uploads.length, deliveries: deliveries.length,
     signatureRequests: sigs.length, openSignatureRequests: sigs.filter(s => isOpen(s.status as SigRequestStatus)).length, completedSignatures: completed.length,
     evidenceCertificates: sigs.filter(s => !!s.evidenceSha256).length, identityVerifications: idv.length, auditEvents: Number(auditEvents), driveFiles,
   };
@@ -236,6 +236,7 @@ export async function minimiseClientData(clientId: string, actor: Actor, reason:
     }
     deleted.openDocumentRequests = (await tx.delete(tables.documentRequests).where(and(eq(tables.documentRequests.clientId, clientId), eq(tables.documentRequests.status, 'REQUESTED'),
       sql`not exists (select 1 from documents d where d.request_id = ${tables.documentRequests.id})`)).returning({ id: tables.documentRequests.id })).length;
+    deleted.requestDrafts = (await tx.delete(tables.documentRequestDrafts).where(eq(tables.documentRequestDrafts.clientId, clientId)).returning({ id: tables.documentRequestDrafts.id })).length;
     deleted.invitations = memberIds.length ? (await tx.delete(tables.invitations).where(inArray(tables.invitations.userId, memberIds)).returning({ id: tables.invitations.id })).length : 0;
     await tx.update(tables.clients).set({ dataMinimisedAt: new Date(), updatedAt: new Date() }).where(eq(tables.clients.id, clientId));
   });
@@ -284,6 +285,9 @@ export async function deleteClientPermanently(clientId: string, actor: Actor, re
     deleted.deliveries = (await tx.delete(tables.deliveries).where(eq(tables.deliveries.clientId, clientId)).returning({ id: tables.deliveries.id })).length;
     deleted.uploads = (await tx.delete(tables.documents).where(eq(tables.documents.clientId, clientId)).returning({ id: tables.documents.id })).length;
     deleted.documentRequests = (await tx.delete(tables.documentRequests).where(eq(tables.documentRequests.clientId, clientId)).returning({ id: tables.documentRequests.id })).length;
+    deleted.requestDrafts = (await tx.delete(tables.documentRequestDrafts).where(eq(tables.documentRequestDrafts.clientId, clientId)).returning({ id: tables.documentRequestDrafts.id })).length;
+    deleted.requestNotifications = (await tx.delete(tables.requestNotifications).where(eq(tables.requestNotifications.clientId, clientId)).returning({ id: tables.requestNotifications.id })).length;
+    await tx.delete(tables.clientReminderSettings).where(eq(tables.clientReminderSettings.clientId, clientId));
     deleted.memberships = (await tx.delete(tables.clientMembers).where(eq(tables.clientMembers.clientId, clientId)).returning({ id: tables.clientMembers.id })).length;
     deleted.invitations = memberIds.length ? (await tx.delete(tables.invitations).where(inArray(tables.invitations.userId, memberIds)).returning({ id: tables.invitations.id })).length : 0;
     await tx.delete(tables.clients).where(eq(tables.clients.id, clientId));
