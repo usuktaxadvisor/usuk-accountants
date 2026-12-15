@@ -17,6 +17,16 @@ The site uses `PORTAL_DATABASE_URL` when it is set, and otherwise falls back to 
 
 **Rollback:** delete `PORTAL_DATABASE_URL` in Vercel and redeploy. Nothing else changes, and no role or credential is deleted.
 
+## Production status (15 Dec 2026)
+- `portal_runtime` is **live**. `PORTAL_DATABASE_URL` is set in Vercel (Production only, sensitive), and the site was redeployed.
+- Neon `pg_stat_activity` showed the website's pooled connections as `portal_runtime`. The owner login appeared only in the Neon SQL editor.
+- Checked on the live database:
+  - The role owns 0 objects, has no create or role rights and no memberships, and has data access to all 24 tables.
+  - All three append-only guards are enabled.
+- Backups: Neon point-in-time restore (6-hour window on the current plan). There are no scheduled snapshots, because the plan does not include them.
+- The owner credentials (`DATABASE_URL`) are unchanged and are used for migrations only.
+- Do not reset the `portal_runtime` password again unless it is being rotated on purpose. If it is, update `PORTAL_DATABASE_URL` and redeploy straight away.
+
 ## Switching the live site to the runtime login (owner steps)
 1. Neon: open SQL Editor on branch `main`, database `neondb`.
 2. Set a password for `portal_runtime`. Generate it in a password manager and keep it there.
