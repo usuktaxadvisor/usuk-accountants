@@ -43,6 +43,24 @@
    `UPDATE document_requests SET status='COMPLETED' WHERE status='NOT_APPLICABLE';`
 3. The new tables can stay. Remove them only with separate approval.
 
+## Production verification (15 Dec 2026)
+All tests used the synthetic client CL-0019 and the test address hello+portaltest@usukaccountants.com.
+- 9 drafts sent 0 emails. 9 silent publishes sent 0 emails.
+- A 9-item checklist sent exactly 1 email, including when Send was clicked three times.
+- 50 requests in one batch worked.
+- Individual and common due dates were correct.
+- A single "Request and email client" sent 1 email.
+- The client side was tested live:
+  - Two PDFs were uploaded against one request.
+  - The "can't provide" note reached staff, and staff feedback reached the client.
+  - The request was accepted, and progress went 0/69, then 0/69 with 1 with the team, then 1/69.
+  - The client could not see a private draft.
+- Cross-client isolation, tested on the test copy with two synthetic clients while running as `portal_runtime`: client A could not open client B's document (404), note on B's request (refused), upload to it (404), or open staff pages.
+- Live and signed out: document files and upload return 401, and staff pages redirect to sign-in.
+- Staff pages showed no sideways scrolling at 390 px and 768 px.
+- Automatic reminders are off: the flag is not set and there is no cron.
+- CL-0019 is archived with the reason "Test / synthetic record". It can be restored from its page; logins stay suspended until re-enabled.
+
 ## Step-by-step: request documents for a new client
 1. Open the client, then **Requests**, then **Create multiple requests**.
 2. Choose a template and click **Replace the list**, or type the rows yourself.
