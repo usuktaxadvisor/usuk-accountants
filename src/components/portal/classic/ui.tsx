@@ -5,20 +5,22 @@
  */
 import Link from 'next/link';
 
-export type RequestStatus = 'REQUESTED' | 'UPLOADED' | 'RECEIVED' | 'UNDER_REVIEW' | 'COMPLETED';
+export type RequestStatus = 'REQUESTED' | 'PARTIAL' | 'UPLOADED' | 'RECEIVED' | 'UNDER_REVIEW' | 'COMPLETED' | 'NOT_APPLICABLE';
 
 type Tone = 'action' | 'waiting' | 'neutral' | 'attention' | 'done' | 'muted' | 'danger';
 
 /** One source of truth for status wording, for both audiences. */
 export const REQUEST_STATUS: Record<RequestStatus, { client: string; staff: string; tone: Tone }> = {
-  REQUESTED: { client: 'Awaiting your upload', staff: 'Requested', tone: 'action' },
-  UPLOADED: { client: 'With our team', staff: 'Awaiting review', tone: 'waiting' },
-  RECEIVED: { client: 'Received', staff: 'Received', tone: 'neutral' },
-  UNDER_REVIEW: { client: 'Under review', staff: 'Needs follow-up', tone: 'attention' },
-  COMPLETED: { client: 'Complete', staff: 'Complete', tone: 'done' },
+  REQUESTED: { client: 'Awaiting documents', staff: 'Awaiting documents', tone: 'action' },
+  PARTIAL: { client: 'Partially received', staff: 'Partially received', tone: 'action' },
+  UPLOADED: { client: 'Submitted', staff: 'Submitted, to check', tone: 'waiting' },
+  RECEIVED: { client: 'Under review', staff: 'Under review', tone: 'neutral' },
+  UNDER_REVIEW: { client: 'Additional information required', staff: 'Additional information required', tone: 'attention' },
+  COMPLETED: { client: 'Accepted', staff: 'Accepted', tone: 'done' },
+  NOT_APPLICABLE: { client: 'Not applicable', staff: 'Not applicable', tone: 'muted' },
 };
 
-export const REQUEST_STATUS_ORDER: RequestStatus[] = ['REQUESTED', 'UPLOADED', 'RECEIVED', 'UNDER_REVIEW', 'COMPLETED'];
+export const REQUEST_STATUS_ORDER: RequestStatus[] = ['REQUESTED', 'PARTIAL', 'UPLOADED', 'RECEIVED', 'UNDER_REVIEW', 'COMPLETED', 'NOT_APPLICABLE'];
 
 const TONE: Record<Tone, string> = {
   action: 'border-gold/50 bg-gold-tint text-gold-antique',
@@ -109,6 +111,11 @@ export function fileSize(bytes: number) {
 
 export function shortDate(d: Date | null | undefined) {
   return d ? d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+}
+
+/** Date and time in UK time, e.g. "15 Dec 2026, 14:05". */
+export function dateTime(d: Date | null | undefined) {
+  return d ? d.toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/London' }) : '';
 }
 
 /** Lightweight file-type mark so long lists of statements scan quickly. */

@@ -10,6 +10,7 @@ export default function AdminNav({ reviewCount }: { reviewCount: number }) {
     { href: '/portal/admin', label: 'Clients', active: path === '/portal/admin' || path.startsWith('/portal/admin/clients') },
     { href: '/portal/admin/review', label: 'Review queue', active: path.startsWith('/portal/admin/review'), count: reviewCount },
     { href: '/portal/admin/esign', label: 'Signatures & approvals', active: path.startsWith('/portal/admin/esign') },
+    { href: '/portal/admin/templates', label: 'Checklist templates', active: path.startsWith('/portal/admin/templates') },
   ];
   return (
     <nav aria-label="Staff navigation" className="-mx-1 flex gap-1 overflow-x-auto">
