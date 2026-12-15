@@ -40,7 +40,7 @@ export default function OpengraphImage() {
         <div
           style={{
             position: 'absolute',
-            top: 250,
+            top: 138,
             left: 72,
             right: 72,
             height: 2,
@@ -58,7 +58,7 @@ export default function OpengraphImage() {
         {/* Top row: wordmark + city labels */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-            <div style={{ fontSize: 30, fontWeight: 700, color: '#fff', letterSpacing: -0.5 }}>
+            <div style={{ display: 'flex', fontSize: 30, fontWeight: 700, color: '#fff', letterSpacing: -0.5 }}>
               US<span style={{ color: GOLD }}>·</span>UK Accountants
             </div>
           </div>
