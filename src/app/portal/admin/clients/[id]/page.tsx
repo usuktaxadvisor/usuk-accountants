@@ -84,19 +84,20 @@ export default async function ClientOverview({ params }: { params: Promise<{ id:
 
   return (
     <div>
-      <div className={`rounded-md border border-mist border-l-4 ${toneBar} bg-white px-5 py-4 sm:px-6`}>
-        <p className="text-xs font-semibold text-muted">Next action</p>
-        <div className="mt-1 flex flex-wrap items-center justify-between gap-3">
+      <div className={`portal-rise relative overflow-hidden rounded-md border border-mist border-l-4 ${toneBar} bg-white px-5 py-4 shadow-e1 sm:px-6`}>
+        <div aria-hidden className="pointer-events-none absolute -right-16 -top-20 h-48 w-48 rounded-full bg-gold/[0.07] blur-2xl" />
+        <p className="relative text-xs font-semibold text-muted">Next action</p>
+        <div className="relative mt-1 flex flex-wrap items-center justify-between gap-3">
           <p className="text-base font-semibold text-navy-ink sm:text-lg">{next.text}</p>
-          {next.section ? <Link href={`/portal/admin/clients/${id}/${next.section}`} className="inline-flex items-center rounded-md bg-navy-ink px-4 py-2 text-sm font-semibold text-white hover:bg-navy-royal">Open</Link> : null}
+          {next.section ? <Link href={`/portal/admin/clients/${id}/${next.section}`} className="inline-flex items-center rounded-md bg-navy-ink px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-navy-royal">Open</Link> : null}
         </div>
       </div>
 
       <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {cards.map(card => (
-          <li key={card.section}>
+        {cards.map((card, n) => (
+          <li key={card.section} className="portal-rise" style={{ '--d': `${80 + n * 60}ms` } as React.CSSProperties}>
             <Link href={`/portal/admin/clients/${id}/${card.section}`}
-              className={`group flex h-full flex-col rounded-md border bg-white px-5 py-5 transition-colors hover:border-navy-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold ${card.tone === 'urgent' ? 'border-crimson/40' : card.tone === 'action' ? 'border-gold/60' : 'border-mist'}`}>
+              className={`portal-lift group flex h-full flex-col rounded-md border bg-white px-5 py-5 hover:border-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold ${card.tone === 'urgent' ? 'border-crimson/40' : card.tone === 'action' ? 'border-gold/60' : 'border-mist'}`}>
               <span aria-hidden className="mb-3 block h-px w-8 bg-gold transition-all group-hover:w-12" />
               <span className="font-brand text-lg text-navy-ink">{card.title}</span>
               <span className="mt-3 flex-1 space-y-1">
