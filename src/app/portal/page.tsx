@@ -9,7 +9,7 @@ import { listRequestsForClient } from '@/lib/portal/esign-store';
 import { canClientApprove } from '@/lib/portal/members';
 import { SIG_ACTION_LABEL, SIG_STATUS_LABEL, isOpen, signerIsComplete, signerMayAct, type SigAction } from '@/lib/portal/esign';
 import RequestCard from '@/components/portal/classic/RequestCard';
-import { EmptyNote, PageTitle, Pill, SectionTitle, btn, fileSize, shortDate } from '@/components/portal/classic/ui';
+import { EmptyNote, Pill, SectionTitle, btn, fileSize, shortDate } from '@/components/portal/classic/ui';
 import { nestFiles } from '@/lib/portal/request-view';
 import { DONE, OUTSTANDING, WITH_TEAM, progress } from '@/lib/portal/request-checklist';
 import SubmitButton from '@/components/portal/SubmitButton';
@@ -83,12 +83,33 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
 
   return (
     <div>
-      <PageTitle title={`Welcome${firstName ? `, ${firstName}` : ''}`}
-        meta={actionCount
-          ? [open.length ? `${open.length} document${open.length === 1 ? '' : 's'} to upload` : null, reviewsDue ? `${reviewsDue} document${reviewsDue === 1 ? '' : 's'} to review` : null, sigOpen.length ? `${sigOpen.length} to approve or sign` : null].filter(Boolean).join(' · ') + '.'
-          : 'Nothing is waiting on you right now. We will email you when we need anything.'}>
-        <form action={doLogout}><button className={btn.secondary}>Log out</button></form>
-      </PageTitle>
+      <div className="portal-rise relative overflow-hidden rounded-card bg-navy-ink px-6 py-7 text-white shadow-e3 sm:px-8 sm:py-8">
+        <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-gold/10 blur-3xl" />
+        <div aria-hidden className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-gold-antique via-gold to-gold-antique" />
+        <div className="relative flex flex-wrap items-start justify-between gap-4">
+          <div className="min-w-0">
+            <p className="text-xs font-semibold text-gold-champagne">Your private client portal</p>
+            <h1 className="mt-2 font-brand text-[2rem] font-normal leading-tight sm:text-[2.6rem]">Welcome{firstName ? `, ${firstName}` : ''}</h1>
+            <p className="mt-2 max-w-xl text-sm text-softwhite/85">
+              {actionCount
+                ? [open.length ? `${open.length} document${open.length === 1 ? '' : 's'} to upload` : null, reviewsDue ? `${reviewsDue} document${reviewsDue === 1 ? '' : 's'} to review` : null, sigOpen.length ? `${sigOpen.length} to approve or sign` : null].filter(Boolean).join(' · ') + '.'
+                : 'Nothing is waiting on you right now. We will email you when we need anything.'}
+            </p>
+          </div>
+          <form action={doLogout}><button className="inline-flex items-center justify-center rounded-md border border-white/25 px-4 py-2 text-sm font-semibold text-white transition-colors hover:border-gold hover:text-gold-champagne focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold">Log out</button></form>
+        </div>
+        {items.length ? (
+          <div className="relative mt-7">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <p className="text-sm text-softwhite/90">Document progress: <span className="font-brand text-2xl text-white">{prog.completed}</span> of {prog.total} requirements completed</p>
+              <p className="text-xs text-softwhite/70">{open.length} still needed · {withUs.length} with our team</p>
+            </div>
+            <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-white/10" role="progressbar" aria-valuenow={prog.pct} aria-valuemin={0} aria-valuemax={100} aria-label="Document progress">
+              <div className="portal-grow h-full rounded-full bg-gradient-to-r from-gold-antique via-gold to-gold-champagne" style={{ width: `${prog.pct}%` }} />
+            </div>
+          </div>
+        ) : null}
+      </div>
 
       {note ? (
         <p role={note === 'saved' ? 'status' : 'alert'} className={`mt-6 rounded-md border px-4 py-2.5 text-sm ${note === 'saved' ? 'border-[#2F5D46]/25 bg-[#2F5D46]/[0.06] text-[#2F5D46]' : 'border-red-200 bg-red-50 text-red-700'}`}>
@@ -96,20 +117,8 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
         </p>
       ) : null}
 
-      {items.length ? (
-        <div className="mt-8 rounded-md border border-mist bg-white px-6 py-5">
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <p className="text-sm text-ink">Document progress: <span className="font-brand text-2xl text-navy-ink">{prog.completed}</span> of {prog.total} requirements completed</p>
-            <p className="text-xs text-muted">{open.length} still needed · {withUs.length} with our team</p>
-          </div>
-          <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-mist" role="progressbar" aria-valuenow={prog.pct} aria-valuemin={0} aria-valuemax={100} aria-label="Document progress">
-            <div className="h-full rounded-full bg-gradient-to-r from-gold-antique to-gold" style={{ width: `${prog.pct}%` }} />
-          </div>
-        </div>
-      ) : null}
-
       {sigOpen.length || sigWaiting.length || sigOtherOpen.length ? (
-        <section className="mt-12">
+        <section className="portal-rise mt-12" style={{ '--d': '120ms' } as React.CSSProperties}>
           <SectionTitle title="To approve or sign" count={sigOpen.length} note="Please read each document carefully before you approve or sign it." />
           <div className="mt-4 space-y-3">
             {sigOpen.map(r => (
@@ -142,7 +151,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
       ) : null}
 
       {deliveries.length ? (
-        <section className="mt-12">
+        <section className="portal-rise mt-12" style={{ '--d': '180ms' } as React.CSSProperties}>
           <SectionTitle title="Prepared for you" count={deliveries.length} note="Documents our team has prepared. Open each one, then let us know it looks right or what should change. Anything marked For your records needs no reply." />
           <div className="mt-4 space-y-3">
             {deliveries.map(d => {
@@ -172,7 +181,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
         </section>
       ) : null}
 
-      <section className="mt-12">
+      <section className="portal-rise mt-12" style={{ '--d': '240ms' } as React.CSSProperties}>
         <SectionTitle title="Documents we need from you" count={needed.length}
           note={needed.length ? 'Upload each item against its request. You can select several files at once.' : undefined} />
         <div className="mt-4 grid items-start gap-3 lg:grid-cols-2">
@@ -202,7 +211,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
       </section>
 
       {withUs.length ? (
-        <section className="mt-12">
+        <section className="portal-rise mt-12" style={{ '--d': '300ms' } as React.CSSProperties}>
           <SectionTitle title="With our team" count={withUs.length} note="Received and being checked. You can still add a missing page." />
           <div className="mt-4 grid items-start gap-3 lg:grid-cols-2">
             {withUs.map(i => (
