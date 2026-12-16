@@ -447,3 +447,60 @@ html[data-display-font='condor'] .article-prose :is(h2, h3) {
   }
   .hero-content { padding-bottom: 7rem; }
 }
+
+/* ---------- Client portal: loading shimmer and arrival motion ---------- */
+@keyframes portal-sheen {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+@keyframes portal-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes portal-grow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+/* A placeholder block shown while a portal page loads: quiet mist with a soft gold sheen passing over it. */
+.portal-skel {
+  position: relative;
+  overflow: hidden;
+  background: #EDEFF4;
+  border-radius: 0.375rem;
+}
+.portal-skel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(201,168,76,0.18) 45%, rgba(255,255,255,0.55) 50%, rgba(201,168,76,0.18) 55%, transparent 100%);
+  animation: portal-sheen 1.6s cubic-bezier(0.4,0,0.2,1) infinite;
+}
+.portal-skel-dark { background: rgba(255,255,255,0.10); }
+.portal-skel-dark::after {
+  background: linear-gradient(90deg, transparent 0%, rgba(226,206,146,0.22) 50%, transparent 100%);
+}
+/* Content arrives once, rising gently into place. Stagger with style={{ '--d': '120ms' }}. */
+/* Fill mode "backwards" only: once arrived, no transform is left behind, so menus and popovers inside still layer correctly. */
+.portal-rise {
+  animation: portal-in 0.6s cubic-bezier(0.16,1,0.3,1) backwards;
+  animation-delay: var(--d, 0ms);
+}
+/* Progress bars fill from the left when the page opens. */
+.portal-grow {
+  transform-origin: left center;
+  animation: portal-grow 1.1s cubic-bezier(0.16,1,0.3,1) both;
+  animation-delay: 250ms;
+}
+/* Cards that open a section lift slightly and take a gold edge on hover. */
+.portal-lift {
+  transition: transform 0.35s cubic-bezier(0.16,1,0.3,1), box-shadow 0.35s cubic-bezier(0.16,1,0.3,1), border-color 0.2s ease;
+}
+.portal-lift:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 40px -22px rgba(10,19,48,0.45);
+}
+@media (prefers-reduced-motion: reduce) {
+  .portal-skel::after { animation: none; }
+  .portal-rise, .portal-grow { animation: none !important; opacity: 1 !important; transform: none !important; }
+  .portal-lift:hover { transform: none; }
+}
