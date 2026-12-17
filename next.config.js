@@ -1,3 +1,5 @@
+const path = require('path');
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
@@ -11,9 +13,16 @@ const nextConfig = {
   },
   experimental: {
     optimizePackageImports: [],
-    // Inline the (small) site stylesheet into each page so it no longer blocks first paint.
-    // PageSpeed flagged it as the only render-blocking request (~14 KB, ~150 ms on mobile).
-    inlineCss: true,
+    // inlineCss is deliberately OFF. Inlining put the 66 KB stylesheet into every page twice
+    // (markup + embedded page data) and once into every navigation payload, which nearly doubled
+    // the billed size of each cached page read on Vercel (measured 17 Dec 2026: /pricing 302 KB
+    // vs ~170 KB). The stylesheet is served as one cached static file instead.
+  },
+  // Links pre-load on intent (hover, focus, touch) instead of the moment they scroll into view.
+  // See src/lib/hover-prefetch-link.tsx for why.
+  webpack(config) {
+    config.resolve.alias['next/link$'] = path.resolve(__dirname, 'src/lib/hover-prefetch-link.tsx');
+    return config;
   },
   async headers() {
     return [
