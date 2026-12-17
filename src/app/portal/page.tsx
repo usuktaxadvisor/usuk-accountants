@@ -11,6 +11,7 @@ import { SIG_ACTION_LABEL, SIG_STATUS_LABEL, isOpen, signerIsComplete, signerMay
 import RequestCard from '@/components/portal/classic/RequestCard';
 import { EmptyNote, Pill, SectionTitle, btn, fileSize, shortDate } from '@/components/portal/classic/ui';
 import { nestFiles } from '@/lib/portal/request-view';
+import { GENERAL_REQUEST_KEY } from '@/lib/portal/general-upload';
 import { DONE, OUTSTANDING, WITH_TEAM, progress } from '@/lib/portal/request-checklist';
 import SubmitButton from '@/components/portal/SubmitButton';
 import { clientNoteAction } from './request-actions';
@@ -70,7 +71,10 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
     await signOut({ redirectTo: '/portal/login' });
   }
 
-  const items = nestFiles(requests, docs);
+  const all = nestFiles(requests, docs);
+  // The standing "Other documents" request is always open, so it is shown in its own box and is not part of the checklist.
+  const general = all.find(i => i.general) ?? null;
+  const items = all.filter(i => !i.general);
   const needed = items.filter(i => OUTSTANDING.includes(i.status));
   const withUs = items.filter(i => WITH_TEAM.includes(i.status));
   const complete = items.filter(i => DONE.includes(i.status));
@@ -185,7 +189,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
         <SectionTitle title="Documents we need from you" count={needed.length}
           note={needed.length ? 'Upload each item against its request. You can select several files at once.' : undefined} />
         <div className="mt-4 grid items-start gap-3 lg:grid-cols-2">
-          {needed.length === 0 ? <EmptyNote>{items.length ? 'Thank you. We have everything we asked for so far.' : 'No document requests yet. When our team needs something from you, it will appear here.'}</EmptyNote> : needed.map(i => (
+          {needed.length === 0 ? <EmptyNote>{items.length ? 'Thank you. We have everything we asked for so far. If you have something else to send, use the box below.' : 'No document requests yet. When our team needs something from you, it will appear here. You can still send us a document using the box below.'}</EmptyNote> : needed.map(i => (
             <div key={i.id} id={`r-${i.id}`} className="scroll-mt-24">
               <RequestCard item={i} audience="client" fileHref={fileHref}
                 actions={<>
@@ -207,6 +211,38 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
                 </>} />
             </div>
           ))}
+        </div>
+      </section>
+
+      <section className="portal-rise mt-12" style={{ '--d': '270ms' } as React.CSSProperties} id="other-documents">
+        <SectionTitle title="Anything else to send us?" note="Use this for any document that is not on your list, or for something we asked for by email. It is always open." />
+        <div className="mt-4 rounded-md border border-mist bg-white">
+          <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-4">
+            <p className="min-w-0 flex-1 text-xs text-muted">PDF, photos, Word or Excel, up to 25 MB each. You can select several files at once. Please give each file a clear name, so we know what it is.</p>
+            <UploadButton requestId={GENERAL_REQUEST_KEY} />
+          </div>
+          {general?.staffFeedback ? (
+            <div className="mx-5 mb-3 rounded-md border-l-2 border-gold bg-gold-tint/60 px-3 py-2 text-sm leading-relaxed text-ink">
+              <span className="block text-[11px] font-semibold text-gold-antique">Note from our team</span>
+              {general.staffFeedback}
+            </div>
+          ) : null}
+          {general && general.files.length ? (
+            <details className="group border-t border-mist px-5" open={general.files.length <= 5}>
+              <summary className="cursor-pointer list-none py-2.5 text-xs font-semibold text-navy-ink marker:hidden hover:text-gold-antique">
+                You have sent {general.files.length} other document{general.files.length === 1 ? '' : 's'}
+                <span className="ml-1 font-normal text-muted">· {general.status === 'UPLOADED' ? 'with our team to check' : general.status === 'UNDER_REVIEW' || general.status === 'PARTIAL' ? 'we need a little more, please see the note above' : 'received'}</span>
+              </summary>
+              <ul className="divide-y divide-mist/70 border-t border-mist/70">
+                {[...general.files].reverse().map(f => (
+                  <li key={f.id} className="flex items-center justify-between gap-3 py-2">
+                    <a href={fileHref(f.id)} target="_blank" rel="noopener" className="min-w-0 truncate text-sm text-navy-ink underline decoration-mist underline-offset-4 hover:decoration-gold">{f.name}</a>
+                    <span className="shrink-0 text-[11px] text-muted">{shortDate(f.createdAt)} · {fileSize(f.sizeBytes)}</span>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          ) : null}
         </div>
       </section>
 
