@@ -44,7 +44,8 @@ export default async function RequestsSection({ params, searchParams }: { params
 
   const inGroup = (g: string[]) => items.filter(i => g.includes(i.status));
   const outstanding = inGroup(OUTSTANDING); const received = inGroup(WITH_TEAM); const finished = inGroup(DONE);
-  const prog = progress(items.map(i => i.status));
+  // The client's standing "Other documents" request is always open, so it is not a checklist requirement.
+  const prog = progress(items.filter(i => !i.general).map(i => i.status));
   const fileHref = (fid: string) => `/api/portal/documents/${fid}/file?client=${id}`;
 
   const review = (i: RequestItem) => (

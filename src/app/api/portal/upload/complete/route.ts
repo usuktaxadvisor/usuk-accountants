@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { and, eq } from 'drizzle-orm';
+import { eq } from 'drizzle-orm';
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import { portalSession } from '@/lib/portal/auth';
 import { db, tables } from '@/lib/portal/db';
@@ -7,6 +7,7 @@ import { validateUpload } from '@/lib/portal/validate';
 import { verifyUploadedFile, deleteDriveFile } from '@/lib/portal/drive';
 import { audit } from '@/lib/portal/audit';
 import { notifyStaffOfUpload } from '@/lib/portal/notify';
+import { resolveUploadRequest } from '@/lib/portal/general-upload';
 
 export const runtime = 'nodejs';
 const GENERIC = { error: 'Something went wrong. Please try again or contact support.' };
@@ -26,8 +27,7 @@ export async function POST(req: Request) {
   if (!sig || sig.length !== expected.length || !timingSafeEqual(Buffer.from(sig), Buffer.from(expected)))
     return NextResponse.json({ error: 'Not found' }, { status: 404 });
 
-  const [request] = await db.select({ id: tables.documentRequests.id }).from(tables.documentRequests)
-    .where(and(eq(tables.documentRequests.id, requestId), eq(tables.documentRequests.clientId, session.clientId))).limit(1);
+  const request = await resolveUploadRequest(session.clientId, requestId, session.uid);
   if (!request) return NextResponse.json({ error: 'Not found' }, { status: 404 });
 
   try {

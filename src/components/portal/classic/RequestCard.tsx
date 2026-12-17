@@ -5,6 +5,8 @@ export type RequestItem = {
   id: string; title: string; description: string | null; status: RequestStatus;
   requestedAt: Date; deadline?: Date | null; files: RequestFile[];
   staffFeedback?: string | null; clientNote?: string | null; clientNoteAt?: Date | null; lastNotifiedAt?: Date | null;
+  /** The client's standing "Other documents" request: always open, and not part of the checklist count. */
+  general?: boolean;
 };
 
 /**
