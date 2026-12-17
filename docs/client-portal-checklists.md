@@ -61,6 +61,28 @@ All tests used the synthetic client CL-0019 and the test address hello+portaltes
 - Automatic reminders are off: the flag is not set and there is no cron.
 - CL-0019 is archived with the reason "Test / synthetic record". It can be restored from its page; logins stay suspended until re-enabled.
 
+## The always-open "Other documents" box (17 Dec 2026)
+**Why it exists.** A client could only upload against a request that was still open. Once every item on their list was accepted, the upload buttons disappeared, so a client who was asked for something by email had nowhere to put it. Two clients reported this in the same week.
+
+**What the client sees.** Under "Documents we need from you" there is now a box called "Anything else to send us?". It has an upload button that is always there, whatever the state of the checklist, and it lists what the client has already sent through it.
+
+**What staff see.** The first time a client uses the box, the portal creates one request for that client called **Other documents**. It behaves like any other request:
+- a new upload moves it to "Submitted, to check", so it appears in the review queue and staff are emailed as usual;
+- the files are filed in the client's Drive folder and recorded in the audit log;
+- staff can accept it, or set "Additional information required" with a note, and the client sees the note in the box;
+- the client can keep uploading to it at any time, including after it has been accepted.
+
+**What it does not do.**
+- It is not counted in "Document progress", for the client or for staff.
+- It is never shown as outstanding and is never included in a reminder, because nothing is being asked for.
+- It sends no email to the client.
+
+**Staff do not need to do anything** to switch it on, and no longer need to add a request just to give a client somewhere to upload. A numbered request is still the right choice when a specific document is needed by a date.
+
+**Technical notes.** No database change. The request is an ordinary `document_requests` row marked `category = 'GENERAL_UPLOAD'`, created on first use under a per-client lock (`src/lib/portal/general-upload.ts`). The browser sends the key `general` instead of a request id, and the server resolves it for the signed-in client only. Tests: `tests/general-upload.test.ts` and `tests/general-upload-db.integration.test.ts`.
+
+**Rollback.** Revert the PR. Any "Other documents" requests already created stay as normal requests with their files, so nothing a client sent is lost.
+
 ## Step-by-step: request documents for a new client
 1. Open the client, then **Requests**, then **Create multiple requests**.
 2. Choose a template and click **Replace the list**, or type the rows yourself.
