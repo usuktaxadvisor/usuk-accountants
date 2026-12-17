@@ -1,6 +1,7 @@
 import { and, asc, desc, eq, inArray, sql } from 'drizzle-orm';
 import { db, tables } from './db';
 import { audit } from './audit';
+import { isGeneralRequest } from './general-upload';
 import type { RequestItem } from '@/components/portal/classic/RequestCard';
 import type { RequestStatus } from '@/components/portal/classic/ui';
 
@@ -16,6 +17,7 @@ export function nestFiles(
     requestedAt: r.requestedAt, deadline: r.deadline,
     staffFeedback: r.staffFeedback ?? null, clientNote: r.clientNote ?? null, clientNoteAt: r.clientNoteAt ?? null,
     lastNotifiedAt: r.lastNotifiedAt ?? null,
+    general: isGeneralRequest(r),
     files: docs.filter(d => d.requestId === r.id)
       .sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime())
       .map(d => ({ id: d.id, name: d.originalName, sizeBytes: d.sizeBytes, createdAt: d.createdAt })),
