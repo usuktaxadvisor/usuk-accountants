@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { and, eq } from 'drizzle-orm';
+import { eq } from 'drizzle-orm';
 import { portalSession } from '@/lib/portal/auth';
 import { db, tables } from '@/lib/portal/db';
 import { validateUpload } from '@/lib/portal/validate';
@@ -7,6 +7,7 @@ import { uploadToClientFolder } from '@/lib/portal/drive';
 import { rateLimit } from '@/lib/portal/ratelimit';
 import { audit } from '@/lib/portal/audit';
 import { notifyStaffOfUpload } from '@/lib/portal/notify';
+import { resolveUploadRequest } from '@/lib/portal/general-upload';
 
 export const runtime = 'nodejs';
 export const maxDuration = 60;
@@ -37,9 +38,8 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: 'Missing file or request reference' }, { status: 400 });
 
   // Ownership: the request must belong to THIS session's client. 404 on mismatch — no information leak.
-  const [request] = await db.select().from(tables.documentRequests)
-    .where(and(eq(tables.documentRequests.id, requestId), eq(tables.documentRequests.clientId, session.clientId)))
-    .limit(1);
+  // (A request id, or the standing "Other documents" key, which is created on first use.)
+  const request = await resolveUploadRequest(session.clientId, requestId, session.uid);
   if (!request) return NextResponse.json({ error: 'Not found' }, { status: 404 });
 
   const buf = Buffer.from(await file.arrayBuffer());
