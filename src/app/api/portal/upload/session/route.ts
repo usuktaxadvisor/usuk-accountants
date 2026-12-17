@@ -1,11 +1,10 @@
 import { NextResponse } from 'next/server';
-import { and, eq } from 'drizzle-orm';
 import { createHmac } from 'node:crypto';
 import { portalSession } from '@/lib/portal/auth';
-import { db, tables } from '@/lib/portal/db';
 import { sanitiseFilename, extensionOf, MAX_BYTES, ACCEPTED_TYPES_MESSAGE } from '@/lib/portal/validate';
 import { createResumableSession } from '@/lib/portal/drive';
 import { rateLimit } from '@/lib/portal/ratelimit';
+import { resolveUploadRequest } from '@/lib/portal/general-upload';
 
 export const runtime = 'nodejs';
 const GENERIC = { error: 'Something went wrong. Please try again or contact support.' };
@@ -35,8 +34,7 @@ export async function POST(req: Request) {
   if (!ALLOWED_EXT.has(ext)) return NextResponse.json({ error: ACCEPTED_TYPES_MESSAGE }, { status: 400 });
   if (!Number.isFinite(size) || size <= 0 || size > MAX_BYTES()) return NextResponse.json({ error: `File exceeds ${process.env.UPLOAD_MAX_MB ?? 25} MB limit` }, { status: 400 });
 
-  const [request] = await db.select({ id: tables.documentRequests.id }).from(tables.documentRequests)
-    .where(and(eq(tables.documentRequests.id, requestId), eq(tables.documentRequests.clientId, session.clientId))).limit(1);
+  const request = await resolveUploadRequest(session.clientId, requestId, session.uid);
   if (!request) return NextResponse.json({ error: 'Not found' }, { status: 404 });
 
   const storedName = `${new Date().toISOString().slice(0, 10)}_${safeName}`;
