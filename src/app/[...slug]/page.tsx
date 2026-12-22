@@ -33,6 +33,15 @@ export default async function CatchAll(
     '/resources/blog/uk-pension-lump-sum-us-tax': '/resources/blog/is-the-25-percent-uk-lump-sum-taxable-in-the-us',
   };
   if (LEGACY[path]) permanentRedirect(LEGACY[path]);
+
+  // Malformed addresses that Google picked up and reported under "Not found (404)"
+  // in Search Console (December 2026). Neither was ever a real page.
+  // 1) An image address with a stray "-<number>" on the end, for example
+  //    /images/atlantic/loc-london.jpg-0. Send it to the real image.
+  const strayImage = path.match(/^(\/images\/.+\.(?:jpe?g|png|webp|avif|svg))-\d+$/i);
+  if (strayImage) permanentRedirect(strayImage[1]);
+  // 2) The home page address with a stray "&" on the end.
+  if (path === '/&' || path === '/%26') permanentRedirect('/');
   if (path.startsWith('/services/us-tax-returns')) {
     permanentRedirect('/services/us-expat-tax/us-tax-returns');
   }
